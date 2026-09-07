@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<!-- HEAD -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f5ef" />
+  <meta name="description"
+    content="Pablo Beltrán — software engineer from Quito, Ecuador. Building thoughtful software, from infrastructure platforms to AI products." />
+  <title>Pablo Beltrán — Software Engineer</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("portfolio-theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light");
+    } catch { }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+
+<!-- BODY -->
+<body>
+  <!-- HEADER -->
+  <header class="header wrap">
+    <a class="wordmark" href="#home" aria-label="Pablo Beltrán home">pb<span>~</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#library">Library</a><a
+        href="#writing">Writing</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="home">
+    <!-- HERO SECTION -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          SOFTWARE ENGINEER · QUITO, ECUADOR
+        </div>
+        <h1 id="hero-title">
+          Thoughtful code.<br />A little <em>ocean soul.</em>
+        </h1>
+        <p>
+          I'm Pablo, a software engineer building things that make a
+          difference. Usually between a few lines of code and the next wave.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#experience">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link"
+            href="#about">A little about me <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note">
+          <span aria-hidden="true">⌘</span> Ex-Northflank
+          <span class="note-divider">/</span> Looking for new challenges
+        </div>
+      </div>
+
+      <!-- COAST GRAPHIC -->
+      <div class="coast"
+        aria-label="Animated coastal illustration with ocean waves, a surfboard, sand, seagulls, and the sun or moon"
+        role="img">
+        <svg class="coast-art" viewBox="0 0 700 650" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="var(--sky-top)" />
+              <stop offset="1" stop-color="var(--sky-bottom)" />
+            </linearGradient>
+            <linearGradient id="sea" x2="0.5" y2="1">
+              <stop stop-color="var(--sea-top)" />
+              <stop offset="1" stop-color="var(--sea-bottom)" />
+            </linearGradient>
+            <linearGradient id="sand" x2="0" y2="1">
+              <stop stop-color="var(--sand-top)" />
+              <stop offset="1" stop-color="var(--sand-bottom)" />
+            </linearGradient>
+            <linearGradient id="wave" x2="0" y2="1">
+              <stop stop-color="#85c6b6" />
+              <stop offset="1" stop-color="#2c8c80" />
+            </linearGradient>
+            <pattern id="grain" width="27" height="31" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="9" r=".7" fill="#9e8f6c" opacity=".3" />
+              <circle cx="19" cy="25" r=".8" fill="#9e8f6c" opacity=".24" />
+            </pattern>
+          </defs>
+          <path fill="url(#sky)" d="M0 0H700V650H0z" />
+          <g class="celestial">
+            <circle class="sun-glow" cx="497" cy="149" r="80" fill="#f4d8a1" opacity=".18" />
+            <circle class="sun" cx="497" cy="149" r="49" fill="#edc57d" />
+            <path class="moon" d="M520 104a49 49 0 1 0 25 76 48 48 0 0 1-25-76" fill="#f2e7c9" />
+          </g>
+          <g class="stars" fill="#ede7d0">
+            <circle cx="120" cy="93" r="2" />
+            <circle cx="342" cy="80" r="1.5" />
+            <circle cx="589" cy="249" r="1.5" />
+            <circle cx="281" cy="180" r="2" />
+            <circle cx="612" cy="73" r="2" />
+          </g>
+          <path d="M0 305Q80 277 141 300T285 302T439 303T700 297V650H0" fill="url(#sea)" />
+          <g fill="none" stroke="#d4ebe2" stroke-width="1" opacity=".4">
+            <path d="M28 325h119m46-9h105m143 16h176M331 348h60m-232 8h110m234 0h62" />
+          </g>
+          <g class="birds" fill="none" stroke="var(--bird)" stroke-width="2.8" stroke-linecap="round">
+            <path d="M175 167q12-10 24 2 10-13 23-6" />
+            <path d="M257 203q8-7 17 1 7-10 16-5" />
+            <path d="M140 217q7-6 15 1 6-8 14-3" />
+          </g>
+          <g class="rolling-wave">
+            <path
+              d="M-40 424C91 430 130 394 208 365C299 331 373 362 394 404C354 384 335 400 354 420C420 476 561 405 741 394V650H-40Z"
+              fill="url(#wave)" />
+            <path d="M-40 424C91 430 130 394 208 365C299 331 373 362 394 404C362 384 330 397 354 420" fill="none"
+              stroke="#e8f2e7" stroke-width="9" stroke-linecap="round" />
+            <path d="M107 429C208 410 262 351 345 390M163 449C229 427 263 399 304 397" fill="none" stroke="#bde0d1"
+              stroke-width="2" opacity=".6" />
+          </g>
+          <path d="M-20 498C107 557 212 472 342 491C473 510 527 477 720 487V680H-20Z" fill="#a8d3be" />
+          <path class="shore-foam" d="M-20 511C108 568 209 487 343 505C471 525 538 488 720 502" fill="none"
+            stroke="#f3f3de" stroke-width="13" />
+          <path d="M-20 521C108 578 209 497 343 515C471 535 538 498 720 512V680H-20Z" fill="url(#sand)" />
+          <path d="M0 537C108 590 209 511 343 529C471 548 538 512 700 526V650H0Z" fill="url(#grain)" />
+          <ellipse cx="493" cy="572" rx="62" ry="10" fill="#807960" opacity=".15" transform="rotate(-12 493 572)" />
+          <g class="surfboard" transform="rotate(17 497 476)">
+            <path d="M497 345C467 370 471 512 483 576Q497 586 511 576C523 512 527 370 497 345Z" fill="#f8f2dc"
+              stroke="#d3cbb0" stroke-width="1.5" />
+            <path d="M493 351h8v225h-8z" fill="#d88d63" />
+            <path d="M475 462h44v28h-44z" fill="#2b7770" />
+            <path d="M475 474h44v4h-44z" fill="#f8f2dc" />
+            <path d="M497 555v16" stroke="#746a53" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <g fill="none" stroke="#9d9d78" stroke-width="2" stroke-linecap="round">
+            <path d="M70 610q2-25-9-40m9 40q-2-22 13-31m-13 31q-10-16-20-18M95 615q-2-18 8-27" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- BUTTON TO SCROLL DOWN -->
+      <a class="scroll-cue" href="#about"><span>DUCK DIVE TO EXPLORE</span> ↓</a>
+    </section>
+
+    <!-- TICKER SECTION -->
+    <div class="ticker" aria-hidden="true">
+      <div>
+        <span id="ticker-1">ATTENTION TO DETAIL <span>✳</span></span>
+        <span id="ticker-2">THRIVE IN FAST ENVIRONEMNTS <span>✳</span></span>
+        <span id="ticker-3">PASSIONATED FOR LEARNING <span>✳</span></span>
+        <span id="ticker-4">START UP MINDED <span>✳</span></span>
+        <span id="ticker-4">CURIOUS <span>✳</span></span>
+        <span id="ticker-4">SMART WORKER <span>✳</span></span>
+      </div>
+    </div>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section wrap about">
+      <div>
+        <div class="eyebrow section-label">
+          01 / THE PERSON BEHIND THE CODE
+        </div>
+        <h2>A curious mind.<br />A coastal state of mind.</h2>
+      </div>
+      <div class="about-copy">
+        <p>
+          I'm a software engineer from Quito, Ecuador, with a master's degree
+          in Business Intelligence & Data Analytics. I enjoy turning complex
+          problems into software that feels simple.
+        </p>
+        <p>
+          Outside the terminal, you'll find me travelling chasing waves, on
+          the MMA or BJJ mats, or picking up my guitar. At home, my two cats,
+          Nina & Sasha, keep a close eye on the keyboard.
+        </p>
+        <div class="interest-tags">
+          <span>↟ Quito, Ecuador</span><span>≈ Surfing</span><span>✳ MMA & BJJ</span><span>♫ Guitar</span><span>ↀ Cat
+            person</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section id="experience" class="section wrap">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow section-label">02 / RIDING THE TECH WAVE</div>
+          <h2>Great teams. Meaningful work.</h2>
+        </div>
+        <span class="section-aside">Riding since 2020</span>
+      </div>
+
+      <!-- EXPERIENCE LIST -->
+      <div class="experience-list">
+        <!-- ASTROBIT -->
+        <details class="job" open>
+          <summary>
+            <img class="company-icon" src="./public/companies/astrobit_llc_logo.jpeg" alt="Astrobit Logo" />
+            <span class="job-title"><strong>Astrobit <span class="badge">CURRENT</span></strong><span>Founder & Software
+                Engineer</span></span><span class="job-date">Jan 2020 — Present<span>Remote</span></span><span
+              class="expand">+</span>
+          </summary>
+          <div class="job-content">
+            <p>
+              Founded a software studio delivering AI products, SaaS
+              platforms, internal tools, and startup websites. Owning
+              discovery, architecture, implementation, deployment, cost
+              analysis, and ongoing maintenance.
+            </p>
+            <div class="skills">
+              <span>Node.js</span>
+              <span>Typescript</span>
+              <span>React.js</span>
+              <span>PostgreSQL</span>
+              <span>MongoDB</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- NORTHFLANK - DEFAULT OPEN -->
+        <details class="job">
+          <summary>
+            <img class="company-icon" src="./public/companies/northflank_ltd_logo.jpeg" alt="Northflank Logo" />
+            <span class="job-title"><strong>Northflank
+                <span class="small-label">Series A, $22M+</span></strong><span>Software Engineer
+              </span></span><span class="job-date">Aug 2025 — Sep
+              2026<span>Remote</span></span><span class="expand">+</span>
+          </summary>
+          <div class="job-content">
+            <p>
+              Owning the architecture, implementation, deployment, and
+              maintenance of core platform capabilities: Load Balancers,
+              Template Versioning, and Environment Variables V2.
+            </p>
+            <ul>
+              <li>
+                Delivered production infrastructure for Scaler, GovTech
+                Singapore, and Directus, improving DevOps workflows and
+                configuration speed.
+              </li>
+              <li>
+                Partnered on Gradual Rollouts and Preview Environments, and
+                modernized legacy UX with reusable React components and
+                stronger frontend system design.
+              </li>
+            </ul>
+            <div class="skills">
+              <span>Node.js</span>
+              <span>Typescript</span>
+              <span>React.js</span>
+              <span>Kubernetes</span>
+              <span>Docker</span>
+              <span>MongoDB</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- TREBOL YC W22 -->
+        <details class="job">
+          <summary>
+            <img class="company-icon" src="./public/companies/trebolhq_logo.jpeg" alt="Trebol Logo" />
+            <span class="job-title"><strong>Trébol <span class="small-label">YC W22</span></strong><span>Software
+                Engineer</span></span><span class="job-date">Sep 2024 — May 2025<span>Remote</span></span><span
+              class="expand">+</span>
+          </summary>
+          <div class="job-content">
+            <ul>
+              <li>
+                Designed and shipped Node.js document automation workflows
+                that reduced operational processing time by 13%.
+              </li>
+              <li>
+                Refactored legacy code and migrated applications from Svelte 4
+                to Svelte 5, improving maintainability and runtime
+                performance.
+              </li>
+            </ul>
+            <div class="skills">
+              <span>Node.js</span>
+              <span>Typescript</span>
+              <span>Svelte</span>
+              <span>PostgreSQL</span>
+              <span>AWS</span>
+              <span>Serverless</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- QS -->
+        <details class="job">
+          <summary>
+            <img class="company-icon" src="./public/companies/qs_logo.jpeg" alt="Quacquarelli Symonds Logo" />
+            <span class="job-title"><strong>QS Quacquarelli
+                Symonds (Former 1Mentor)</strong><span>Software Engineer I → II</span></span><span class="job-date">Mar
+              2023 — Sep
+              2024<span>Remote</span></span><span class="expand">+</span>
+          </summary>
+          <div class="job-content">
+            <ul>
+              <li>
+                Promoted after owning full-stack delivery across React,
+                Node.js, NestJS, PostgreSQL, and GraphQL for products used by
+                30+ institutions.
+              </li>
+              <li>
+                Shipped student-profile PDF generation, localized skill
+                recommendations, and institution-specific customization from
+                API design through frontend implementation.
+              </li>
+              <li>
+                Reduced specialized deployment times from minutes to seconds
+                by redesigning encrypted environment-variable management on
+                GCP.
+              </li>
+            </ul>
+            <div class="skills">
+              <span>Node.js</span>
+              <span>Typescript</span>
+              <span>React.js</span>
+              <span>PostgreSQL</span>
+              <span>GraphQL</span>
+              <span>GCP</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- Rocket Rez -->
+        <details class="job">
+          <summary>
+            <img class="company-icon" src="./public/companies/rocketrez_logo.jpeg" alt="RocketRez Logo" />
+            <span class="job-title"><strong>RocketRez (Former TourOpp)</strong><span>Software
+                Engineer</span></span><span class="job-date">May 2022 — Mar 2023<span>Remote</span></span><span
+              class="expand">+</span>
+          </summary>
+          <div class="job-content">
+            <p>
+              Unified SMS, Email, and RocketPass communication under one
+              messaging API and redesigned the Messaging Center for better
+              usability and accessibility.
+            </p>
+            <div class="skills">
+              <span>C#</span>
+              <span>.Net Framework</span>
+              <span>Ember.js</span>
+              <span>MySQL</span>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- AILEXANDRIA -->
+    <section id="library" class="wrap library-section">
+      <div class="library-card">
+        <div class="library-copy">
+          <div class="eyebrow section-label">03 / A PLACE FOR CURIOSITY</div>
+          <h2>Welcome to<br /><em>AIlexandria.</em></h2>
+          <p>
+            My little library on the internet. A growing collection of AI books
+            and ideas, served with mdBook. For the things worth slowing down
+            and diving into.
+          </p>
+          <a class="button library-link">Explore the library <span aria-hidden="true">↗</span></a><span
+            class="library-note">A PERSONAL LIBRARY · AI GENERATED</span>
+        </div>
+        <div class="book-scene" aria-hidden="true">
+          <div class="book book-one">
+            <span>NOTES ON<br />BUILDING</span><small>01</small>
+          </div>
+          <div class="book book-two">
+            <span>THE ART OF<br />CURIOSITY</span>
+            <div>✳</div>
+            <small>AILEXANDRIA</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEV TO BLOGS -->
+    <section id="writing" class="section wrap">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow section-label">04 / NOTES FROM THE JOURNEY</div>
+          <h2>A few things I've written.</h2>
+        </div>
+        <a class="text-link" href="https://dev.to/pablo_beltran" target="_blank" rel="noopener noreferrer">All posts on
+          dev.to ↗</a>
+      </div>
+      <div id="articles" class="articles" aria-live="polite" aria-busy="true">
+        <p class="articles-status">
+          Bringing in the latest notes from dev.to…
+        </p>
+      </div>
+    </section>
+
+    <!-- CLOSING SECTION -->
+    <section class="closing wrap">
+      <span class="closing-wave" aria-hidden="true">≈</span>
+      <h2>There's always another wave.</h2>
+      <p>And another interesting problem to solve. Let's connect.</p>
+      <div class="contact-links">
+        <a href="https://dev.to/pablo_beltran" target="_blank" rel="noopener noreferrer">Find me on dev.to ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer wrap">
+    <a class="wordmark" href="#home">pb<span>~</span></a><span>© <span id="year">2026</span> Pablo
+      Beltrán</span><span>Made with love, inspired by the waves
+      <span aria-hidden="true">≈</span></span><a href="#home" aria-label="Back to top">↑</a>
+  </footer>
+</body>
+</html>
