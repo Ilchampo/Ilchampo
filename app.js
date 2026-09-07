@@ -77,6 +77,73 @@ if (themeButton) {
   updateThemeButton();
 }
 
+function scrollToSection(id) {
+  const target = document.getElementById(id);
+
+  if (!target) {
+    return false;
+  }
+
+  target.scrollIntoView({
+    behavior: reducedMotion.matches ? "auto" : "smooth",
+  });
+
+  return true;
+}
+
+function cleanSectionUrl() {
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
+function goToSection(id) {
+  if (scrollToSection(id)) {
+    cleanSectionUrl();
+    return;
+  }
+
+  try {
+    sessionStorage.setItem("portfolio-section", id);
+  } catch (err) {
+    console.error("Section navigation fallback - ", err);
+    location.assign(`index.html#${id}`);
+    return;
+  }
+
+  location.assign("index.html");
+}
+
+document.querySelectorAll(".header a[href*='#'], .footer a[href*='#']").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const url = new URL(link.href, location.href);
+    const id = url.hash.slice(1);
+
+    if (!id) {
+      return;
+    }
+
+    event.preventDefault();
+    goToSection(id);
+  });
+});
+
+try {
+  const pending = sessionStorage.getItem("portfolio-section");
+
+  if (pending) {
+    sessionStorage.removeItem("portfolio-section");
+
+    requestAnimationFrame(() => {
+      if (scrollToSection(pending)) {
+        cleanSectionUrl();
+      }
+    });
+  } else if (location.hash && document.getElementById(location.hash.slice(1))) {
+    cleanSectionUrl();
+  }
+} catch (err) {
+  console.error("Section navigation fallback - ", err);
+}
+
 // Dynamic year
 const year = document.querySelector("#year");
 

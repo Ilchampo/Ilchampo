@@ -122,6 +122,13 @@ summary:focus-visible {
     color: #84997a
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.library-access,
 .theme-toggle {
     height: 37px;
     width: 37px;
@@ -132,6 +139,18 @@ summary:focus-visible {
     cursor: pointer;
     display: grid;
     place-items: center
+}
+
+.library-access {
+    font-size: 16px;
+    line-height: 1;
+    transition: color .2s, border-color .2s
+}
+
+.library-access:hover,
+.library-access[aria-current=page] {
+    color: #84997a;
+    border-color: #84997a
 }
 
 .theme-icon {
@@ -1032,6 +1051,7 @@ a.pagination-link:hover {
         font-size: 27px
     }
 
+    .library-access,
     .theme-toggle {
         width: 32px;
         height: 32px
