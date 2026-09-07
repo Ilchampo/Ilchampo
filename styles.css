@@ -117,7 +117,8 @@ summary:focus-visible {
     transition: color .2s
 }
 
-.header nav a:hover {
+.header nav a:hover,
+.header nav a[aria-current=page] {
     color: #84997a
 }
 
@@ -581,8 +582,14 @@ h2 {
     padding: 49px 0 46px 48px
 }
 
+.library-copy h1,
 .library-copy h2 {
     font-size: 42px
+}
+
+.library-copy h1 {
+    letter-spacing: -2.2px;
+    margin: 0
 }
 
 .library-copy p {
@@ -722,12 +729,16 @@ h2 {
     font: 60px Georgia, serif
 }
 
-.article-card:nth-child(2) .article-art {
+article.article-card {
+    cursor: default
+}
+
+.article-card:nth-child(3n+2) .article-art {
     background: #e8dfcb;
     color: #8f7959
 }
 
-.article-card:nth-child(3) .article-art {
+.article-card:nth-child(3n+3) .article-art {
     background: #d6e2e0;
     color: #50797a
 }
@@ -772,6 +783,66 @@ h2 {
     margin-top: auto;
     padding-top: 15px;
     color: var(--accent)
+}
+
+.library-hero {
+    padding-top: 48px
+}
+
+.library-hero .library-card {
+    min-height: 320px;
+    align-items: center
+}
+
+.library-hero .library-copy {
+    display: flex;
+    align-items: center
+}
+
+#books .article-art {
+    height: 210px
+}
+
+#books .article-body p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 42px
+}
+
+.pagination-link {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.pagination-link.is-current {
+    color: var(--ink);
+    border-color: var(--ink)
+}
+
+.pagination-link.is-disabled {
+    opacity: .4
+}
+
+a.pagination-link:hover {
+    color: var(--ink)
 }
 
 .closing {
@@ -1103,8 +1174,22 @@ h2 {
         padding: 30px 27px 0
     }
 
+    .library-copy h1,
     .library-copy h2 {
         font-size: 38px
+    }
+
+    .library-hero {
+        padding-top: 28px
+    }
+
+    .library-hero .library-card {
+        min-height: 0
+    }
+
+    .library-hero .library-copy {
+        padding-bottom: 8px;
+        justify-content: center
     }
 
     .library-copy p {

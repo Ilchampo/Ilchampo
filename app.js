@@ -1,20 +1,35 @@
 // Thank you for your interest in the source code! I added some comments to help you understand this simple plain JS
 // - Pablo Beltran, 2026
 
+const BOOKS = [
+  {
+    id: "rust-hid-gtk4",
+    title: "Rust, Linux HID, and GTK4: Building a Userspace Controller Driver",
+    preface: "This book is about learning systems programming by building something real: a Linux userspace driver for a game controller whose HID interface is not directly useful to normal joystick applications.",
+    published_at: "Sep 2. 2026",
+    cover: "rust-hid-gtk4.jpeg"
+  }
+]
+
 // I's obvious but replace these values with yours
 const PROFILE = {
-  libraryUrl: "",
   email: "beltranflores.juan@gmail.com",
   githubUrl: "https://github.com/Ilchampo",
   linkedinUrl: "https://www.linkedin.com/in/pablobeltran1405/",
   devToUsername: "pablo_beltran",
 };
 
+const PAGE_SIZE = 9;
 const root = document.documentElement;
 const themeButton = document.querySelector(".theme-toggle");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Util function to update page theme
 function updateThemeButton() {
+  if (!themeButton) {
+    return;
+  }
+
   const dark = root.dataset.theme === "dark";
 
   themeButton.setAttribute(
@@ -46,110 +61,109 @@ function safeUrl(value) {
 }
 
 // Update theme
-themeButton.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+if (themeButton) {
+  themeButton.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
 
-  try {
-    localStorage.setItem("portfolio-theme", root.dataset.theme);
-  } catch (err) {
-    console.error("Theme selection fallback - ", err);
-  }
+    try {
+      localStorage.setItem("portfolio-theme", root.dataset.theme);
+    } catch (err) {
+      console.error("Theme selection fallback - ", err);
+    }
+
+    updateThemeButton();
+  });
 
   updateThemeButton();
-});
-
-// Initialize theme update
-updateThemeButton();
+}
 
 // Dynamic year
-document.querySelector("#year").textContent = new Date().getFullYear();
+const year = document.querySelector("#year");
 
-// Get AIlexandria values
-if (safeUrl(PROFILE.libraryUrl)) {
-  const link = document.querySelector(".library-link");
-
-  link.href = safeUrl(PROFILE.libraryUrl);
-  link.hidden = false;
-
-  document.querySelector(".library-pending").hidden = true;
+if (year) {
+  year.textContent = new Date().getFullYear();
 }
 
 // Add your custom links here
-const linksTuple = [
-  ["GitHub", PROFILE.githubUrl],
-  ["LinkedIn", PROFILE.linkedinUrl],
-  ["Email", PROFILE.email ? `mailto:${PROFILE.email}` : ""],
-];
+const contactLinks = document.querySelector(".contact-links");
 
-// Create URLs for Profile links - add here more checks if you add X, Instragram, etc.
-for (const [label, value] of linksTuple) {
-  if (!value || (label !== "Email" && !safeUrl(value))) {
-    continue;
+if (contactLinks) {
+  const linksTuple = [
+    ["GitHub", PROFILE.githubUrl],
+    ["LinkedIn", PROFILE.linkedinUrl],
+    ["Email", PROFILE.email ? `mailto:${PROFILE.email}` : ""],
+  ];
+
+  // Create URLs for Profile links - add here more checks if you add X, Instragram, etc.
+  for (const [label, value] of linksTuple) {
+    if (!value || (label !== "Email" && !safeUrl(value))) {
+      continue;
+    }
+
+    const link = document.createElement("a");
+
+    link.textContent = `${label} ↗`;
+    link.href = value;
+
+    if (label !== "Email") {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+
+    contactLinks.append(link);
   }
-
-  const link = document.createElement("a");
-
-  link.textContent = `${label} ↗`;
-  link.href = value;
-
-  if (label !== "Email") {
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-  }
-
-  document.querySelector(".contact-links").append(link);
 }
 
 // Value for surf graphic
 const coast = document.querySelector(".coast");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Moves the surf graphic like a card when cursor is hovering
-coast.addEventListener("pointermove", (event) => {
-  if (reducedMotion.matches || event.pointerType === "touch") {
-    return;
-  }
-
-  const rect = coast.getBoundingClientRect();
-
-  // Modify these values if you want more tilting
-  const rotationX = ((event.clientX - rect.left) / rect.width - 0.5) * 7;
-  const rotationY = ((event.clientY - rect.top) / rect.height - 0.5) * -7;
-
-  coast.style.setProperty("--tilt-x", `${rotationX}deg`);
-  coast.style.setProperty("--tilt-y", `${rotationY}deg`);
-});
-
-// Reset tilting on pointer leave
-coast.addEventListener("pointerleave", () => {
-  coast.style.setProperty("--tilt-x", "0deg");
-  coast.style.setProperty("--tilt-y", "0deg");
-});
-
-// Handle scrolling
-let scrollPending = false;
-
-// Scroll listener
-addEventListener(
-  "scroll",
-  () => {
-    if (reducedMotion.matches || scrollPending) {
+if (coast) {
+  // Moves the surf graphic like a card when cursor is hovering
+  coast.addEventListener("pointermove", (event) => {
+    if (reducedMotion.matches || event.pointerType === "touch") {
       return;
     }
 
-    scrollPending = true;
+    const rect = coast.getBoundingClientRect();
 
-    requestAnimationFrame(() => {
-      coast.style.setProperty(
-        "--scroll-offset",
-        `${Math.min(scrollY * 0.035, 17)}px`,
-      );
+    // Modify these values if you want more tilting
+    const rotationX = ((event.clientX - rect.left) / rect.width - 0.5) * 7;
+    const rotationY = ((event.clientY - rect.top) / rect.height - 0.5) * -7;
 
-      scrollPending = false;
-    });
-  },
-  { passive: true },
-);
+    coast.style.setProperty("--tilt-x", `${rotationX}deg`);
+    coast.style.setProperty("--tilt-y", `${rotationY}deg`);
+  });
+
+  // Reset tilting on pointer leave
+  coast.addEventListener("pointerleave", () => {
+    coast.style.setProperty("--tilt-x", "0deg");
+    coast.style.setProperty("--tilt-y", "0deg");
+  });
+
+  // Handle scrolling
+  let scrollPending = false;
+
+  addEventListener(
+    "scroll",
+    () => {
+      if (reducedMotion.matches || scrollPending) {
+        return;
+      }
+
+      scrollPending = true;
+
+      requestAnimationFrame(() => {
+        coast.style.setProperty(
+          "--scroll-offset",
+          `${Math.min(scrollY * 0.035, 17)}px`,
+        );
+
+        scrollPending = false;
+      });
+    },
+    { passive: true },
+  );
+}
 
 // Create article card based on the result
 function articleCard(article, index) {
@@ -225,6 +239,10 @@ function articleCard(article, index) {
 async function loadArticles() {
   const container = document.querySelector("#articles");
 
+  if (!container) {
+    return;
+  }
+
   try {
     const response = await fetch(
       `https://dev.to/api/articles?username=${encodeURIComponent(PROFILE.devToUsername)}&per_page=3`,
@@ -272,4 +290,173 @@ async function loadArticles() {
 }
 
 // Call dev.to API to GET articles
-loadArticles();
+if (document.querySelector("#articles")) {
+  loadArticles();
+}
+
+// Only allow simple cover filenames from /public/cover
+function coverSrc(cover) {
+  if (
+    typeof cover !== "string" ||
+    !/^[a-zA-Z0-9._-]+\.(jpe?g|png|webp|gif)$/i.test(cover)
+  ) {
+    return null;
+  }
+
+  return `./public/cover/${cover}`;
+}
+
+// Create a static book card from BOOKS
+function bookCard(book, index) {
+  const card = document.createElement("article");
+
+  card.className = "article-card";
+
+  const art = document.createElement("div");
+
+  art.className = "article-art";
+  art.setAttribute("aria-hidden", "true");
+
+  const fallback = ["{ }", "↗", "≈"][index % 3];
+
+  art.textContent = fallback;
+
+  const imageSrc = coverSrc(book.cover);
+
+  if (imageSrc) {
+    const img = document.createElement("img");
+
+    img.src = imageSrc;
+    img.alt = book.title;
+    img.loading = "lazy";
+
+    img.addEventListener("error", () => {
+      art.textContent = fallback;
+    });
+
+    art.replaceChildren(img);
+  }
+
+  const body = document.createElement("div");
+  body.className = "article-body";
+
+  const meta = document.createElement("div");
+  meta.className = "article-meta";
+  meta.textContent = book.published_at || "";
+
+  const title = document.createElement("h3");
+  title.textContent = book.title;
+
+  const description = document.createElement("p");
+  description.textContent = book.preface || "";
+
+  const bottom = document.createElement("div");
+  bottom.className = "article-bottom";
+
+  const collection = document.createElement("span");
+  collection.textContent = "AILEXANDRIA";
+
+  const hint = document.createElement("span");
+  hint.textContent = "Volume";
+
+  bottom.append(collection, hint);
+  body.append(meta, title, description, bottom);
+  card.append(art, body);
+
+  return card;
+}
+
+function pageHref(page) {
+  return page <= 1 ? "library.html" : `library.html?page=${page}`;
+}
+
+function paginationItem(label, page, { current = false, disabled = false } = {}) {
+  if (disabled || current) {
+    const span = document.createElement("span");
+
+    span.className = `pagination-link${current ? " is-current" : ""}${disabled ? " is-disabled" : ""}`;
+    span.textContent = label;
+
+    if (current) {
+      span.setAttribute("aria-current", "page");
+    }
+
+    if (disabled) {
+      span.setAttribute("aria-disabled", "true");
+    }
+
+    return span;
+  }
+
+  const link = document.createElement("a");
+
+  link.className = "pagination-link";
+  link.href = pageHref(page);
+  link.textContent = label;
+
+  return link;
+}
+
+function renderPagination(nav, currentPage, totalPages) {
+  if (totalPages <= 1) {
+    nav.hidden = true;
+    nav.replaceChildren();
+    return;
+  }
+
+  const items = [
+    paginationItem("← Previous", currentPage - 1, { disabled: currentPage <= 1 }),
+  ];
+
+  for (let page = 1; page <= totalPages; page += 1) {
+    items.push(paginationItem(String(page), page, { current: page === currentPage }));
+  }
+
+  items.push(
+    paginationItem("Next →", currentPage + 1, {
+      disabled: currentPage >= totalPages,
+    }),
+  );
+
+  nav.hidden = false;
+  nav.replaceChildren(...items);
+}
+
+// Render the AIlexandria catalog
+function renderLibrary() {
+  const container = document.querySelector("#books");
+  const nav = document.querySelector(".pagination");
+
+  if (!container) {
+    return;
+  }
+
+  const books = BOOKS.filter(
+    (book) => book && typeof book.title === "string",
+  );
+
+  if (!books.length) {
+    container.innerHTML =
+      '<p class="articles-status">New volumes are on the way.</p>';
+
+    if (nav) {
+      nav.hidden = true;
+      nav.replaceChildren();
+    }
+
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(books.length / PAGE_SIZE));
+  const requested = Number(new URLSearchParams(location.search).get("page")) || 1;
+  const page = Math.min(totalPages, Math.max(1, requested));
+  const slice = books.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  container.replaceChildren(...slice.map(bookCard));
+
+  if (nav) {
+    renderPagination(nav, page, totalPages);
+  }
+}
+
+renderLibrary();
