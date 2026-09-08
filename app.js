@@ -20,9 +20,72 @@ const PROFILE = {
 };
 
 const PAGE_SIZE = 9;
+const SITE_PAGES = new Set(["index", "library", "book"]);
 const root = document.documentElement;
 const themeButton = document.querySelector(".theme-toggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function usesPrettyRoutes() {
+  return !/\.html$/i.test(location.pathname);
+}
+
+function siteHref(file, params) {
+  const pretty = usesPrettyRoutes();
+  let path = pretty ? String(file).replace(/\.html$/i, "") : file;
+
+  if (pretty && /^index$/i.test(path)) {
+    path = "./";
+  }
+
+  if (!params) {
+    return path;
+  }
+
+  const query =
+    params instanceof URLSearchParams ? params : new URLSearchParams(params);
+  const search = query.toString();
+
+  return search ? `${path}?${search}` : path;
+}
+
+function prettySiteLinks() {
+  if (!usesPrettyRoutes()) {
+    return;
+  }
+
+  document.querySelectorAll("a[href]").forEach((link) => {
+    const raw = link.getAttribute("href");
+
+    if (!raw || !/\.html(\?|#|$)/i.test(raw)) {
+      return;
+    }
+
+    let url;
+
+    try {
+      url = new URL(raw, location.href);
+    } catch {
+      return;
+    }
+
+    if (url.origin !== location.origin) {
+      return;
+    }
+
+    const match = url.pathname.match(/\/(index|library|book)\.html$/i);
+
+    if (!match || !SITE_PAGES.has(match[1].toLowerCase())) {
+      return;
+    }
+
+    const page = match[1].toLowerCase();
+    const next = page === "index" ? "./" : page;
+
+    link.setAttribute("href", `${next}${url.search}${url.hash}`);
+  });
+}
+
+prettySiteLinks();
 
 // Util function to update page theme
 function updateThemeButton() {
@@ -105,11 +168,11 @@ function goToSection(id) {
     sessionStorage.setItem("portfolio-section", id);
   } catch (err) {
     console.error("Section navigation fallback - ", err);
-    location.assign(`index.html#${id}`);
+    location.assign(`${siteHref("index.html")}#${id}`);
     return;
   }
 
-  location.assign("index.html");
+  location.assign(siteHref("index.html"));
 }
 
 document.querySelectorAll(".header a[href*='#'], .footer a[href*='#']").forEach((link) => {
@@ -361,6 +424,66 @@ if (document.querySelector("#articles")) {
   loadArticles();
 }
 
+// mdBook output lives in /public/books/{id}/
+const BOOK_DIR = "./public/books";
+
+function safeBookId(id) {
+  if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(id)) {
+    return null;
+  }
+
+  return id;
+}
+
+function safeBookPage(page) {
+  if (typeof page !== "string" || !page) {
+    return "index.html";
+  }
+
+  const cleaned = page.replace(/^\/+/, "");
+
+  if (
+    cleaned.includes("..") ||
+    !/^[a-z0-9][a-z0-9./-]*\.html$/i.test(cleaned)
+  ) {
+    return "index.html";
+  }
+
+  return cleaned;
+}
+
+function getBookById(id) {
+  const safe = safeBookId(id);
+
+  if (!safe) {
+    return null;
+  }
+
+  return BOOKS.find((book) => book && book.id === safe) || null;
+}
+
+// Standalone mdBook files under /public/books/{id}/
+function bookPageHref(id, page = "index.html") {
+  const book = getBookById(id);
+
+  if (!book) {
+    return null;
+  }
+
+  const file = safeBookPage(page);
+
+  // Trailing slash keeps chapter CSS/JS relative to the book folder
+  if (file === "index.html") {
+    return `${BOOK_DIR}/${book.id}/`;
+  }
+
+  return `${BOOK_DIR}/${book.id}/${file}`;
+}
+
+function bookRouteHref(id, page) {
+  return bookPageHref(id, page);
+}
+
 // Only allow simple cover filenames from /public/cover
 function coverSrc(cover) {
   if (
@@ -373,11 +496,16 @@ function coverSrc(cover) {
   return `./public/cover/${cover}`;
 }
 
-// Create a static book card from BOOKS
+// Create a book card from BOOKS — links when the id can be routed
 function bookCard(book, index) {
-  const card = document.createElement("article");
+  const href = bookRouteHref(book.id);
+  const card = document.createElement(href ? "a" : "article");
 
   card.className = "article-card";
+
+  if (href) {
+    card.href = href;
+  }
 
   const art = document.createElement("div");
 
@@ -424,7 +552,7 @@ function bookCard(book, index) {
   collection.textContent = "AILEXANDRIA";
 
   const hint = document.createElement("span");
-  hint.textContent = "Volume";
+  hint.textContent = href ? "Open book ↗" : "Volume";
 
   bottom.append(collection, hint);
   body.append(meta, title, description, bottom);
@@ -434,7 +562,9 @@ function bookCard(book, index) {
 }
 
 function pageHref(page) {
-  return page <= 1 ? "library.html" : `library.html?page=${page}`;
+  return page <= 1
+    ? siteHref("library.html")
+    : siteHref("library.html", { page });
 }
 
 function paginationItem(label, page, { current = false, disabled = false } = {}) {
@@ -526,4 +656,57 @@ function renderLibrary() {
   }
 }
 
+function showMissingBook(frame, heading) {
+  const empty = document.createElement("p");
+
+  empty.className = "articles-status";
+  empty.innerHTML =
+    `This volume isn’t on the shelf yet. <a href="${siteHref("library.html")}">Back to AIlexandria</a>`;
+
+  frame.replaceWith(empty);
+
+  if (heading) {
+    heading.textContent = "Volume not found.";
+  }
+
+  document.title = "Volume not found — AIlexandria";
+}
+
+// book.html?id= is only a fallback router into the standalone mdBook
+async function renderBook() {
+  const frame = document.querySelector("#book-frame");
+  const heading = document.querySelector("#book-title");
+
+  if (!frame) {
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const book = getBookById(params.get("id"));
+  const href = book ? bookPageHref(book.id, params.get("page")) : null;
+
+  if (!book || !href) {
+    showMissingBook(frame, heading);
+    return;
+  }
+
+  try {
+    const response = await fetch(href, {
+      method: "HEAD",
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Book page missing: ${response.status}`);
+    }
+  } catch (err) {
+    console.error("Failed to open book page - ", err);
+    showMissingBook(frame, heading);
+    return;
+  }
+
+  location.replace(href);
+}
+
 renderLibrary();
+renderBook();

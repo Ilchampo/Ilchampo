@@ -804,6 +804,27 @@ article.article-card {
     color: var(--accent)
 }
 
+.book-reader {
+    padding-top: 48px
+}
+
+.book-reader h1 {
+    font-size: clamp(28px, 3.2vw, 42px);
+    letter-spacing: -1.6px;
+    margin: 0;
+    max-width: 18ch
+}
+
+.book-frame {
+    display: block;
+    width: 100%;
+    min-height: calc(100vh - 280px);
+    height: 78vh;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--card)
+}
+
 .library-hero {
     padding-top: 48px
 }
@@ -1197,6 +1218,19 @@ a.pagination-link:hover {
     .library-copy h1,
     .library-copy h2 {
         font-size: 38px
+    }
+
+    .book-reader {
+        padding-top: 28px
+    }
+
+    .book-reader h1 {
+        max-width: none
+    }
+
+    .book-frame {
+        min-height: 70vh;
+        height: 70vh
     }
 
     .library-hero {
