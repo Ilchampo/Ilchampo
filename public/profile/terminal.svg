@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 176" width="840" height="176" role="img" aria-labelledby="name">
+  <title id="name">Pablo Beltrán · Full-Stack Product Engineer</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0e1c29"/>
+      <stop offset=".48" stop-color="#185160"/>
+      <stop offset=".85" stop-color="#f9b77c"/>
+    </linearGradient>
+    <linearGradient id="night">
+      <stop offset=".46" stop-color="#0c1823"/>
+      <stop offset=".76" stop-color="#0c1823" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="window"><rect width="840" height="176" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#window)">
+    <rect width="840" height="176" fill="url(#sky)"/>
+    <!-- A high valley at dusk, on a four-pixel grid. -->
+    <g transform="scale(4)" shape-rendering="crispEdges">
+      <path fill="#ffcd8b" d="M178 9h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1h-6v-1h-2v-2h-2v-2h-1v-6h1v-2h2v-2h2z"/>
+      <path fill="#ffda9c" opacity=".6" d="M164 19h14v1h-14zM187 16h9v1h-9zM193 14h6v1h-6zM124 22h16v1h-16z"/>
+      <path fill="#31616a" d="M90 27h24v-2h6v-2h6v-3h4v-2h3v2h3v1h3v2h4v2h17v-1h5v-2h4v-1h3v-1h4v2h2v1h4v-1h3v-1h3v-3h4v-1h2v-2h2v-1h3v2h2v1h3v2h4v1h2v24H90z"/>
+      <path fill="#23606a" d="M106 30h14v-2h5v-1h6v-2h4v-2h4v-2h3v-2h4v-1h2v-2h3v-2h2v-2h2v-1h5v1h2v2h2v1h2v2h2v2h2v1h2v2h3v2h4v2h6v2h10v16h-89z"/>
+      <path fill="#478888" d="M158 11h2v1h2v2h2v1h2v2h2v2h2v1h2v2h3v2h4v2h-6v-1h-4v-2h-3v-2h-2v-2h-2v-1h-1v2h-2v-4h-2z"/>
+      <path fill="#b9dbce" d="M146 18h2v-2h3v-2h2v-2h2v-1h5v1h2v2h2v1h2v2h2v2h-3v-1h-2v-2h-2v1h-1v-2h-2v-1h-2v2h-2v-1h-1v2h-3v1h-2v1h-2z"/>
+      <path fill="#fce5bb" d="M158 11h2v1h2v2h2v1h2v2h-2v-1h-2v-1h-2v-2h-2z"/>
+      <path fill="#163f50" d="M86 25h34v1h5v2h6v1h6v2h6v-1h6v-2h5v-1h5v1h3v1h3v1h10v-2h5v-1h3v-1h5v-2h4v-1h3v-1h4v-2h3v-2h4v-1h4v27H86z"/>
+      <path fill="#0f2b3a" d="M96 30h26v-2h4v-2h3v-1h6v2h5v2h3v1h5v1h4v2h7v1h8v-1h7v-1h5v-2h6v-1h6v-2h6v-1h3v-1h5v-2h5v21H96z"/>
+      <path fill="#0b1a26" d="M96 35h29v-1h5v2h5v-1h3v-2h2v-1h3v2h2v-3h3v4h2v1h3v-2h2v2h6v2h4v-2h4v1h4v-2h3v-2h2v-2h2v4h1v-5h2v3h4v-2h5v-1h3v1h4v-3h4v-2h3v-1h4v19H96z"/>
+      <path fill="#eeb684" d="M139 35h1v1h-1zM146 32h1v1h-1zM146 34h1v1h-1zM150 37h2v1h-2zM157 37h1v1h-1zM164 39h2v1h-2zM168 37h1v1h-1zM173 36h2v1h-2zM181 32h1v1h-1zM184 34h1v1h-1zM188 32h2v1h-2zM194 34h1v1h-1zM201 29h1v1h-1zM204 28h2v1h-2z"/>
+      <path fill="#78bbbd" d="M128 35h2v1h-2zM142 33h1v1h-1zM154 36h1v1h-1zM160 39h1v1h-1zM178 33h1v1h-1zM182 35h1v1h-1zM192 32h1v1h-1zM198 31h2v1h-2z"/>
+    </g>
+    <rect width="840" height="176" fill="url(#night)"/>
+    <path stroke="#c4f5eb" stroke-width="2" d="M477 30h2m40 27h2m32-38h2m15 26h2m34-23h2m61 9h2m29-16h2m71 17h2m32-9h2M442 77h2"/>
+    <g font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">
+      <text x="32" y="42" fill="#78e5bc" font-size="18">pablo@quito<tspan fill="#88bde8">:~</tspan><tspan fill="#bdcdd7">$ whoami</tspan></text>
+      <text x="30" y="104" fill="#f2f6f8" font-size="46" font-weight="bold" letter-spacing="-1">Pablo Beltrán</text>
+      <rect x="388" y="69" width="19" height="39" fill="#78e5bc"/>
+      <text x="32" y="141" fill="#bdcdd7" font-size="23">Full-Stack Product Engineer</text>
+    </g>
+  </g>
+</svg>
