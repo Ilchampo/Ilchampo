@@ -1,0 +1,13 @@
+# The old portfolio routes are now sections of a single document.
+/library          /#library      301
+/library.html     /#library      301
+/zupper           /#zupper       301
+/zupper.html      /#zupper       301
+/orimetrics       /#orimetrics   301
+/orimetrics.html  /#orimetrics   301
+/northflank       /#northflank   301
+/northflank.html  /#northflank   301
+
+# mdBook emits the preface under both its chapter name and the book root.
+/public/books/rust-hid-gtk4/00-preface       /public/books/rust-hid-gtk4/  301
+/public/books/rust-hid-gtk4/00-preface.html  /public/books/rust-hid-gtk4/  301

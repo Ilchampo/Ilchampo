@@ -1,0 +1,92 @@
+/* Case studies */
+.story:not(:target) { display: none; }
+.reading { max-width: 760px; margin: auto; }
+.reading .back { display: block; width: fit-content; }
+.reading .identity { display: flex; }
+.story .identity img { border-radius: 11px; }
+.back, .story-meta, .next { font: 14px/1.6 var(--mono); }
+.back { display: inline-block; margin-bottom: 36px; }
+.story h2 {
+  font: 600 clamp(31px, 5vw, 46px)/1.14 var(--mono);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  margin: 22px 0 18px;
+}
+
+.story p { font-size: 17px; line-height: 1.7; text-wrap: pretty; }
+.story header p { font-size: 19px; }
+.story h3 { margin: 38px 0 10px; font: 600 23px/1.35 Inter, system-ui, sans-serif; }
+.story-meta, .next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 30px;
+}
+
+/* The radio group and both worked examples also work with scripts disabled. */
+.example {
+  margin: 26px 0 0;
+  padding: 20px 24px 24px;
+  min-width: 0;
+  font: 14px/1.5 var(--mono);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.example legend { padding: 0 8px; margin-left: -8px; color: var(--muted); }
+.example label {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.example label:hover { color: var(--accent); }
+.example input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 4px; }
+.example input:checked + label { color: var(--on-accent); background: var(--accent); }
+.example input:first-of-type:checked ~ div .second, .example input:last-of-type:checked ~ div .first { display: none; }
+.result dl {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin: 22px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.result dt { color: var(--muted); font-size: 13px; }
+.result dd { margin: 6px 0 0; font-weight: 600; }
+.result dl > div:last-child dd { color: var(--accent); }
+.diff del, .diff ins { display: block; padding: 2px 9px; text-decoration: none; }
+.diff del { background: #e751611c; color: #ffa6aa; }
+.diff ins { background: #17c99018; }
+[data-theme="light"] .diff del { color: #9a2031; }
+
+@media (max-width: 720px) {
+  .story h2 { font-size: clamp(24px, 7vw, 36px); }
+  .story h3 { margin-top: 30px; font-size: 21px; }
+  .story p, .story header p { font-size: 16px; }
+  .back { margin-bottom: 28px; }
+  .example { font-size: 13px; padding: 14px; }
+  .example label { padding: 9px 10px; }
+  .result dl { flex-direction: column; gap: 12px; padding-top: 16px; margin-top: 16px; }
+  .result dl > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; }
+  .result dd { margin: 0; }
+  .next, .next .forward { font-size: 12px; }
+  .next { padding-bottom: 0; border-bottom: none; }
+}
+
+@media (max-width: 440px) {
+  .example label { font-size: 12px; padding-inline: 7px; }
+  .result dl > div { flex-direction: column; }
+}
+
+@media (max-width: 360px) {
+  .example label { width: 100%; text-align: center; }
+  .example label + input + label { margin-top: 6px; }
+}

@@ -43,4 +43,4 @@ I’m exploring Linux input devices by [writing a game controller HID parser in 
 
 Open to remote **Senior Full-Stack Engineer** and **Product Engineer** roles.
 
-[LinkedIn](https://www.linkedin.com/in/pablobeltran1405/) · [Writing on DEV](https://dev.to/pablo_beltran)
+[Portfolio](https://www.ilchampo.com/) · [LinkedIn](https://www.linkedin.com/in/pablobeltran1405/) · [Writing on DEV](https://dev.to/pablo_beltran)

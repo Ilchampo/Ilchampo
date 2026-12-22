@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.ilchampo.com/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/01-architecture</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/02-linux-input-stack</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/03-hid-items</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/04-report-descriptors</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/05-descriptor-parser</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/06-device-discovery</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/07-raw-reports</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/08-reverse-engineering</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/09-controller-state</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/10-controller-decoder</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/11-generic-gamepad</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/12-uhid</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/13-bridge</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/14-daemon</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/15-ipc</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/16-gtk4</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/17-live-ui</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/18-hotplug</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/19-testing</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/20-packaging</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/21-advanced</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/22-milestones</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/appendices/a-hid-reference</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/appendices/b-debugging</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/appendices/c-workspace</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/appendices/d-references</loc></url>
+</urlset>

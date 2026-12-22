@@ -1,419 +1,461 @@
 <!doctype html>
-<html lang="en" data-theme="light">
-<!-- HEAD -->
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f5ef" />
-  <meta name="description"
-    content="Pablo Beltrán — software engineer from Quito, Ecuador. Building thoughtful software, from infrastructure platforms to AI products." />
-  <title>Pablo Beltrán — Software Engineer</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101325">
+  <title>Pablo Beltrán — Full-Stack Product Engineer in Quito</title>
+  <meta name="description" content="I’m Pablo Beltrán, a full-stack product engineer in Quito, Ecuador. I build developer tools and business software with TypeScript, React and Node.js.">
+  <meta name="author" content="Pablo Beltrán">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://www.ilchampo.com/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://www.ilchampo.com/">
+  <meta property="og:site_name" content="Pablo Beltrán">
+  <meta property="og:title" content="Pablo Beltrán — Full-Stack Product Engineer">
+  <meta property="og:description" content="I build developer tools and business software from Quito, Ecuador. Explore my work at Northflank and the stories behind Zupper and Orimetrics.">
+  <meta property="og:image" content="https://www.ilchampo.com/public/profile/portfolio.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pablo Beltrán, Full-Stack Product Engineer, against a pixel-art mountain sunset in Quito.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pablo Beltrán — Full-Stack Product Engineer">
+  <meta name="twitter:description" content="Explore my work on deployment templates at Northflank, procurement at Zupper and dealership software at Orimetrics.">
+  <meta name="twitter:image" content="https://www.ilchampo.com/public/profile/portfolio.png">
+  <meta name="twitter:image:alt" content="Pablo Beltrán, Full-Stack Product Engineer, against a pixel-art mountain sunset in Quito.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.ilchampo.com/#website",
+        "url": "https://www.ilchampo.com/",
+        "name": "Pablo Beltrán",
+        "alternateName": "Ilchampo"
+      },
+      {
+        "@type": "ProfilePage",
+        "url": "https://www.ilchampo.com/",
+        "name": "Pablo Beltrán — Full-Stack Product Engineer in Quito",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://www.ilchampo.com/#website" },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://www.ilchampo.com/#pablo-beltran",
+          "name": "Pablo Beltrán",
+          "alternateName": "Ilchampo",
+          "url": "https://www.ilchampo.com/",
+          "jobTitle": "Full-Stack Product Engineer",
+          "homeLocation": { "@type": "City", "name": "Quito, Ecuador" },
+          "knowsAbout": ["TypeScript", "React", "Node.js", "PostgreSQL", "GraphQL", "Kubernetes"],
+          "sameAs": [
+            "https://github.com/Ilchampo",
+            "https://www.linkedin.com/in/pablobeltran1405/",
+            "https://dev.to/pablo_beltran"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="public/profile/favicon.svg" type="image/svg+xml">
   <script>
     try {
-      document.documentElement.dataset.theme =
-        localStorage.getItem("portfolio-theme") ||
-        (matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light");
-    } catch { }
+      if (localStorage.getItem("portfolio-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="app.js" defer></script>
+  <link rel="preload" href="public/fonts/fira-code-latin-v27.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="app.js"></script>
+  <script defer src="terminal.js"></script>
 </head>
-
-<!-- BODY -->
-<body>
-  <!-- HEADER -->
-  <header class="header wrap">
-    <a class="wordmark" href="#home" aria-label="Pablo Beltrán home">pb<span>~</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#library">Library</a><a
-        href="#writing">Writing</a>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="wordmark" href="#home" aria-label="pb~ Pablo Beltrán home">pb~</a>
+    <nav aria-label="Main">
+      <a href="#about"><span>1</span>Profile</a>
+      <a href="#projects"><span>2</span>Projects</a>
+      <a href="#experience"><span>3</span>Experience</a>
+      <a href="#lab"><span>4</span>Lab</a>
     </nav>
-    <div class="header-actions">
-      <a class="library-access" href="library.html" aria-label="Open AIlexandria" title="AIlexandria">
-        <span aria-hidden="true">✳</span>
-      </a>
-      <button class="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
-        <span class="theme-icon" aria-hidden="true">☾</span>
-      </button>
-    </div>
+    <div class="clock">Quito <time id="quito-time" aria-label="Local time in Quito">UTC−5</time></div>
+    <a class="availability" href="#contact">Open to work</a>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main id="home">
-    <!-- HERO SECTION -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          SOFTWARE ENGINEER · QUITO, ECUADOR
-        </div>
-        <h1 id="hero-title">
-          Thoughtful code.<br />A little <em>ocean soul.</em>
-        </h1>
-        <p>
-          I'm Pablo, a software engineer building things that make a
-          difference. Usually between a few lines of code and the next wave.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#experience">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link"
-            href="#about">A little about me <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-note">
-          <span aria-hidden="true">⌘</span> Ex-Northflank
-          <span class="note-divider">/</span> Looking for new challenges
-        </div>
-      </div>
-
-      <!-- COAST GRAPHIC -->
-      <div class="coast"
-        aria-label="Animated coastal illustration with ocean waves, a surfboard, sand, seagulls, and the sun or moon"
-        role="img">
-        <svg class="coast-art" viewBox="0 0 700 650" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x2="0" y2="1">
-              <stop stop-color="var(--sky-top)" />
-              <stop offset="1" stop-color="var(--sky-bottom)" />
-            </linearGradient>
-            <linearGradient id="sea" x2="0.5" y2="1">
-              <stop stop-color="var(--sea-top)" />
-              <stop offset="1" stop-color="var(--sea-bottom)" />
-            </linearGradient>
-            <linearGradient id="sand" x2="0" y2="1">
-              <stop stop-color="var(--sand-top)" />
-              <stop offset="1" stop-color="var(--sand-bottom)" />
-            </linearGradient>
-            <linearGradient id="wave" x2="0" y2="1">
-              <stop stop-color="#85c6b6" />
-              <stop offset="1" stop-color="#2c8c80" />
-            </linearGradient>
-            <pattern id="grain" width="27" height="31" patternUnits="userSpaceOnUse">
-              <circle cx="4" cy="9" r=".7" fill="#9e8f6c" opacity=".3" />
-              <circle cx="19" cy="25" r=".8" fill="#9e8f6c" opacity=".24" />
-            </pattern>
-          </defs>
-          <path fill="url(#sky)" d="M0 0H700V650H0z" />
-          <g class="celestial">
-            <circle class="sun-glow" cx="497" cy="149" r="80" fill="#f4d8a1" opacity=".18" />
-            <circle class="sun" cx="497" cy="149" r="49" fill="#edc57d" />
-            <path class="moon" d="M520 104a49 49 0 1 0 25 76 48 48 0 0 1-25-76" fill="#f2e7c9" />
-          </g>
-          <g class="stars" fill="#ede7d0">
-            <circle cx="120" cy="93" r="2" />
-            <circle cx="342" cy="80" r="1.5" />
-            <circle cx="589" cy="249" r="1.5" />
-            <circle cx="281" cy="180" r="2" />
-            <circle cx="612" cy="73" r="2" />
-          </g>
-          <path d="M0 305Q80 277 141 300T285 302T439 303T700 297V650H0" fill="url(#sea)" />
-          <g fill="none" stroke="#d4ebe2" stroke-width="1" opacity=".4">
-            <path d="M28 325h119m46-9h105m143 16h176M331 348h60m-232 8h110m234 0h62" />
-          </g>
-          <g class="birds" fill="none" stroke="var(--bird)" stroke-width="2.8" stroke-linecap="round">
-            <path d="M175 167q12-10 24 2 10-13 23-6" />
-            <path d="M257 203q8-7 17 1 7-10 16-5" />
-            <path d="M140 217q7-6 15 1 6-8 14-3" />
-          </g>
-          <g class="rolling-wave">
-            <path
-              d="M-40 424C91 430 130 394 208 365C299 331 373 362 394 404C354 384 335 400 354 420C420 476 561 405 741 394V650H-40Z"
-              fill="url(#wave)" />
-            <path d="M-40 424C91 430 130 394 208 365C299 331 373 362 394 404C362 384 330 397 354 420" fill="none"
-              stroke="#e8f2e7" stroke-width="9" stroke-linecap="round" />
-            <path d="M107 429C208 410 262 351 345 390M163 449C229 427 263 399 304 397" fill="none" stroke="#bde0d1"
-              stroke-width="2" opacity=".6" />
-          </g>
-          <path d="M-20 498C107 557 212 472 342 491C473 510 527 477 720 487V680H-20Z" fill="#a8d3be" />
-          <path class="shore-foam" d="M-20 511C108 568 209 487 343 505C471 525 538 488 720 502" fill="none"
-            stroke="#f3f3de" stroke-width="13" />
-          <path d="M-20 521C108 578 209 497 343 515C471 535 538 498 720 512V680H-20Z" fill="url(#sand)" />
-          <path d="M0 537C108 590 209 511 343 529C471 548 538 512 700 526V650H0Z" fill="url(#grain)" />
-          <ellipse cx="493" cy="572" rx="62" ry="10" fill="#807960" opacity=".15" transform="rotate(-12 493 572)" />
-          <g class="surfboard" transform="rotate(17 497 476)">
-            <path d="M497 345C467 370 471 512 483 576Q497 586 511 576C523 512 527 370 497 345Z" fill="#f8f2dc"
-              stroke="#d3cbb0" stroke-width="1.5" />
-            <path d="M493 351h8v225h-8z" fill="#d88d63" />
-            <path d="M475 462h44v28h-44z" fill="#2b7770" />
-            <path d="M475 474h44v4h-44z" fill="#f8f2dc" />
-            <path d="M497 555v16" stroke="#746a53" stroke-width="3" stroke-linecap="round" />
-          </g>
-          <g fill="none" stroke="#9d9d78" stroke-width="2" stroke-linecap="round">
-            <path d="M70 610q2-25-9-40m9 40q-2-22 13-31m-13 31q-10-16-20-18M95 615q-2-18 8-27" />
-          </g>
-        </svg>
-      </div>
-
-      <!-- BUTTON TO SCROLL DOWN -->
-      <a class="scroll-cue" href="#about"><span>DUCK DIVE TO EXPLORE</span> ↓</a>
-    </section>
-
-    <!-- TICKER SECTION -->
-    <div class="ticker" aria-hidden="true">
-      <div>
-        <span id="ticker-1">ATTENTION TO DETAIL <span>✳</span></span>
-        <span id="ticker-2">THRIVE IN FAST ENVIRONEMNTS <span>✳</span></span>
-        <span id="ticker-3">PASSIONATED FOR LEARNING <span>✳</span></span>
-        <span id="ticker-4">START UP MINDED <span>✳</span></span>
-        <span id="ticker-4">CURIOUS <span>✳</span></span>
-        <span id="ticker-4">SMART WORKER <span>✳</span></span>
-      </div>
-    </div>
-
-    <!-- ABOUT ME SECTION -->
-    <section id="about" class="section wrap about">
-      <div>
-        <div class="eyebrow section-label">
-          01 / THE PERSON BEHIND THE CODE
-        </div>
-        <h2>A curious mind.<br />A coastal state of mind.</h2>
-      </div>
-      <div class="about-copy">
-        <p>
-          I'm a software engineer from Quito, Ecuador, with a master's degree
-          in Business Intelligence & Data Analytics. I enjoy turning complex
-          problems into software that feels simple.
-        </p>
-        <p>
-          Outside the terminal, you'll find me travelling chasing waves, on
-          the MMA or BJJ mats, or picking up my guitar. At home, my two cats,
-          Nina & Sasha, keep a close eye on the keyboard.
-        </p>
-        <div class="interest-tags">
-          <span>↟ Quito, Ecuador</span><span>≈ Surfing</span><span>✳ MMA & BJJ</span><span>♫ Guitar</span><span>ↀ Cat
-            person</span>
+  <main id="main" class="desktop">
+    <section class="tile hero" id="about" aria-labelledby="name">
+      <!-- The Quito skyline from the GitHub profile, with a daylight palette in light mode. -->
+      <svg class="landscape" viewBox="360 0 480 176" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#0e1c29"/>
+            <stop offset=".48" stop-color="#185160"/>
+            <stop offset=".85" stop-color="#f9b77c"/>
+          </linearGradient>
+        </defs>
+        <rect x="360" width="480" height="176" fill="url(#sky)"/>
+        <g transform="scale(4)" shape-rendering="crispEdges">
+          <path class="sun" fill="#ffcd8b" d="M178 9h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1h-6v-1h-2v-2h-2v-2h-1v-6h1v-2h2v-2h2z"/>
+          <path class="haze" fill="#ffda9c" opacity=".6" d="M164 19h14v1h-14zM187 16h9v1h-9zM193 14h6v1h-6zM124 22h16v1h-16z"/>
+          <path class="ridge" fill="#31616a" d="M90 27h24v-2h6v-2h6v-3h4v-2h3v2h3v1h3v2h4v2h17v-1h5v-2h4v-1h3v-1h4v2h2v1h4v-1h3v-1h3v-3h4v-1h2v-2h2v-1h3v2h2v1h3v2h4v1h2v24H90z"/>
+          <path class="summit" fill="#23606a" d="M106 30h14v-2h5v-1h6v-2h4v-2h4v-2h3v-2h4v-1h2v-2h3v-2h2v-2h2v-1h5v1h2v2h2v1h2v2h2v2h2v1h2v2h3v2h4v2h6v2h10v16h-89z"/>
+          <path class="slope" fill="#478888" d="M158 11h2v1h2v2h2v1h2v2h2v2h2v1h2v2h3v2h4v2h-6v-1h-4v-2h-3v-2h-2v-2h-2v-1h-1v2h-2v-4h-2z"/>
+          <path class="snow" fill="#b9dbce" d="M146 18h2v-2h3v-2h2v-2h2v-1h5v1h2v2h2v1h2v2h2v2h-3v-1h-2v-2h-2v1h-1v-2h-2v-1h-2v2h-2v-1h-1v2h-3v1h-2v1h-2z"/>
+          <path class="snow-light" fill="#fce5bb" d="M158 11h2v1h2v2h2v1h2v2h-2v-1h-2v-1h-2v-2h-2z"/>
+          <path class="hills" fill="#163f50" d="M86 25h34v1h5v2h6v1h6v2h6v-1h6v-2h5v-1h5v1h3v1h3v1h10v-2h5v-1h3v-1h5v-2h4v-1h3v-1h4v-2h3v-2h4v-1h4v27H86z"/>
+          <path class="valley" fill="#0f2b3a" d="M96 30h26v-2h4v-2h3v-1h6v2h5v2h3v1h5v1h4v2h7v1h8v-1h7v-1h5v-2h6v-1h6v-2h6v-1h3v-1h5v-2h5v21H96z"/>
+          <path class="city" fill="#0c1124" d="M96 35h29v-1h5v2h5v-1h3v-2h2v-1h3v2h2v-3h3v4h2v1h3v-2h2v2h6v2h4v-2h4v1h4v-2h3v-2h2v-2h2v4h1v-5h2v3h4v-2h5v-1h3v1h4v-3h4v-2h3v-1h4v19H96z"/>
+          <path class="lights" fill="#eeb684" d="M139 35h1v1h-1zM146 32h1v1h-1zM146 34h1v1h-1zM150 37h2v1h-2zM157 37h1v1h-1zM164 39h2v1h-2zM168 37h1v1h-1zM173 36h2v1h-2zM181 32h1v1h-1zM184 34h1v1h-1zM188 32h2v1h-2zM194 34h1v1h-1zM201 29h1v1h-1zM204 28h2v1h-2z"/>
+          <path class="windows" fill="#78bbbd" d="M128 35h2v1h-2zM142 33h1v1h-1zM154 36h1v1h-1zM160 39h1v1h-1zM178 33h1v1h-1zM182 35h1v1h-1zM192 32h1v1h-1zM198 31h2v1h-2z"/>
+          <path class="clouds" fill="#fff" d="M116 12h5v-1h2v-1h4v1h3v1h5v1h-19zM147 6h6V5h4v1h5v1h-15zM191 8h4V7h3V6h4v1h2v1h4v1h-17z"/>
+        </g>
+        <g class="stars" stroke="#c4f5eb" stroke-width="2">
+          <path d="M712 28h2m70-10h2m16 18h2"/>
+          <path d="M744 14h2m70 11h2M531 60h2"/>
+        </g>
+      </svg>
+      <div class="intro">
+        <p class="prompt"><span>pablo@quito</span><span>:~</span>$ whoami</p>
+        <h1 id="name">Pablo Beltrán</h1>
+        <p class="role">Full-Stack Product Engineer</p>
+        <p class="location">Quito, Ecuador <span>· UTC−5</span></p>
+        <div class="links">
+          <a class="primary" href="mailto:beltranflores.juan@gmail.com">Get in touch</a>
+          <a class="external" href="https://github.com/Ilchampo">GitHub</a>
+          <a class="external" href="https://www.linkedin.com/in/pablobeltran1405/">LinkedIn</a>
         </div>
       </div>
     </section>
 
-    <!-- WORK EXPERIENCE SECTION -->
-    <section id="experience" class="section wrap">
-      <div class="section-heading">
+    <section class="tile stack" id="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title"><span aria-hidden="true">~/</span>stack</h2>
+      <dl>
         <div>
-          <div class="eyebrow section-label">02 / RIDING THE TECH WAVE</div>
-          <h2>Great teams. Meaningful work.</h2>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Languages</dt>
+          <dd>TypeScript, JavaScript, SQL, Python, C#</dd>
         </div>
-        <span class="section-aside">Riding since 2020</span>
-      </div>
-
-      <!-- EXPERIENCE LIST -->
-      <div class="experience-list">
-        <!-- ASTROBIT -->
-        <details class="job" open>
-          <summary>
-            <img class="company-icon" src="./public/companies/astrobit_llc_logo.jpeg" alt="Astrobit Logo" />
-            <span class="job-title"><strong>Astrobit <span class="badge">CURRENT</span></strong><span>Founder & Software
-                Engineer</span></span><span class="job-date">Jan 2020 — Present<span>Remote</span></span><span
-              class="expand">+</span>
-          </summary>
-          <div class="job-content">
-            <p>
-              Founded a software studio delivering AI products, SaaS
-              platforms, internal tools, and startup websites. Owning
-              discovery, architecture, implementation, deployment, cost
-              analysis, and ongoing maintenance.
-            </p>
-            <div class="skills">
-              <span>Node.js</span>
-              <span>Typescript</span>
-              <span>React.js</span>
-              <span>PostgreSQL</span>
-              <span>MongoDB</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- NORTHFLANK - DEFAULT OPEN -->
-        <details class="job">
-          <summary>
-            <img class="company-icon" src="./public/companies/northflank_ltd_logo.jpeg" alt="Northflank Logo" />
-            <span class="job-title"><strong>Northflank
-                <span class="small-label">Series A, $22M+</span></strong><span>Software Engineer
-              </span></span><span class="job-date">Aug 2025 — Sep
-              2026<span>Remote</span></span><span class="expand">+</span>
-          </summary>
-          <div class="job-content">
-            <p>
-              Owning the architecture, implementation, deployment, and
-              maintenance of core platform capabilities: Load Balancers,
-              Template Versioning, and Environment Variables V2.
-            </p>
-            <ul>
-              <li>
-                Delivered production infrastructure for Scaler, GovTech
-                Singapore, and Directus, improving DevOps workflows and
-                configuration speed.
-              </li>
-              <li>
-                Partnered on Gradual Rollouts and Preview Environments, and
-                modernized legacy UX with reusable React components and
-                stronger frontend system design.
-              </li>
-            </ul>
-            <div class="skills">
-              <span>Node.js</span>
-              <span>Typescript</span>
-              <span>React.js</span>
-              <span>Kubernetes</span>
-              <span>Docker</span>
-              <span>MongoDB</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- TREBOL YC W22 -->
-        <details class="job">
-          <summary>
-            <img class="company-icon" src="./public/companies/trebolhq_logo.jpeg" alt="Trebol Logo" />
-            <span class="job-title"><strong>Trébol <span class="small-label">YC W22</span></strong><span>Software
-                Engineer</span></span><span class="job-date">Sep 2024 — May 2025<span>Remote</span></span><span
-              class="expand">+</span>
-          </summary>
-          <div class="job-content">
-            <ul>
-              <li>
-                Designed and shipped Node.js document automation workflows
-                that reduced operational processing time by 13%.
-              </li>
-              <li>
-                Refactored legacy code and migrated applications from Svelte 4
-                to Svelte 5, improving maintainability and runtime
-                performance.
-              </li>
-            </ul>
-            <div class="skills">
-              <span>Node.js</span>
-              <span>Typescript</span>
-              <span>Svelte</span>
-              <span>PostgreSQL</span>
-              <span>AWS</span>
-              <span>Serverless</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- QS -->
-        <details class="job">
-          <summary>
-            <img class="company-icon" src="./public/companies/qs_logo.jpeg" alt="Quacquarelli Symonds Logo" />
-            <span class="job-title"><strong>QS Quacquarelli
-                Symonds (Former 1Mentor)</strong><span>Software Engineer I → II</span></span><span class="job-date">Mar
-              2023 — Sep
-              2024<span>Remote</span></span><span class="expand">+</span>
-          </summary>
-          <div class="job-content">
-            <ul>
-              <li>
-                Promoted after owning full-stack delivery across React,
-                Node.js, NestJS, PostgreSQL, and GraphQL for products used by
-                30+ institutions.
-              </li>
-              <li>
-                Shipped student-profile PDF generation, localized skill
-                recommendations, and institution-specific customization from
-                API design through frontend implementation.
-              </li>
-              <li>
-                Reduced specialized deployment times from minutes to seconds
-                by redesigning encrypted environment-variable management on
-                GCP.
-              </li>
-            </ul>
-            <div class="skills">
-              <span>Node.js</span>
-              <span>Typescript</span>
-              <span>React.js</span>
-              <span>PostgreSQL</span>
-              <span>GraphQL</span>
-              <span>GCP</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- Rocket Rez -->
-        <details class="job">
-          <summary>
-            <img class="company-icon" src="./public/companies/rocketrez_logo.jpeg" alt="RocketRez Logo" />
-            <span class="job-title"><strong>RocketRez (Former TourOpp)</strong><span>Software
-                Engineer</span></span><span class="job-date">May 2022 — Mar 2023<span>Remote</span></span><span
-              class="expand">+</span>
-          </summary>
-          <div class="job-content">
-            <p>
-              Unified SMS, Email, and RocketPass communication under one
-              messaging API and redesigned the Messaging Center for better
-              usability and accessibility.
-            </p>
-            <div class="skills">
-              <span>C#</span>
-              <span>.Net Framework</span>
-              <span>Ember.js</span>
-              <span>MySQL</span>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- AILEXANDRIA -->
-    <section id="library" class="wrap library-section">
-      <div class="library-card">
-        <div class="library-copy">
-          <div class="eyebrow section-label">03 / A PLACE FOR CURIOSITY</div>
-          <h2>Welcome to<br /><em>AIlexandria.</em></h2>
-          <p>
-            My little library on the internet. A growing collection of AI books
-            and ideas, served with mdBook. For the things worth slowing down
-            and diving into.
-          </p>
-          <a class="button library-link" href="library.html">Explore the library <span
-              aria-hidden="true">↗</span></a><span class="library-note">A PERSONAL LIBRARY · AI GENERATED</span>
-        </div>
-        <div class="book-scene" aria-hidden="true">
-          <div class="book book-one">
-            <span>NOTES ON<br />BUILDING</span><small>01</small>
-          </div>
-          <div class="book book-two">
-            <span>THE ART OF<br />CURIOSITY</span>
-            <div>✳</div>
-            <small>AILEXANDRIA</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DEV TO BLOGS -->
-    <section id="writing" class="section wrap">
-      <div class="section-heading">
         <div>
-          <div class="eyebrow section-label">04 / NOTES FROM THE JOURNEY</div>
-          <h2>A few things I've written.</h2>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>Frontend</dt>
+          <dd>React, Svelte, React Native, Tailwind CSS</dd>
         </div>
-        <a class="text-link" href="https://dev.to/pablo_beltran" target="_blank" rel="noopener noreferrer">All posts on
-          dev.to ↗</a>
-      </div>
-      <div id="articles" class="articles" aria-live="polite" aria-busy="true">
-        <p class="articles-status">
-          Bringing in the latest notes from dev.to…
-        </p>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Backend</dt>
+          <dd>Node.js, Bun, NestJS, GraphQL, PostgreSQL</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a5 5 0 0 1-.5-10 7 7 0 0 1 13.4 1.4A4.3 4.3 0 0 1 18 19z"/></svg>Platform</dt>
+          <dd>Linux, Docker, Kubernetes, AWS, Kafka</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="tile projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title"><span aria-hidden="true">~/</span>projects</h2>
+      <div class="project-list">
+        <article class="project">
+          <a class="identity" href="https://www.zupper.ai">
+            <img src="public/profile/zupper.svg" width="62" height="62" alt="">
+            <div><strong>Zupper</strong><small>Procurement automation</small></div>
+          </a>
+          <h3>One part number, two different valves</h3>
+          <p>I co-founded Zupper and built the first pilot in four weeks. When two companies use the same part number, each buyer sees their own match and the spreadsheet cell it came from.</p>
+          <small>TypeScript · Python · PostgreSQL</small>
+          <a class="forward" href="#zupper">Read the Zupper case study</a>
+        </article>
+
+        <article class="project">
+          <a class="identity" href="https://www.orimetrics.com">
+            <img src="public/profile/orimetrics.svg" width="62" height="62" alt="">
+            <div><strong>Orimetrics</strong><small>Dealership software</small></div>
+          </a>
+          <h3>One car, two sales, separate costs</h3>
+          <p>A dealership in Ecuador still uses the ERP I built. That work inspired Orimetrics, where I track each stay in inventory so a dealer can calculate profit separately on each sale.</p>
+          <small>React · Bun · Elysia · PostgreSQL</small>
+          <a class="forward" href="#orimetrics">Read the Orimetrics case study</a>
+        </article>
       </div>
     </section>
 
-    <!-- CLOSING SECTION -->
-    <section class="closing wrap">
-      <span class="closing-wave" aria-hidden="true">≈</span>
-      <h2>There's always another wave.</h2>
-      <p>And another interesting problem to solve. Let's connect.</p>
-      <div class="contact-links">
-        <a href="https://dev.to/pablo_beltran" target="_blank" rel="noopener noreferrer">Find me on dev.to ↗</a>
+    <section class="tile experience" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title"><span aria-hidden="true">~/</span>experience</h2>
+      <article class="job">
+        <img src="public/companies/northflank_ltd_logo.jpeg" width="44" height="44" alt="">
+        <div>
+          <h3>Northflank</h3>
+          <small>Software Engineer</small>
+        </div>
+        <small>Aug 2025 – Jun 2026</small>
+        <div class="details">
+          <p>I built versioning for deployment templates and global secrets. Engineers could compare conflicting edits in a diff view before saving.</p>
+          <a class="forward" href="#northflank">How I handled concurrent edits</a>
+        </div>
+      </article>
+      <article class="job">
+        <img src="public/companies/trebolhq_logo.jpeg" width="44" height="44" alt="">
+        <div>
+          <h3>Trébol</h3>
+          <small>Software Engineer</small>
+        </div>
+        <small>Sep 2024 – May 2025</small>
+        <div class="details">
+          <p>I led document automation with Node.js and Kafka on AWS. I also worked on build performance. Benchmarks showed <strong>13% lower memory usage</strong> and faster builds.</p>
+        </div>
+      </article>
+      <article class="job">
+        <img src="public/companies/qs_logo.jpeg" width="44" height="44" alt="">
+        <div>
+          <h3>1Mentor / QS</h3>
+          <small>Software Engineer I → II</small>
+        </div>
+        <small>Mar 2023 – Sep 2024</small>
+        <div class="details">
+          <p>I built services for over 10,000 users across 30+ institutions. After my promotion, I led work on student profile PDF exports for advisors.</p>
+        </div>
+      </article>
+      <article class="job">
+        <img src="public/companies/rocketrez_logo.jpeg" width="44" height="44" alt="">
+        <div>
+          <h3>TourOpp / RocketRez</h3>
+          <small>Software Engineer</small>
+        </div>
+        <small>May 2022 – Mar 2023</small>
+        <div class="details">
+          <p>I unified SMS, email and RocketPass under one messaging API and redesigned the messaging center for accessibility.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Case study links reveal one full-width window, including on a direct visit. -->
+    <article class="tile story" id="zupper" tabindex="-1" aria-labelledby="zupper-title">
+      <div class="reading">
+        <a class="back" href="#projects">← Back to projects</a>
+        <header>
+          <div class="identity">
+            <img src="public/profile/zupper.svg" width="50" height="50" alt="">
+            <div><strong>Zupper</strong><small>Co-founder · Procurement automation</small></div>
+          </div>
+          <h2 id="zupper-title">One part number, two different valves</h2>
+          <p>I co-founded Zupper to help buyers compare supplier quotes and prepare purchase orders. I built our first pilot in four weeks for a single company. Adding a second company changed what it meant to find a part.</p>
+        </header>
+
+        <h3>Which valve did the buyer ask for?</h3>
+        <p>I tested the lookup with two fictional companies. Both used the same part number, one for a stainless steel valve and the other for a brass valve. Switch buyers in this example to see which spreadsheet supplies the answer.</p>
+        <fieldset class="example">
+          <legend>Buyer’s company</legend>
+          <input class="sr-only" type="radio" name="zupper-scenario" id="zupper-first" checked>
+          <label for="zupper-first">Company A</label>
+          <input class="sr-only" type="radio" name="zupper-scenario" id="zupper-second">
+          <label for="zupper-second">Company B</label>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="result first">
+              <dl>
+                <div><dt>Part number</dt><dd>V-204</dd></div>
+                <div><dt>Match</dt><dd>Stainless steel valve</dd></div>
+                <div><dt>Source cell</dt><dd>A.xlsx · Parts!C18</dd></div>
+              </dl>
+            </div>
+            <div class="result second">
+              <dl>
+                <div><dt>Part number</dt><dd>V-204</dd></div>
+                <div><dt>Match</dt><dd>Brass valve</dd></div>
+                <div><dt>Source cell</dt><dd>B.xlsx · Parts!F42</dd></div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+
+        <h3>Start with the company</h3>
+        <p>A part number makes sense inside a particular catalog. I scoped the lookup to the buyer’s company before matching the number. That kept the other company’s inventory out of the results, even when the codes were identical.</p>
+
+        <h3>Keep the evidence with the answer</h3>
+        <p>When a quote looks wrong, a buyer needs to check the original entry. I kept the workbook and cell with each match so they could go straight to the source. In the demo, each buyer saw only their own valve and its source cell.</p>
+
+        <h3>Where automation stops</h3>
+        <p>I separated the TypeScript API from the Python workers that process documents in the background. AI extracts line items, business rules check them, and the buyer decides what to approve.</p>
+
+        <div class="story-meta">
+          <small>TypeScript · Python · PostgreSQL</small>
+          <a class="external" href="https://www.zupper.ai">Visit Zupper</a>
+        </div>
+        <nav class="next" aria-label="More work after zupper">
+          <a href="#projects">← All projects</a>
+          <a class="forward" href="#orimetrics">Next · Orimetrics</a>
+        </nav>
+      </div>
+    </article>
+
+    <article class="tile story" id="orimetrics" tabindex="-1" aria-labelledby="orimetrics-title">
+      <div class="reading">
+        <a class="back" href="#projects">← Back to projects</a>
+        <header>
+          <div class="identity">
+            <img src="public/profile/orimetrics.svg" width="50" height="50" alt="">
+            <div><strong>Orimetrics</strong><small>Solo developer · Dealership software</small></div>
+          </div>
+          <h2 id="orimetrics-title">One car, two sales, separate costs</h2>
+          <p>An Ecuadorian dealership still uses the inventory and sales system I built for them. That work inspired Orimetrics, a separate product I’m building for dealers who manage vehicles across branches.</p>
+        </header>
+
+        <h3>Which repairs belong to the next sale?</h3>
+        <p>Imagine a dealer spends $300 on repairs. Later, the same car needs another $80 of work. The cost depends on what happened between those two repairs.</p>
+        <fieldset class="example">
+          <legend>Between repairs</legend>
+          <input class="sr-only" type="radio" name="orimetrics-scenario" id="orimetrics-first" checked>
+          <label for="orimetrics-first">Sold and returned</label>
+          <input class="sr-only" type="radio" name="orimetrics-scenario" id="orimetrics-second">
+          <label for="orimetrics-second">Branch transfer</label>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="result first">
+              <dl>
+                <div><dt>First repair</dt><dd>$300 · Stock 41</dd></div>
+                <div><dt>Next repair</dt><dd>$80 · Stock 57</dd></div>
+                <div><dt>Repairs on next sale</dt><dd>$80</dd></div>
+              </dl>
+            </div>
+            <div class="result second">
+              <dl>
+                <div><dt>First repair</dt><dd>$300 · Stock 41</dd></div>
+                <div><dt>Next repair</dt><dd>$80 · Stock 41</dd></div>
+                <div><dt>Repairs on next sale</dt><dd>$380</dd></div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+
+        <h3>One vehicle, several stays in inventory</h3>
+        <p>I gave the car a permanent record and each stay in inventory its own stock number. Expenses and sales belong to that stay. When a sold car comes back, a new stay begins. The first sale keeps its $300 repair, so the dealer only counts the $80 repair against the second sale.</p>
+
+        <h3>A transfer changes the location</h3>
+        <p>If the dealer moves the car to another branch, the dealership still owns it. I keep the same stock number and update the branch. Both repairs now belong to the same sale.</p>
+
+        <h3>What the dealer can check</h3>
+        <p>A dealer can follow the car’s history across branches and still see which expenses went into the profit calculation for each sale. The earlier sale stays intact when the car comes back.</p>
+
+        <div class="story-meta">
+          <small>React · TypeScript · Bun · Elysia · PostgreSQL</small>
+          <a class="external" href="https://www.orimetrics.com">Visit Orimetrics</a>
+        </div>
+        <nav class="next" aria-label="More work after orimetrics">
+          <a href="#projects">← All projects</a>
+          <a class="forward" href="#northflank">Next · Northflank</a>
+        </nav>
+      </div>
+    </article>
+
+    <article class="tile story" id="northflank" tabindex="-1" aria-labelledby="northflank-title">
+      <div class="reading">
+        <a class="back" href="#experience">← Back to experience</a>
+        <header>
+          <div class="identity">
+            <img src="public/companies/northflank_ltd_logo.jpeg" width="50" height="50" alt="">
+            <div><strong>Northflank</strong><small>Software Engineer · Aug 2025 – Jun 2026</small></div>
+          </div>
+          <h2 id="northflank-title">Two engineers, one deployment template</h2>
+          <p>At Northflank, I built versioning for deployment templates. The tricky part was what happened when two engineers opened the same version and both tried to save.</p>
+        </header>
+
+        <h3>Who gets to save first?</h3>
+        <p>In this example, two engineers open version 7 with two replicas. Ana wants three replicas and Leo wants four. Choose who saves first to see the conflict from the second editor’s perspective.</p>
+        <fieldset class="example">
+          <legend>First to save</legend>
+          <input class="sr-only" type="radio" name="northflank-scenario" id="northflank-first" checked>
+          <label for="northflank-first">Ana</label>
+          <input class="sr-only" type="radio" name="northflank-scenario" id="northflank-second">
+          <label for="northflank-second">Leo</label>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="result first">
+              <dl>
+                <div><dt>Saved · v8</dt><dd>Ana · 3 replicas</dd></div>
+                <div><dt>Draft based on v7</dt><dd>Leo · 4 replicas</dd></div>
+                <div><dt>Leo’s diff</dt><dd class="diff"><del>− replicas: 3</del><ins>+ replicas: 4</ins></dd></div>
+              </dl>
+            </div>
+            <div class="result second">
+              <dl>
+                <div><dt>Saved · v8</dt><dd>Leo · 4 replicas</dd></div>
+                <div><dt>Draft based on v7</dt><dd>Ana · 3 replicas</dd></div>
+                <div><dt>Ana’s diff</dt><dd class="diff"><del>− replicas: 4</del><ins>+ replicas: 3</ins></dd></div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+
+        <h3>Coordinate the writes</h3>
+        <p>I used transaction locks to coordinate saves. Only one save could advance the template version at a time. By the time the second save went through the version check, the engineer’s draft was already one version behind.</p>
+
+        <h3>Give the second editor a choice</h3>
+        <p>A warning alone would have left the engineer guessing which changes mattered. The editor told them a newer version existed and showed a diff so they could compare the saved changes with their draft and resolve the conflict.</p>
+
+        <h3>Why both pieces mattered</h3>
+        <p>The lock put the saves in order. The diff showed the second engineer what their save would overwrite. In the example above, the engineers still decide how many replicas the service needs.</p>
+
+        <div class="story-meta">
+          <small>Deployment templates · Transaction locks · React</small>
+        </div>
+        <nav class="next" aria-label="More work after northflank">
+          <a href="#experience">← All experience</a>
+          <a class="forward" href="#zupper">Next · Zupper</a>
+        </nav>
+      </div>
+    </article>
+
+    <section class="tile lab" id="lab" aria-labelledby="lab-title">
+      <h2 id="lab-title"><span aria-hidden="true">~/</span>lab</h2>
+      <svg class="pixel-icon" viewBox="0 0 28 20" aria-hidden="true">
+        <path fill="currentColor" d="M3 3h3V1h5v2h6V1h5v2h3v3h1v5h1v6h-2v2h-4v-2h-2v-3H9v3H7v2H3v-2H1v-6h1V6h1z"/>
+        <path fill="var(--bg)" d="M6 6h2v2h2v2H8v2H6v-2H4V8h2zM20 6h2v2h-2zM18 9h2v2h-2zM22 9h2v2h-2z"/>
+      </svg>
+      <h3>A game controller on Linux</h3>
+      <p>How does a button press reach a game? I’m writing a parser in Rust to understand how a controller describes its buttons and axes through USB HID.</p>
+      <a class="external" href="https://github.com/Ilchampo/ns2pro-linux">View the code on GitHub</a>
+    </section>
+
+    <section class="tile library" id="library" aria-labelledby="library-title">
+      <h2 id="library-title"><span aria-hidden="true">~/</span>library</h2>
+      <svg class="pixel-icon" viewBox="0 0 28 20" aria-hidden="true">
+        <path fill="currentColor" d="M1 2h6v16H1zM9 0h6v18H9zM17 3h5v4h1v3h1v3h1v3h1v2h-5v-3h-1v-3h-1V9h-1V6h-1z"/>
+        <path fill="var(--bg)" d="M2 5h4v1H2zM10 3h4v1h-4zM2 14h4v1H2zM10 14h4v1h-4z"/>
+      </svg>
+      <h3>AIlexandria</h3>
+      <p>I use AI-generated books as study guides for my projects. The first volume follows a Linux controller driver from raw reports to a GTK4 interface.</p>
+      <a class="forward" href="public/books/rust-hid-gtk4/index.html" title="Rust, Linux HID, and GTK4 — Building a Userspace Controller Driver">Read Rust, Linux HID, and GTK4</a>
+    </section>
+
+    <section class="tile writing" id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title"><span aria-hidden="true">~/</span>writing</h2>
+      <div id="articles" aria-live="polite">
+        <a class="post" href="https://dev.to/pablo_beltran/launched-my-first-mobile-application-after-being-kidnapped-using-a-taxi-application-5fh4">
+          <strong>Launched my first mobile application after being kidnapped using a taxi application</strong>
+          <small>Oct 2, 2026 · 6 min read</small>
+        </a>
+        <a class="post" href="https://dev.to/pablo_beltran/my-journey-to-i-use-arch-btw-1200">
+          <strong>My journey to "I use arch btw"</strong>
+          <small>Sep 3, 2026 · 7 min read</small>
+        </a>
+      </div>
+      <a class="external" href="https://dev.to/pablo_beltran">All posts on DEV</a>
+    </section>
+
+    <section class="tile contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><span aria-hidden="true">~/</span>contact</h2>
+      <p>I’m looking for a remote Senior Full-Stack Engineer or Product Engineer role. I like working directly with users and taking an idea from the first conversation through to release.</p>
+      <div class="links">
+        <a class="email" href="mailto:beltranflores.juan@gmail.com">beltranflores.juan@gmail.com</a>
+        <a class="external" href="https://github.com/Ilchampo">GitHub</a>
+        <a class="external" href="https://www.linkedin.com/in/pablobeltran1405/">LinkedIn</a>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer wrap">
-    <a class="wordmark" href="#home">pb<span>~</span></a><span>© <span id="year">2026</span> Pablo
-      Beltrán</span><span>Made with love, inspired by the waves
-      <span aria-hidden="true">≈</span></span><a href="#home" aria-label="Back to top">↑</a>
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Pablo Beltrán</span>
+    <a href="#home">Back to top ↑</a>
   </footer>
 </body>
 </html>

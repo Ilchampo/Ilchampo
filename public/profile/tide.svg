@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" width="1920" height="1200">
+<defs>
+<radialGradient id="sky" cx=".70" cy=".12" r=".85">
+<stop stop-color="#d691f5"/><stop offset=".29" stop-color="#8754ed"/><stop offset=".54" stop-color="#4335bd"/><stop offset=".83" stop-color="#161a60"/><stop offset="1" stop-color="#0b1137"/>
+</radialGradient>
+<linearGradient id="silk" x1=".08" y1=".67" x2=".92" y2=".28">
+<stop stop-color="#241a86"/><stop offset=".22" stop-color="#702bea"/><stop offset=".48" stop-color="#f05dd6"/><stop offset=".73" stop-color="#ff8692"/><stop offset="1" stop-color="#ffdab1"/>
+</linearGradient>
+<radialGradient id="peach" cx=".78" cy=".05" r=".86">
+<stop stop-color="#ffcf91"/><stop offset=".26" stop-color="#ff6a8a"/><stop offset=".55" stop-color="#ce368e"/><stop offset=".77" stop-color="#6022ae"/><stop offset="1" stop-color="#2c1e8a"/>
+</radialGradient>
+<linearGradient id="sea" x1=".34" y1=".95" x2=".65" y2=".05">
+<stop stop-color="#080e32"/><stop offset=".49" stop-color="#14196c"/><stop offset=".8" stop-color="#5039e4"/><stop offset="1" stop-color="#ccadff"/>
+</linearGradient>
+<linearGradient id="wave" x1=".45" y1=".83" x2=".61" y2=".15">
+<stop stop-color="#080e29"/><stop offset=".58" stop-color="#10216b"/><stop offset=".84" stop-color="#1e56ef"/><stop offset="1" stop-color="#47bcff"/>
+</linearGradient>
+<linearGradient id="ice" x1=".2" y1=".9" x2=".98" y2=".2">
+<stop stop-color="#11184c"/><stop offset=".42" stop-color="#1952e2"/><stop offset=".7" stop-color="#23abf8"/><stop offset="1" stop-color="#95fff1"/>
+</linearGradient>
+<radialGradient id="deep" cx=".94" cy="-.12" r=".86">
+<stop stop-color="#0fe0da"/><stop offset=".26" stop-color="#067bcb"/><stop offset=".58" stop-color="#143584"/><stop offset="1" stop-color="#090f2a"/>
+</radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H1920V1200H0Z"/>
+<path fill="url(#silk)" d="M-10 308C632 940 1037 751 1444 211Q1652 -70 1970 -115V1200H-10Z"/>
+<path fill="url(#peach)" d="M-10 318C613 919 1106 718 1484 264Q1720 -21 1970 -92V1200H-10Z"/>
+<path fill="url(#sea)" d="M-10 376C524 740 921 888 1504 347Q1752 106 1970 85V1200H-10Z"/>
+<path fill="url(#wave)" d="M-10 164C334 251 516 703 1021 680S1602 361 1970 272V1200H-10Z"/>
+<path fill="url(#ice)" d="M-10 620C581 488 852 1088 1531 624Q1790 447 1970 469V1200H-10Z"/>
+<path fill="url(#deep)" d="M-10 630C545 509 922 1092 1536 652Q1804 463 1970 480V1200H-10Z"/>
+</svg>
