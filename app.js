@@ -16,6 +16,15 @@ document.querySelector(".header").insertAdjacentHTML("beforeend", `
   </div>
 `);
 
+document.querySelector("#lab").insertAdjacentHTML("beforeend",
+  '<button data-terminal aria-haspopup="dialog">Open terminal</button>');
+
+// Text scaling can make the sticky bar taller than its CSS minimum.
+const header = document.querySelector(".header");
+new ResizeObserver(() => {
+  root.style.setProperty("--measured-bar", header.offsetHeight + "px");
+}).observe(header);
+
 const themeToggle = document.querySelector(".theme-toggle");
 function syncTheme() {
   const dark = root.dataset.theme === "dark";
@@ -59,14 +68,27 @@ let currentWorkspace;
 function markWorkspace() {
   const selected = document.getElementById(location.hash.slice(1));
   const line = Math.min(innerHeight / 3, 200);
-  const active = targets.filter(section => section.getBoundingClientRect().top <= line).pop();
-  let id = active?.id || "about";
-  if (selected && selected.id !== "home") {
+  const [, projects, experience, lab] = targets;
+  const row = projects.getBoundingClientRect();
+  const work = experience.getBoundingClientRect();
+  const labTop = lab.getBoundingClientRect().top;
+  const atBottom = innerHeight + scrollY >= root.scrollHeight - 1;
+  let id = "about";
+  if (row.top <= line) id = "projects";
+  // On a shared row, follow reading order until a visitor chooses a column.
+  const workStart = work.top === row.top ? work.top + work.height / 2 : work.top;
+  if (workStart <= line) id = "experience";
+  if (labTop <= line || (atBottom && labTop < innerHeight / 2)) id = "lab";
+
+  if (selected) {
+    const group = groups[selected.id] || selected.id;
     const rect = selected.getBoundingClientRect();
-    if (rect.top <= line && rect.bottom > line) id = groups[selected.id] || selected.id;
+    // Tall screens can run out of scroll space before the anchor reaches the bar.
+    const reached = rect.top <= line || (atBottom && rect.top < innerHeight);
+    if (reached && rect.bottom > line && targets.some(target => target.id === group)) {
+      id = group;
+    }
   }
-  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 1;
-  if (atBottom && scrollY > 0 && targets.at(-1).getBoundingClientRect().top < innerHeight / 2) id = "lab";
 
   if (currentWorkspace === id) return;
   currentWorkspace = id;
