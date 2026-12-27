@@ -1,0 +1,4 @@
+# Preserve the exported books and their code samples exactly as published.
+public/books/** -text -whitespace linguist-generated=true
+public/books/**/*.pdf binary
+public/books/**/*.epub binary

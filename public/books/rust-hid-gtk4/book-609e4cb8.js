@@ -51,9 +51,10 @@ function mdbook_something_else_has_focus(e) {
             method: 'POST',
             mode: 'cors',
         })
-            .then(response => response.json())
+            .then(response => response.ok ? response.json() : null)
+            .catch(() => null) // Offline readers can still read and copy examples.
             .then(response => {
-            // get list of crates available in the rust playground
+                if (!Array.isArray(response?.crates)) return;
                 const playground_crates = response.crates.map(item => item['id']);
                 playgrounds.forEach(block => handle_crate_list_update(block, playground_crates));
             });

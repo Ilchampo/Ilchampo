@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Which file is live? · Infrastructure 02 · One Seat Left</title>
+<style>
+:root{--ink:#112e37;--teal:#006a5f;--pale:#d8efe7;--cream:#fcfaf6;--white:#fff;--gray:#e5eeed;--line:#bacfcb;--body:#304c53;--muted:#4a656b;--dark:#183e47;--rust:#a7351b;--blush:#ffe4d9;--gold:#ffd494;--green:#9bddce;--mono:'Fira Code',Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+h1,h2,h3,p,figure,fieldset,ol{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.14;letter-spacing:-.025em;font-weight:400}
+h1{font-size:clamp(35px,4.7vw,55px)}h2{font-size:clamp(27px,3.2vw,34px)}h3{font-size:22px}
+em{color:var(--teal)}p{color:var(--body);max-width:82ch}a{color:var(--teal);font-size:14px;font-weight:650;text-underline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+main,header>div,footer{max-width:1160px;margin:auto;padding-inline:34px}
+header>div,.line,.actions,footer,.legend,.tabs,.steps,.keyline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{padding-block:14px}.logo,.cap,.stamp,.tabn,.seqno{font:600 12px/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:9px}.logo svg{width:25px;height:25px}
+.cap,.tabn{color:var(--teal)}.intro{padding-block:25px 20px}.intro p{margin-top:8px;font-size:16px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}button,select,input[type=range],input[type=checkbox],summary{cursor:pointer}
+button,select{font-size:14px;min-height:43px;border:1px solid var(--line);border-radius:4px;font-weight:650;padding:8px 13px;background:var(--white)}
+button:hover:enabled{border-color:var(--teal);background:#ecf7f3}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover:enabled{background:var(--ink)}
+button:disabled{cursor:default;opacity:.46}button.link{border:0;background:none;padding:1px 0;color:var(--teal);text-decoration:underline;text-underline-offset:4px;min-height:35px}
+:focus-visible{outline:3px solid #e6782c;outline-offset:3px}[hidden]{display:none!important}
+.tabs{justify-content:flex-start;gap:26px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:5px 2px 12px;color:var(--muted);border-radius:0;font-size:16px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--teal)}.tabn{margin-right:6px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:30px;align-items:start}
+#cases{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 16px}
+#cases button{font:550 14px var(--mono);padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px}
+#cases button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.done{width:7px;height:7px;border-radius:50%;background:var(--teal)}[aria-pressed=true] .done{background:var(--green)}
+#scene h2{margin:4px 0 7px}#question{font-size:15.6px;min-height:50px}
+.canvas{margin-top:14px;background:var(--dark);padding:19px 22px 17px;color:white;border-radius:4px}
+.canvas .cap{color:var(--green)}.stamp{color:var(--gold)}.route{display:flex;gap:0;align-items:center;margin-block:24px 21px}
+.station{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;max-width:140px;width:20%;text-align:center;color:#cbdfdf;line-height:1.2;font-weight:600;font-size:13px;min-width:0}
+.glyph{width:54px;height:54px;border:1.5px dashed #769995;display:grid;place-items:center;border-radius:8px;color:#cbdfdf}
+.glyph svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+.visited .glyph{background:var(--pale);color:var(--teal);border:1px solid var(--green)}.visited{color:white}
+.here .glyph{background:var(--gold);color:var(--ink);border:1px solid var(--gold);box-shadow:0 0 0 4px #ffd49420}.here{color:var(--gold)}
+.halt .glyph{background:var(--blush);color:var(--rust);border-color:#fcac8a}.halt{color:var(--blush)}
+.join{flex:1 1 28px;height:1px;margin-bottom:22px;border-top:1px dashed #769995;position:relative;align-self:center}
+.join.on{border-top:2px solid var(--green)}
+.join:after{content:'';position:absolute;right:0;top:-4px;width:6px;height:6px;border-top:1px solid #a1c5bc;border-right:1px solid #a1c5bc;transform:rotate(45deg)}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #547279;padding-top:14px;gap:10px}
+.readings>div{display:grid;gap:3px}.readings span{color:#cbe4e1;font-size:13px}.readings b{color:white;font-family:var(--mono);font-size:20px;line-height:1.18}
+.caption{padding:15px 0 12px;min-height:104px}.caption p{margin-top:5px;font-size:15px}.actions{gap:8px;justify-content:flex-start}.actions .link{margin-left:auto}
+.side{background:#fff;border:1px solid var(--line);padding:20px;border-radius:4px}.side h3,.work h2{margin:5px 0 10px}.side p,.small,.work p{font-size:14.3px}.side form{display:grid;gap:12px;margin:17px 0 12px}
+.side label{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px;font-weight:610}.side select{width:115px;font-weight:500}
+#note{background:#eaf6f1;padding:12px 13px;border-left:3px solid var(--teal);margin:12px 0;font-size:14px}
+#note.bad{background:#fff2ec;border-color:var(--rust)}#note p{margin-top:4px}#tally{color:var(--muted);font:550 12px var(--mono)}
+ details{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}summary{font-weight:650;color:var(--teal);font-size:14px}details p{margin-top:8px;font-size:14px}ol{padding-left:24px;font-size:14px}li{margin:10px 0;color:var(--body)}
+.work{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}.work .side label.control{display:block}
+.control{margin-top:17px}.control input[type=range]{width:100%;margin:8px 0 0;height:23px}.control output{font-family:var(--mono);color:var(--teal)}
+input[type=checkbox]{width:20px;height:20px;flex:none}.work .side .control.toggle{display:flex;align-items:center;justify-content:flex-start;gap:8px}.work .canvas{margin:14px 0 18px}.work .canvas p{color:#d3e6e3}.work button{margin-top:14px}
+.barrow{display:grid;grid-template-columns:116px 1fr 68px;align-items:center;gap:10px;font-size:13.4px;margin-top:17px}
+.track{height:16px;background:#365861;border-radius:2px}.fill{height:100%;background:var(--green);border-radius:2px}.barrow b{text-align:right;color:white;font:500 14px var(--mono)}
+.fill.warn{background:#ff966f}.fill.goal{background:var(--gold)}.work .canvas h3{color:white;margin-bottom:8px}.work .readings{margin-top:22px}
+#insight{padding:4px 0 10px}#insight h3{margin:0 0 9px}#insight p{font-size:15.5px;margin-top:7px}.ask{margin:16px 0;background:#eaf5f1;border-left:3px solid var(--teal);padding:14px 16px}.ask p{margin-top:6px}
+footer{margin-block:32px 25px;padding-block:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer a{font-size:13px}
+@media(max-width:960px){.lab,.work{gap:19px;grid-template-columns:minmax(0,1fr) 276px}.work{grid-template-columns:267px minmax(0,1fr)}main,header>div,footer{padding-inline:20px}.side{padding:16px}.canvas{padding-inline:16px}.glyph{width:46px;height:46px}.station{font-size:12px}.join{flex:1 1 14px}.barrow{grid-template-columns:100px 1fr 55px}}
+@media(max-width:790px){.lab,.work{grid-template-columns:1fr}#question,.caption{min-height:auto}.canvas{margin-top:15px}.intro{padding:20px 0 14px}.side form{grid-template-columns:repeat(3,1fr)}.side form label{display:grid}.side form select{width:100%;min-width:0}form .primary{grid-column:1/-1}.work .side{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.side h3,.side .cap,.side p,.work .side .line.buttons{grid-column:1/-1}.caption{min-height:82px}.work{gap:22px}.lab .side{order:0}.tabs{gap:18px}.logo{font-size:11px}.intro p{font-size:15px}}
+@media(max-width:490px){main,header>div,footer{padding-inline:15px}.intro h1{font-size:34px}.tabs{gap:14px;margin-bottom:14px}.tabs button{font-size:14px;padding-inline:0}.tabn{display:none}.canvas{padding:13px 10px}.cap,.stamp{font-size:10.8px}.glyph{width:37px;height:37px;border-radius:6px}.glyph svg{width:24px;height:24px}.station{font-size:11px;width:21%;flex:1 0 0}.join{flex:0 1 10px}.route{margin:19px -6px}.readings{gap:4px}.readings span{font-size:12px}.readings b{font-size:16px}.intro p,#question{font-size:14.6px}.side{padding:14px}.side form{grid-template-columns:1fr}.side form label{display:flex}.side form select{width:120px}.work .side{grid-template-columns:1fr}.barrow{grid-template-columns:93px 1fr 52px;gap:6px;font-size:12px}.actions button{padding:7px 11px}.actions .link{margin-left:0;padding-inline:0}.line{gap:6px}.logo{font-size:10.5px}.route .station span.node{max-width:100%;overflow-wrap:anywhere}#cases{gap:4px}.tabs{justify-content:space-between}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#006c61" fill="#d0ece4" stroke-width="1.6"><rect x="5" y="3" width="14" height="13" rx="3"/><rect x="3" y="13" width="18" height="6" rx="2"/><path d="M6 19v3M18 19v3"/></svg>One Seat Left &nbsp;/&nbsp; Infrastructure 02</div>
+<a href="../output/pdf/infrastructure-02-how-do-services-share-work.pdf#page=17">Open page 17 of the book</a></div></header>
+<main>
+<section class="intro"><h1>Which file <em>is live?</em></h1><p>Follow one paid booking across a worker, private storage and the database. Decide what Maya can download after a retry, a cancellation or a correction.</p></section>
+<nav class="tabs" aria-label="Lab mode"><button id="traceTab" aria-pressed="true" aria-controls="trace"><span class="tabn">01</span>Delivery trace</button><button id="whatTab" aria-pressed="false" aria-controls="what"><span class="tabn">02</span>Connection budget</button></nav>
+<section id="trace" class="lab" aria-label="Six predictions">
+<div>
+<div id="cases" role="group" aria-label="Choose a case"></div>
+<div id="scene"><div class="cap" id="index"></div><h2 id="sceneTitle"></h2><p id="question"></p></div>
+<figure class="canvas" aria-label="Current path">
+<div class="line"><span class="cap" id="tag"></span><span class="stamp" id="stage"></span></div>
+<div class="route" id="route"></div><div id="values" class="readings"></div>
+</figure>
+<div aria-live="polite" aria-atomic="true" class="caption"><h3 id="stepTitle"></h3><p id="stepDesc"></p></div>
+<div class="actions"><button id="back">Back</button><button class="primary" id="step">Step forward</button><button id="end">Show result</button><button class="link" id="rewind">Rewind</button></div>
+<details id="notes"><summary>Read the trace so far</summary><ol id="history"></ol></details>
+</div>
+<aside class="side"><div class="cap">Page 17 &nbsp;/&nbsp; Your call</div><h3>Predict the result</h3>
+<p>Predict the ticket state, number of stored objects and version Maya may download. Enter 0 if no version is live.</p><form id="guesses"></form>
+<div aria-live="polite" id="note" hidden></div>
+<div class="line"><button class="link" id="again">Clear guess</button><button id="next">Next case</button></div>
+<div class="line"><span id="tally" aria-live="polite"></span><button class="link" id="reset">Reset all</button></div>
+<details><summary>How this model works</summary><p>Each case begins with a paid, active booking. The file key includes the version. A worker verifies the file and publishes only if the version matches, the pointer is empty and the booking is active. Cleanup is deferred. The diagram follows a sequence of steps. It does not show network topology.</p><p>The lab uses invented data. It keeps your guesses in this tab until you reset or reload. Keep a permanent copy in the PDF.</p></details></aside>
+</section>
+<section class="work" id="what" hidden><div class="side"><div class="cap">Page 19 &nbsp;/&nbsp; Change one rule</div><h3>Change the worker pool</h3><p>One PDF per paid sale. The peak lasts 60 seconds. Afterward, demand settles at 20 jobs/s.</p><div id="controls"></div><div class="line buttons"><button class="primary" id="change">Lose two workers</button><button class="link" id="defaults">Defaults</button></div></div>
+<div><div class="cap">Queue from the start of the peak</div><h2>Can the queue drain in 30 seconds?</h2><p>Each process can render 16 jobs/s. Database sessions limit throughput too. The shaded area shows queued work over time.</p>
+<figure class="canvas"><h3 id="chartTitle"></h3><p id="chartNote"></p><div id="bars"></div><div class="readings" id="metrics"></div></figure>
+<div id="insight" aria-live="polite"></div><div class="ask"><div class="cap">Defend the decision</div><p>Try 500 ms of database use. Do more renderers help? Return to short transactions, lose two workers and find the highest peak that still meets the deadline.</p></div><details><summary>Check the arithmetic and assumptions</summary><div id="math"></div></details></div></section>
+</main>
+<footer><a href="../infrastructure.html">All three guides and topic index</a><span>Offline simulation</span><a href="delivery_probe.py">View the optional Python experiment</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icons={
+stop:'<path d="M7 7l18 18M7 25L25 7"/>',
+client:'<rect x="3" y="4" width="26" height="20" rx="2"/><path d="M3 10h26M13 25v3h6v-3M10 28h12M7 7h1m3 0h1M10 15h10m-10 4h7"/>',
+edge:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M7 9h18M7 23h18M16 4c-8 6-8 18 0 24M16 4c8 6 8 18 0 24"/>',
+route:'<rect x="3" y="12" width="8" height="8" rx="1"/><path d="M11 16h5V7h5M16 16v9h5M16 16h5"/><rect x="21" y="4" width="8" height="6" rx="1"/><rect x="21" y="13" width="8" height="6" rx="1"/><rect x="21" y="22" width="8" height="6" rx="1"/>',
+server:'<rect x="4" y="4" width="24" height="10" rx="2"/><rect x="4" y="18" width="24" height="10" rx="2"/><path d="M8 9h1m4 0h10M8 23h1m4 0h10"/>',
+data:'<ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0"/>',
+doc:'<path d="M7 3h12l6 6v20H7zM19 3v7h6M11 15h10m-10 5h10m-10 5h5"/>',
+queue:'<rect x="3" y="8" width="7" height="16" rx="1"/><rect x="13" y="8" width="6" height="16" rx="1"/><rect x="22" y="8" width="7" height="16" rx="1"/>',
+clock:'<circle cx="16" cy="16" r="12"/><path d="M16 8v8l6 4"/>',
+check:'<path d="M5 18l7 7L27 7"/>',
+graph:'<path d="M4 4v24h24M8 20l6-7 5 4 9-11"/>',
+worker:'<circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="10"/><path d="M16 3v3m0 20v3M3 16h3m20 0h3M7 7l2 2m14 14 2 2M7 25l2-2M23 9l2-2"/>'
+};
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const val=id=>Number($(id).value);
+function slider(id,title,min,max,step,value,units=''){
+ return '<label class="control"><span class="keyline">'+title+' <output id="'+id+'Out" for="'+id+'"></output></span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" data-unit="'+units+'"></label>';
+}
+function toggle(id,title,checked=false){return '<label class="control toggle"><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'>'+title+'</label>';}
+function bars(data){
+ const max=Math.max(1,...data.map(row=>row[1]));
+ return data.map(([label,n,cls=''])=>'<div class="barrow"><span>'+label+'</span><div class="track" aria-hidden="true"><div class="fill '+cls+'" style="width:'+Math.max(0,100*n/max)+'%"></div></div><b>'+fmt(n)+'</b></div>').join('');
+}
+function numbers(names,nums){return nums.map((x,j)=>'<div><span>'+names[j]+'</span><b>'+x+'</b></div>').join('');}
+const labels=['Ticket state','Objects','Live version'],options=[['Pending','Ready','Void'],[0,1,2],[0,1,2]];
+const stations=[['data','Sale'],['queue','Job'],['worker','Worker'],['doc','Files'],['check','Publish']];
+const base=[
+ ['A durable promise','The sale and pending work commit together. The relay has not picked up the event.','A paid booking can outlive a process. A ticket still has to be rendered.'],
+ ['A clean handoff','One worker renders and uploads v1. The booking is active when the worker attempts to publish.','The upload and the current-version check both succeeded.'],
+ ['The worker disappears','A worker stops just after storing the file. No worker has retried when Maya refreshes.','The file is complete. Only the database can say that a buyer may download it.'],
+ ['A retry and a duplicate','A retry arrives after a crash between upload and publication. It verifies the same bytes. Another copy of the job then arrives.','The stable file key and the conditional update make the repeated work safe.'],
+ ['Cancellation wins','Maya cancels after the file is uploaded. The worker still tries to set the pointer.','The worker must recognize an obsolete job. Retrying it cannot undo the cancellation.'],
+ ['An old job finishes last','A stores v1. The venue requests v2. B stores and publishes v2 before A tries to publish its old result.','The current-version check protects Maya even while both files remain in private storage.']
+];
+function journey(i){
+ const flow=[],objects=new Set();
+ let version=1,live=0,cancelled=false;
+ const step=(n,topic,desc,halt=false)=>flow.push([n,[cancelled?'Void':live?'Ready':'Pending',objects.size,live],topic,desc,halt]);
+ const put=v=>{const found=objects.has(v);objects.add(v);step(3,found?'Verify the existing file':'Store private object 817/v'+v+'.pdf',found?'The stored bytes match the requested version. The worker can reuse the object.':'Only the object store changed. The booking row is untouched.')};
+ const publish=v=>{
+  if(!objects.has(v))throw Error('Ready cannot point at missing bytes.');
+  if(cancelled||v!==version){step(4,'Obsolete publication rejected',cancelled?'The cancellation flag blocks the update. Clean up the private object later.':'Worker A expected v1. The database requires v'+version+'. The old update changes zero rows.',true);return;}
+  if(live===v){step(4,'Already published','The condition requires an empty pointer. The worker reads the live version and acknowledges the duplicate.');return}
+  live=v;step(4,'Publish version '+v,'The version matches, the booking is active and its pointer was empty. The worker commits the new live version.');
+ };
+ step(0,'The payment is recorded','The booking and E42 commit together. The ticket needs a worker.');
+ if(i===0){step(1,'Waiting in the outbox','A relay can find this event even if checkout exits. Maya can check status in the meantime.');return flow;}
+ step(1,'A job becomes available','The relay publishes E42 for booking 817, version 1.');
+ step(2,'Worker A reads v1','The renderer takes the approved input for this version. It releases the database connection.');
+ put(1);
+ if(i===1)publish(1);
+ if(i===2||i===3)step(3,'A stops after upload','The private file is intact. The worker left before publishing it or acknowledging the job.',true);
+ if(i===3){
+   step(2,'A replacement receives the job','The first attempt may have stored the bytes. Check the expected object key before publishing.');put(1);publish(1);
+   step(2,'A duplicate job arrives','E42 was delivered again. The job refers to the same version.');publish(1);
+ }
+ if(i===4){
+   cancelled=true;live=0;step(0,'Maya cancels','The booking transaction marks the ticket void and clears the pointer. Cleanup is asynchronous.');publish(1);
+ }
+ if(i===5){
+   version=2;live=0;step(0,'A correction arrives','The venue changes the entrance, requests v2 and clears the pointer in a transaction.');
+   step(2,'B takes the correction','The new job refers to booking 817, version 2. A remains paused.');put(2);publish(2);
+   step(2,'A resumes','The original worker still wants to publish v1. It must check the database condition.');publish(1);
+ }
+ return flow;
+}
+const cases=base.map(([title,question,lesson],i)=>({title,question,tag:'Booking 817 · B7',lesson,steps:journey(i)}));
+$('controls').innerHTML=slider('peak','Peak sales/s',20,120,1,90)+slider('workers','Active processes',1,10,1,6)+slider('sessions','Database sessions',5,45,1,30)+toggle('long','Keep a session through upload (500 ms instead of 50 ms)');
+function change(){$('workers').value=4;}
+function queueChart(peak,capacity,backlog,remaining,end){
+ const late=remaining>0,top=Math.max(1,backlog,end),y=n=>146-87*n/top;
+ const stop=capacity>20&&backlog>0?Math.min(120,60+backlog/(capacity-20)):120;
+ const coords='32,146 266,'+y(backlog)+' '+(32+3.9*stop)+','+(stop<120?146:y(end))+' 500,'+y(end);
+ const summary='Queue starts at zero. After 60 seconds, '+backlog+' jobs wait. At the 90-second deadline, '+remaining+' remain. At 120 seconds, '+end+' remain.';
+ const ticks=[0,60,90,120].map(t=>'<text x="'+(32+t*3.9)+'" y="170" text-anchor="middle">'+t+'s</text>').join('');
+ return '<svg viewBox="0 0 535 180" style="width:100%;display:block;margin-top:12px" role="img" aria-label="'+summary+'"><g fill="#d7eae8" font-family="system-ui" font-size="15"><path d="M32 28V146H500" fill="none" stroke="#7a9c9c"/><path d="M266 30V146M383 30V146" stroke="#c4e2db" stroke-dasharray="4 4"/><polygon points="'+coords+' 500,146" fill="'+(late?'#ff956e':'#9bddce')+'" opacity=".27"/><polyline points="'+coords+'" fill="none" stroke="'+(late?'#ffae86':'#9bddce')+'" stroke-width="3.3"/><circle cx="266" cy="'+y(backlog)+'" r="5" fill="#d7eae8"/><circle cx="383" cy="'+y(remaining)+'" r="5" fill="#ffd494"/><text x="32" y="17">Jobs waiting</text><text x="266" y="17" text-anchor="middle">Peak ends</text><text x="383" y="17" text-anchor="middle" fill="#ffd494">Deadline</text><text x="250" y="'+(y(backlog)-8)+'" text-anchor="end">'+fmt(backlog)+'</text><text x="395" y="'+(y(remaining)-8)+'" fill="#ffd494">'+fmt(remaining)+'</text>'+ticks+'</g></svg>';
+}
+function compute(){
+ const peak=val('peak'),workers=val('workers'),sessions=val('sessions'),duration=$('long').checked?0.5:0.05;
+ const render=workers*16,db=Math.round(sessions/duration),capacity=Math.min(render,db);
+ const backlog=Math.max(0,(peak-capacity)*60),remaining=Math.max(0,backlog+(20-capacity)*30),end=Math.max(0,backlog+(20-capacity)*60);
+ const meets=remaining===0,seconds=backlog===0?0:capacity>20?+(backlog/(capacity-20)).toFixed(2):null;
+ const peakLimit=capacity<20?null:Math.floor(capacity+(capacity-20)/2);
+ $('chartTitle').textContent=meets?'Within the deadline':fmt(remaining)+' jobs still waiting at the deadline';
+ $('chartNote').textContent='Render limit '+render+'/s · Session limit '+db+'/s · Effective capacity '+capacity+'/s';
+ $('bars').innerHTML=queueChart(peak,capacity,backlog,remaining,end);
+ $('metrics').innerHTML=numbers(['Jobs/s','Backlog','To drain'],[capacity,fmt(backlog),seconds===null?'Never':fmt(seconds)+' s']);
+ const head=render===db?'Both limits bind':render<db?'The renderers set the limit':'Database sessions set the limit';
+ const extra=peakLimit===null?'The steady load alone exceeds capacity.':('At this capacity the largest whole-number peak that meets the deadline is '+peakLimit+' jobs/s.');
+ $('insight').innerHTML='<h3>'+head+'</h3><p>'+extra+' '+(render<db?'Try restoring a worker. Extra sessions alone cannot raise this limit.':render===db?'Raising only one of these limits will not increase the rate.':'More renderers alone cannot solve the pool wait. Check how long each job uses a session.')+'</p><p>If you slow checkout, count the people who wait outside this queue too.</p>';
+ $('math').innerHTML='<p>Throughput is the smaller of '+workers+' × 16 and '+sessions+' / '+duration+'. Peak backlog = max(0, '+peak+' − '+capacity+') × 60 = '+fmt(backlog)+'.</p><p>'+(capacity<=20?'At or below 20 jobs/s there is no spare rate to clear a backlog.':'After the burst, capacity left for waiting jobs is '+(capacity-20)+'/s. Drain time is backlog divided by that spare rate. The deadline allows 30 seconds to drain work accumulated over 60 seconds.')+'</p><p>This is a continuous rate model with an empty queue at the start. It ignores partial jobs, scheduling delays, failures, retries and storage limits. The chart ends at 120 seconds. Drain time is measured from the end of the peak.</p>';
+ return {capacity,backlog,remaining,seconds,meets,peakLimit};
+}
+
+// Traces use snapshots so stepping backward never has to undo a side effect.
+let active=0, cursor=0;
+const blank=()=>({guess:['','',''],checked:false,seen:false});
+let attempts=cases.map(blank);
+const trace=i=>cases[i].steps;
+const expected=i=>trace(i).at(-1)[1].map(String);
+const matches=i=>expected(i).map((x,j)=>x===attempts[i].guess[j]);
+const perfect=i=>attempts[i].checked&&matches(i).every(Boolean);
+const scene=i=>cases[i];
+$('cases').innerHTML=cases.map((c,i)=>'<button aria-label="Case '+(i+1)+', '+c.title+'" aria-pressed="false">'+String(i+1).padStart(2,'0')+'</button>').join('');
+const casebuttons=[...$('cases').children];
+casebuttons.forEach((btn,i)=>btn.onclick=()=>choose(i));
+$('guesses').innerHTML=labels.map((label,i)=>'<label>'+label+'<select required id="guess'+i+'"><option value="">Choose</option>'+options[i].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button id="check" class="primary">Check prediction</button>';
+const selectors=[0,1,2].map(j=>$('guess'+j));
+selectors.forEach((s,j)=>s.onchange=()=>{let a=attempts[active];a.guess[j]=s.value;a.checked=false;feedback();});
+function choose(i){
+ active=i;cursor=0;
+ let c=scene(i);
+ $('index').textContent='Case '+(i+1)+' of '+cases.length;
+ $('sceneTitle').textContent=c.title;$('question').textContent=c.question;$('tag').textContent=c.tag;
+ selectors.forEach((node,j)=>node.value=attempts[i].guess[j]);
+ $('next').textContent=i===cases.length-1?'First case':'Next case';
+ $('notes').open=false;render();
+}
+function render(){
+ const rows=trace(active), final=cursor===rows.length-1;
+ const [node,values,topic,body,stop]=rows[cursor];
+ $('stage').textContent=cursor===0?'Start':final?'Result':'Step '+cursor+' / '+(rows.length-1);
+ const done=new Set(rows.slice(0,cursor+1).map(row=>row[0]));
+ const order=scene(active).stations||stations;
+ $('route').innerHTML=order.map(([glyph,name],i)=>{
+  const state=node===i?(stop?'here halt':'here'):done.has(i)?'visited':'';
+  const connector=i===0?'':'<span class="join '+(done.has(i)&&done.has(i-1)?'on':'')+'" aria-hidden="true"></span>';
+  return connector+'<div class="station '+state+'" '+(node===i?'aria-current="step"':'')+'><div class="glyph"><svg role="presentation" viewBox="0 0 32 32">'+icons[stop&&node===i?'stop':glyph]+'</svg></div><span class="node">'+name+'</span></div>';
+ }).join('');
+ $('values').innerHTML=numbers(labels,values);
+ $('stepTitle').textContent=topic;$('stepDesc').textContent=body;
+ $('history').innerHTML=rows.slice(0,cursor+1).map(([k,vals,t,d])=>'<li><b>'+t+'</b> · '+d+'</li>').join('');
+ $('back').disabled=$('rewind').disabled=cursor===0;
+ $('step').disabled=$('end').disabled=final;
+ $('step').textContent=final?'Finished':'Step forward';
+ if(final)attempts[active].seen=true;
+ feedback();
+}
+function feedback(){
+ const a=attempts[active], mark=matches(active);const exact=mark.every(Boolean);
+ const tip=$('note');tip.hidden=!a.checked;tip.classList.toggle('bad',!exact);
+ if(a.checked)tip.innerHTML='<b>'+(exact?'All three match':mark.filter(Boolean).length+' of 3 match')+'</b><p>'+(exact?scene(active).lesson:'Revisit '+labels.filter((_,j)=>!mark[j]).join(', ')+'. Step through the trace or try again.')+'</p>';
+ $('tally').textContent=cases.filter((_,i)=>perfect(i)).length+' of '+cases.length+' correct';
+ casebuttons.forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',i===active?'true':'false');
+   btn.setAttribute('aria-label','Case '+(i+1)+', '+scene(i).title+(perfect(i)?', correct':''));
+   btn.innerHTML=String(i+1).padStart(2,'0')+(perfect(i)?'<span class="done"></span>':'');
+ });
+}
+$('guesses').onsubmit=e=>{e.preventDefault();attempts[active].checked=true;if(perfect(active))cursor=trace(active).length-1;render()};
+$('next').onclick=()=>{choose((active+1)%cases.length);if(innerWidth<790)$('cases').scrollIntoView({block:'start'})};
+$('step').onclick=()=>{cursor=Math.min(cursor+1,trace(active).length-1);render()};
+$('end').onclick=()=>{cursor=trace(active).length-1;render()};
+$('back').onclick=()=>{cursor=Math.max(0,cursor-1);render()};
+$('rewind').onclick=()=>{cursor=0;render()};
+$('again').onclick=()=>{attempts[active]=blank();choose(active)};
+$('reset').onclick=()=>{attempts=cases.map(blank);resetControls();choose(0)};
+function mode(isWhat){
+ $('trace').hidden=isWhat;$('what').hidden=!isWhat;
+ $('traceTab').setAttribute('aria-pressed',String(!isWhat));$('whatTab').setAttribute('aria-pressed',String(isWhat));
+}
+$('traceTab').onclick=()=>mode(false);$('whatTab').onclick=()=>mode(true);
+function adjust(){
+ for(const e of document.querySelectorAll('#what input[type=range]'))$(e.id+'Out').textContent=fmt(e.value)+e.dataset.unit;
+ compute();
+}
+function resetControls(){
+ for(const n of document.querySelectorAll('#what input'))if(n.type==='checkbox')n.checked=n.defaultChecked;else n.value=n.defaultValue;
+ adjust();
+}
+$('what').oninput=adjust;
+$('defaults').onclick=resetControls;
+$('change').onclick=()=>{resetControls();change();adjust()};
+choose(0);adjust();
+
+
+</script></body></html>

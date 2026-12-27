@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Who gets seat B7? · One seat left</title>
+<style>
+:root{--ink:#122f38;--teal:#006c61;--light:#d6f0e7;--paper:#fbfaf6;--fg:#29454c;--line:#c5d2d0;--warm:#ffdfce;--rust:#ae371d;--muted:#48616a;--mono:'Fira Code',Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 Inter,system-ui,sans-serif}
+main,header>div{max-width:1120px;margin:auto;padding:0 36px}
+header{border-bottom:1px solid var(--line)}
+header>div,.flex{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header>div{padding-top:17px;padding-bottom:17px}
+.logo,.small{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.logo{display:flex;gap:10px;align-items:center}
+.logo svg{width:27px;height:27px}
+a{color:var(--teal);text-underline-offset:4px;font-weight:600}
+header a{font-size:14px}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.13;font-weight:400}
+h1{font-size:clamp(37px,4.7vw,58px);letter-spacing:-.035em}
+h1 i{color:var(--teal)}
+h2{font-size:27px}h3{font-size:21px}
+p{color:var(--fg)}.small{color:var(--teal)}
+button,input,select{font:inherit;color:inherit}
+button,input[type=radio],input[type=range],input[type=checkbox],summary,select{cursor:pointer}
+button{font-size:14px;font-weight:600;border:1px solid #a9bfbb;border-radius:6px;padding:8px 15px;min-height:42px;background:transparent}
+button:hover:not(:disabled),label.option:hover{background:#e8f4ef}
+:focus-visible,label.option:has(input:focus-visible){outline:3px solid #c94a20;outline-offset:3px}
+button:disabled{opacity:.43;cursor:default}
+button.main{color:#fff;background:var(--teal);border-color:var(--teal)}
+button.main:hover:not(:disabled){background:#004c46}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.hero{padding:34px 0 24px}
+.hero p{margin-top:9px;max-width:650px}
+.casebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+#cases{display:flex;gap:6px}
+#cases button{min-width:43px;padding:6px 8px;font-family:var(--mono)}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);border-top:1px solid var(--line);padding-top:24px;gap:30px}
+.setup{padding-right:25px;border-right:1px solid var(--line)}
+#scenario{font-size:15px;line-height:1.57;min-height:68px;margin:8px 0 15px}
+fieldset{min-width:0;padding:0;border:0}legend{padding:0;margin-bottom:10px;font-weight:600}
+.option{display:flex;align-items:center;gap:7px;border:1px solid var(--line);margin-bottom:7px;min-height:47px;border-radius:6px;padding:8px 8px;font-size:14px;cursor:pointer}
+.option span{font:600 12px var(--mono);color:var(--teal);width:38px}
+.option:has(:checked){border-color:var(--teal);background:#e3f4ed;box-shadow:0 0 0 .5px var(--teal)}
+input{accent-color:var(--teal)}
+input[type=radio],input[type=checkbox]{width:17px;height:17px;margin:0 1px 0 0;flex-shrink:0}
+#customBox{font-size:14px;gap:8px;align-items:center;padding:7px 0 8px}
+#ttl{width:84px;background:transparent;border:1px solid var(--muted);border-radius:4px;padding:7px}
+#customBox:not([hidden]){display:flex}
+.experiment{padding-top:15px;border-top:1px solid var(--line);margin-top:14px}
+.experiment label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+#guess{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px}
+#guess p{margin-right:auto;font-weight:600}
+#guess button{min-width:60px}
+.theatre{background:#112f38;border-radius:9px;padding:18px 18px 21px;margin:14px 0;color:white}
+.theatre .small{color:#b1dacc}
+#clock{font:500 15px var(--mono);color:#f9d7ab}
+#cast{display:grid;grid-template-columns:1fr minmax(138px,1.12fr) 1fr;gap:12px;align-items:center;margin:12px 0 9px}
+.person{text-align:center;font-size:14px}
+.person .tag{font:1.26rem var(--serif);color:#f9f6ed;margin-bottom:6px}
+.person .tag:before{display:inline-block;width:9px;height:9px;border-radius:50%;background:#88dcc8;content:"";margin-right:8px;vertical-align:3px}
+.person:last-child .tag:before{background:#ffb895;border-radius:1px;transform:rotate(45deg)}
+.person .detail{color:#dfebe7;line-height:1.42;min-height:40px}
+#seat{position:relative;text-align:center;background:#f8f5ee;color:var(--ink);border-radius:6px;padding:12px 5px 13px;min-height:145px}
+#seat[data-buyer=Nia]{background:#c8f1e4}
+#seat[data-buyer=Lee]{background:#ffd4bd}
+#seat .number{font:43px/.98 var(--serif);letter-spacing:-.03em}
+#seat em{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+#seatName{font-weight:700;font-size:15px;padding-top:8px;border-top:1px dashed #78908e;margin:9px 8px 0}
+#seatDetail{font-size:12px}
+#event{border-top:1px solid #496569;padding-top:13px;margin-top:14px;min-height:93px}
+#event h3{font-size:21px;color:white}
+#reason{color:#dfebe7;margin-top:5px;font-size:14px}
+#feedback{font-size:14px;color:var(--teal);margin-bottom:12px;font-weight:600}
+#feedback:empty{display:none}
+.controls{display:flex;gap:7px;flex-wrap:wrap}
+.controls button:last-child{margin-left:auto}
+#progress{flex:auto;text-align:right;font-size:13px;font-family:var(--mono)}
+#scrub{width:100%;margin:10px 0 0;min-height:24px}
+#stamp{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.timeview{padding-top:18px;border-top:1px solid var(--line);margin-top:24px}
+.timeview+.extra{margin-top:20px}
+.timeview h2{font-size:24px}
+.lane{display:grid;grid-template-columns:56px minmax(0,1fr) 134px;align-items:center;gap:12px;margin:10px 0}
+.track{height:25px;position:relative;background:#e5ebe8;border-radius:2px}
+.track i,.track b,.track em,.track span{position:absolute;display:block;pointer-events:none}
+.track i{height:17px;top:4px;border:1px solid var(--teal);background:#c1e4db;border-radius:2px}
+.track i.depart{background:repeating-linear-gradient(130deg,#e6f2ed 0 4px,#b7d6cf 4px 7px)}
+.track b{height:30px;top:-3px;border-right:2px dashed var(--rust)}
+.track span{height:27px;top:-1px;width:8px;background:linear-gradient(to right,transparent 3px,var(--ink) 3px 5px,transparent 5px);transform:translateX(-4px)}
+.track span:before{content:"";width:8px;height:8px;background:var(--ink);border-radius:50%;position:absolute;top:-2px;left:0}
+.track em{height:25px;width:1px;background:#bbccca}
+.axis{margin:0 146px 3px 68px;display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+.axis span{white-space:nowrap;display:flex;width:0;justify-content:center}.axis span:first-child{justify-content:flex-start}.axis span:last-child{justify-content:flex-end}
+.times{font-size:13px;font-weight:550}
+.timecopy{margin:6px 0 15px;font-size:14px}
+.timecopy .dline{display:inline-block;border-left:2px dashed var(--rust);height:14px;vertical-align:-2px;margin:0 4px 0 2px}
+@media(max-width:570px){.lane{grid-template-columns:36px minmax(0,1fr);gap:5px 8px}.axis{margin:0 0 5px 44px;font-size:10px}.times{grid-column:2}.timeview h2{font-size:22px}.lane{font-size:14px}.timecopy{font-size:13px}}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:first-of-type{margin-top:28px}
+summary{font:22px var(--serif);color:var(--ink)}
+details p{margin-top:12px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;table-layout:fixed;margin-top:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th:first-child{text-align:left;width:24%}
+th{font-size:13.5px}
+thead{background:var(--ink);color:white}thead th{padding:12px 6px}
+tbody tr:nth-child(even){background:#edf3ef}
+tbody tr.current{background:#d2ece2}
+tfoot tr:first-child th,tfoot tr:first-child td{border-top:2px solid var(--teal)}
+td.none{color:var(--rust)}
+.reflect{border-left:3px solid var(--teal);padding:5px 15px;margin-top:18px;background:#e2f1eb}
+.reflect p{margin:7px 0}
+footer{padding:15px 0 24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:900px){main,header>div{padding-left:22px;padding-right:22px}.layout{grid-template-columns:235px minmax(0,1fr);gap:16px}.setup{padding-right:16px}.hero{padding:23px 0 17px}.controls button{padding:7px 10px}#cast{gap:7px}.theatre{padding:14px}#guess button{min-width:0;padding:7px 11px}}
+@media(max-width:755px){.layout{display:block;padding-top:17px}.setup{padding-right:0;border-right:0;padding-bottom:15px;margin-bottom:13px;border-bottom:1px solid var(--line)}#scenario{min-height:0;margin:6px 0 12px}#policyOptions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.option{margin:0}.experiment{margin:12px 0 0;padding:0;border:0}.hero p{font-size:14px}.experiment .hint{font-size:12px}.layout h2{font-size:24px}#progress{font-size:12px}}
+@media(max-width:490px){main,header>div{padding-left:14px;padding-right:14px}header>div{gap:5px}.logo{font-size:11px}.logo svg{width:20px}.hero{padding-top:20px}.casebar{gap:7px}#cases{flex:1;gap:4px;min-width:240px}#cases button{flex:1;min-width:0;min-height:44px}.option{font-size:13px;gap:5px;padding:6px}.option span{display:none}.person .detail{font-size:12px}.theatre{padding:12px 10px}#cast{grid-template-columns:1fr 111px 1fr;gap:6px}#seat{padding-left:1px;padding-right:1px}#seat .number{font-size:36px}#seatName{font-size:13px;margin:9px 2px 1px}#seatDetail{font-size:11px}.controls button{flex:auto;min-height:44px}#guess{gap:5px}#guess p{width:100%}#guess button{flex:1;min-height:44px}#event{min-height:117px}#event h3{font-size:19px}th,td{font-size:12px}summary{font-size:20px}.controls button:last-child{margin-left:0}}
+@media print{header,#guess,.controls,#scrub,input[type=radio]{display:none}details{break-inside:avoid}.theatre{print-color-adjust:exact}.layout{grid-template-columns:215px auto}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#d6f0e7" stroke="#006c61" stroke-width="1.6"><rect x="6" y="4" width="18" height="18" rx="5"/><rect x="3" y="15" width="24" height="8" rx="3"/><path d="M7 23v4M23 23v4"/></g></svg>One seat left &nbsp; / &nbsp; 01</div><a href="../output/pdf/01-when-is-the-seat-yours.pdf#page=13">Book · p. 13 ↗</a></div></header>
+<main>
+<div class="hero flex"><div><h1>Who gets <i>seat B7?</i></h1><p>Predict a winner. Follow the decisions in time order, then try another rule.</p></div>
+<div class="casebar"><span class="small">Case</span><div id="cases" role="group" aria-label="Choose a case"></div></div></div>
+<div class="layout">
+<section class="setup" aria-label="Experiment settings">
+<h2 id="caseTitle"></h2><p id="scenario"></p>
+<fieldset><legend>Booking policy</legend>
+<div id="policyOptions">
+<label class="option"><input type="radio" name="policy" value="0" checked><span>A</span>Claim on submit</label>
+<label class="option"><input type="radio" name="policy" value="90"><span>B90</span>90 s hold</label>
+<label class="option"><input type="radio" name="policy" value="180"><span>B180</span>180 s hold</label>
+<label class="option"><input type="radio" name="policy" value="custom"><span>B</span>Custom hold</label>
+</div>
+<div id="customBox" hidden><label for="ttl">Seconds</label><input type="number" min="1" max="600" step="1" value="60" id="ttl" inputmode="numeric"></div>
+</fieldset>
+<div class="experiment"><label><input id="delay" type="checkbox">Add a 120 s check</label><p class="hint">Page 15 adds a membership check to every planned submission.</p></div>
+</section>
+<section aria-label="Booking replay">
+<div id="guess" role="group" aria-label="Predict the outcome"><p>Who gets B7?</p>
+<button data-choice="Nia" aria-pressed="false">Nia</button><button data-choice="Lee" aria-pressed="false">Lee</button><button data-choice="Empty" aria-pressed="false">Neither</button></div>
+<div class="theatre">
+<div class="flex"><span class="small">Main Hall &nbsp;·&nbsp; <span id="policyName"></span></span><span id="clock"></span></div>
+<div id="cast">
+<div class="person"><div class="tag">Nia</div><div class="detail" id="nia"></div></div>
+<div id="seat"><em>Row B</em><div class="number">B7</div><div id="seatName"></div><div id="seatDetail"></div></div>
+<div class="person"><div class="tag">Lee</div><div class="detail" id="lee"></div></div>
+</div>
+<div id="event" aria-live="polite" aria-atomic="true"><h3 id="action"></h3><p id="reason"></p></div>
+</div>
+<div id="feedback" role="status"></div>
+<div class="controls">
+<button id="prev">Back</button><button id="next" class="main">Next event →</button><button id="end">See result</button><button id="start">Restart</button>
+</div>
+<input type="range" min="0" max="1" value="0" id="scrub" aria-label="Replay position">
+<div id="stamp"><span class="hint">One step per event</span><span id="progress"></span></div>
+</section>
+</div>
+<section class="timeview" aria-label="Timeline of intended actions">
+<div class="flex"><h2>Planned timing</h2><span class="small" id="timeLabel">0 s</span></div>
+<p class="timecopy">Bars run from selection to planned submission. The solid marker follows the replay. <span id="whichHold"><span class="dline"></span>A dashed line marks the deadline each fan would get if admitted.</span></p>
+<div id="axis" class="axis" aria-hidden="true"></div>
+<div id="lanes"></div>
+<p class="hint" id="timeNote"></p>
+</section>
+<details id="audit" class="extra"><summary>Compare all six cases</summary>
+<p>Each cell shows who booked the seat. Totals use the membership setting above. A custom hold adds its own column.</p>
+<table aria-label="Winners, completed bookings, late losses and early denials"><thead id="headers"></thead><tbody id="results"></tbody><tfoot id="totals"></tfoot></table>
+<div class="reflect"><p><strong>Defend a choice.</strong> Which outcome matters most for the next show? Name a case where your policy costs someone a seat. What would you measure before a wider rollout?</p></div>
+</details>
+<details><summary>Rules and assumptions</summary>
+<p>Each case is a new show with a single seat. Times are seconds from Nia’s first selection. The order here is the order the booking service processes events. Buyers do not try again.</p>
+<p><strong>A</strong> allows both buyers to fill in the form. The first valid submission wins. <strong>B</strong> grants an exclusive hold at selection. At the deadline the hold has expired. A hold can be claimed again even if the previous buyer never sent a release.</p>
+<p>A blocked selection is an <strong>early denial</strong>. A failed submission is a <strong>late loss</strong>. A buyer who closes the tab without submitting is a <strong>voluntary departure</strong>. An abandoned hold remains in effect until expiry.</p>
+<p>These six cases are invented to illustrate the mechanisms. In a real service, contention, abandonment, timeouts and retries would all need measurement.</p>
+</details>
+<footer>One seat left · Book 01 &nbsp; / &nbsp; Offline practice. Your predictions stay on this page and reset when the scenario changes.</footer>
+<noscript>This local replay needs JavaScript. The complete paper exercise and answer key are in the PDF.</noscript>
+</main>
+<script>
+'use strict';
+const scenarios=[[45,20,35],[null,30,65],[70,25,83],[null,110,135],[150,100,120],[55,10,40]];
+const byId=id=>document.getElementById(id);
+let current=0,step=0,guess=null,run,policy,delay;
+function replay(data,ttl,extra){
+  const [a,b,c]=data;
+  let owner='',holder='',until=null,late=0,early=0;
+  let state={Nia:'Ready to select',Lee:'Arrives at '+b+' s'};
+  const pending=[],history=[];
+  function snapshot(t,action,why){
+    history.push({t,action,why,owner,holder,until,nia:state.Nia,lee:state.Lee});
+  }
+  snapshot(0,'Before the first selection','The seat is open. Will the first click create an exclusive right to B7?');
+  function event(t,kind,who,submitAt=null){pending.push({t,kind,who,submitAt})}
+  const rank={expire:0,select:1,leave:2,submit:3};
+  event(0,'select','Nia',a===null?null:a+extra);
+  event(b,'select','Lee',c+extra);
+  while(pending.length){
+    pending.sort((u,v)=>u.t-v.t||rank[u.kind]-rank[v.kind]);
+    const {t,kind,who,submitAt}=pending.shift();
+    if(kind==='expire'){
+      if(holder!==who||until!==t)continue;
+      holder='';until=null;
+      if(state[who]!=='Left the form')state[who]='Hold expired';
+      snapshot(t,who+'’s hold expires','B7 is available again. The old hold cannot be used for a later confirmation.');
+    }else if(kind==='select'){
+      if(owner||holder){
+        early++;state[who]='Blocked early';
+        snapshot(t,who+' cannot select B7',owner?owner+' has already booked the seat.':holder+' holds B7 until '+until+' s. '+who+' never enters the form.');
+      }else{
+        if(ttl){
+          holder=who;until=t+ttl;
+          event(until,'expire',who);
+        }
+        state[who]='Filling in the form';
+        snapshot(t,who+' selects B7',ttl?who+' has exclusive access until '+until+' s. A confirmation at that exact time would be too late.':'This is a local selection. Other buyers can still select and book B7.');
+        if(submitAt===null)event(t,'leave',who);
+        else event(submitAt,'submit',who);
+      }
+    }else if(kind==='leave'){
+      state[who]='Left the form';
+      snapshot(t,who+' closes the tab',ttl?'No release was sent. B7 stays held until '+until+' s.':'No seat was held. Other buyers can continue normally.');
+    }else if(kind==='submit'){
+      if(owner || (ttl && (holder!==who || t>=until))){
+        state[who]='Lost at submit';late++;
+        snapshot(t,who+' submits too late',owner?owner+' has already booked B7. The second request cannot replace that owner.':'The hold expired. '+who+' needs a new hold even if the seat is free.');
+      }else{
+        owner=who;holder='';until=null;state[who]='Confirmed';
+        snapshot(t,who+' books B7',ttl?'The active hold belongs to '+who+'. The server confirms the booking and clears the hold.':'The conditional write succeeds and commits. B7 has one confirmed owner.');
+      }
+    }
+  }
+  return {history,owner:owner||'Empty',late,early};
+}
+function timing(elapsed){
+  const [a,b,c]=scenarios[current];
+  const end=Math.max(a===null?0:a+delay,c+delay,b+policy);
+  const every=[5,10,15,20,25,30,40,50,60,75,90,100,120,150,180,200,240].find(x=>x*4>=end);
+  const pos=x=>(x*100/(every*4))+'%';
+  byId('axis').innerHTML=[0,1,2,3,4].map(i=>'<span>'+i*every+' s</span>').join('');
+  byId('timeLabel').textContent='Now '+elapsed+' s';
+  byId('whichHold').hidden=policy===0;
+  byId('timeNote').textContent=a!==null?'An early denial cancels the planned submission.':policy?'Nia leaves immediately. The striped bar shows the abandoned hold.':'Nia leaves immediately. She has no checkout interval or hold.';
+  byId('lanes').innerHTML=[['Nia',0,a],['Lee',b,c]].map(([person,start,last])=>{
+    const duration=last===null?policy:last+delay-start;
+    const text=last===null?'Leaves at 0 s':start+' to '+(last+delay)+' s';
+    const marks=[1,2,3].map(v=>'<em style="left:'+v*25+'%"></em>').join('');
+    const bar=duration?'<i class="'+(last===null?'depart':'')+'" style="left:'+pos(start)+';width:'+pos(duration)+'"></i>':'';
+    const expiry=policy?'<b style="left:'+pos(start+policy)+'"></b>':'';
+    const clock='<span style="left:'+pos(elapsed)+'"></span>';
+    const desc=person+'. '+text+'. '+(policy?'Deadline if admitted at '+(start+policy)+' seconds.':'No hold.');
+    return '<div class="lane" role="img" aria-label="'+desc+'"><strong>'+person+'</strong><div class="track">'+marks+bar+expiry+clock+'</div><div class="times">'+text+'</div></div>';
+  }).join('');
+}
+function refresh(){
+  const r=run.history[step],last=step===run.history.length-1;
+  timing(r.t);
+  byId('clock').textContent=r.t+' s';
+  byId('policyName').textContent=policy?'Hold '+policy+' s':'Claim on submit';
+  byId('nia').textContent=r.nia;
+  byId('lee').textContent=r.lee;
+  byId('seat').dataset.buyer=r.owner||r.holder;
+  byId('seatName').textContent=r.owner?'Booked by '+r.owner:r.holder?'Held by '+r.holder:'Available';
+  byId('seatDetail').textContent=r.owner?'Confirmed':r.holder?'Expires at '+r.until+' s':last?'No booking':'Open to either buyer';
+  byId('action').textContent=r.action;
+  byId('reason').textContent=r.why;
+  byId('scrub').value=step;
+  byId('scrub').setAttribute('aria-valuetext','Event '+step+' at '+r.t+' seconds. '+r.action);
+  byId('progress').textContent=step+' / '+(run.history.length-1);
+  byId('prev').disabled=step===0;
+  byId('start').disabled=step===0&&guess===null;
+  byId('end').disabled=byId('next').disabled=last;
+  document.querySelectorAll('[data-choice]').forEach(b=>{
+    b.setAttribute('aria-pressed',String(b.dataset.choice===guess));
+    b.disabled=step!==0;
+  });
+  const result=run.owner==='Empty'?'B7 went unbooked.':run.owner+' got B7.';
+  byId('feedback').textContent=last?((guess?(guess===run.owner?'Your prediction matched. ':'Check your prediction. '):'')+result+' Late losses '+run.late+' · Early denials '+run.early):'';
+}
+function setStep(n){step=Math.min(Math.max(0,n),run.history.length-1);refresh()}
+function compare(){
+  const options=[0,90,180];
+  if(!options.includes(policy))options.push(policy);
+  const rows=scenarios.map(data=>options.map(q=>replay(data,q,delay)));
+  byId('headers').innerHTML='<tr><th scope="col">Case</th>'+options.map(q=>'<th scope="col">'+(q?'B'+q:'A')+'</th>').join('')+'</tr>';
+  byId('results').innerHTML=rows.map((list,i)=>'<tr class="'+(i===current?'current':'')+'"><th scope="row">'+(i+1)+'</th>'+list.map(x=>'<td class="'+(x.owner==='Empty'?'none':'')+'">'+x.owner+'</td>').join('')+'</tr>').join('');
+  byId('totals').innerHTML=['Bookings','Late losses','Early denials'].map((name,k)=>'<tr><th scope="row">'+name+'</th>'+options.map((q,j)=>'<td>'+rows.reduce((acc,list)=>acc+[Number(list[j].owner!=='Empty'),list[j].late,list[j].early][k],0)+'</td>').join('')+'</tr>').join('');
+}
+function reset(){
+  const which=document.querySelector('input[name=policy]:checked').value;
+  const value=byId('ttl').valueAsNumber;
+  policy=which==='custom'?Math.max(1,Math.min(600,Math.round(value||1))):Number(which);
+  byId('customBox').hidden=which!=='custom';
+  delay=byId('delay').checked?120:0;
+  const [a,b,c]=scenarios[current];
+  byId('caseTitle').textContent='Case '+(current+1)+' of 6';
+  byId('scenario').textContent='Nia selects at 0 s and '+(a===null?'leaves immediately.':'plans to submit at '+(a+delay)+' s.')+' Lee selects at '+b+' s and plans to submit at '+(c+delay)+' s.';
+  Array.from(byId('cases').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+  guess=null;
+  run=replay(scenarios[current],policy,delay);
+  byId('scrub').max=run.history.length-1;
+  setStep(0);
+  compare();
+}
+scenarios.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.textContent=i+1;b.setAttribute('aria-label','Case '+(i+1));
+  b.addEventListener('click',()=>{current=i;reset()});
+  byId('cases').appendChild(b);
+});
+byId('ttl').addEventListener('input',()=>{if(byId('ttl').validity.valid&&byId('ttl').value!=='')reset()});
+byId('ttl').addEventListener('change',()=>{const e=byId('ttl');e.value=Math.max(1,Math.min(600,Math.round(e.valueAsNumber||1)));reset()});
+document.querySelectorAll('input[name=policy],#delay').forEach(el=>el.addEventListener('change',reset));
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{guess=b.dataset.choice;refresh()}));
+byId('scrub').addEventListener('input',e=>setStep(Number(e.target.value)));
+byId('start').addEventListener('click',reset);
+byId('next').addEventListener('click',()=>setStep(step+1));
+byId('prev').addEventListener('click',()=>setStep(step-1));
+byId('end').addEventListener('click',()=>setStep(run.history.length-1));
+reset();
+</script>
+</body>
+</html>

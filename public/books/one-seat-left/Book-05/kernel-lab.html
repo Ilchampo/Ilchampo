@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Whose kernel is it? · Book 05 lab · One Seat Left</title>
+<style>
+:root{--ink:#122f38;--teal:#006c61;--light:#d6f0e7;--pale:#edf6f2;--paper:#fbfaf6;--fg:#29454c;--line:#bccdca;--warm:#ffdfce;--rust:#a7371c;--muted:#48616a;--mono:'Fira Code',Consolas,monospace;--serif:Georgia,'Times New Roman',serif;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+main,header>div{max-width:1130px;margin:auto;padding:0 34px}
+header>div,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header>div{padding-top:15px;padding-bottom:15px}
+.logo,.eyebrow,.num{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.logo{display:flex;gap:9px;align-items:center}
+.logo svg{width:26px;height:26px}
+a,.link{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+a{font-size:14px}
+h1,h2,h3,p,figure,fieldset,pre,ul{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:400}
+h1{font-size:clamp(39px,5.3vw,58px);letter-spacing:-.035em;margin:0 0 9px}
+h1 em,.eyebrow{color:var(--teal)}
+h2{font-size:clamp(27px,3vw,33px);letter-spacing:-.015em}
+h3{font-size:22px}
+p{color:var(--fg);max-width:80ch}
+.hero{padding:26px 0 23px}
+.hero p{max-width:85ch;font-size:16px}
+button,select,input{font:inherit;color:inherit}
+button,summary,select,input{cursor:pointer}
+button{border:1px solid var(--line);border-radius:4px;background:var(--white);font-size:14px;font-weight:600;padding:9px 15px;min-height:43px}
+button:hover{background:var(--pale);border-color:var(--teal)}
+.link,.link:hover{background:none;border:0;padding:6px 0;text-decoration:underline}
+.primary{background:var(--teal);border-color:var(--teal);color:white}
+.primary:hover{background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #b94721;outline-offset:3px}
+h2:focus,h3:focus{outline:none}
+.frame{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:228px minmax(0,1fr);gap:32px}
+aside{min-width:0}
+aside .row{min-height:25px}
+#cases{margin-top:10px;display:grid;gap:3px}
+#cases button{min-height:54px;width:100%;padding:9px 8px;display:grid;grid-template-columns:26px 1fr 13px;gap:3px;align-items:center;text-align:left;line-height:1.3;background:transparent;font-weight:500;border:1px solid transparent}
+#cases button:hover{border-color:var(--line)}
+#cases button[aria-pressed=true]{background:var(--light);color:var(--teal);font-weight:700}
+#cases .num,#progress{color:var(--muted)}
+.num{font-size:12px}
+#cases button[data-checked=true] .done{font-weight:700;color:var(--teal)}
+#reset{font-size:13px}
+.work{min-width:0;scroll-margin-top:12px}
+#scenario{margin:9px 0 17px;max-width:78ch}
+.context{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0 8px}
+.context span:last-child{letter-spacing:0;color:var(--muted);font-size:11.75px}
+.predictions{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.predictions label{display:flex;flex-direction:column;gap:7px;font-weight:650;font-size:14px;min-width:0}
+select{width:100%;padding:9px 6px;border:1px solid #97afab;border-radius:3px;min-height:44px;background:white;font-size:15px;font-weight:500}
+#form{padding:18px 20px 16px;border:1px solid var(--line);background:white}
+#form>p{font-size:14px;margin-bottom:10px}
+#form .row{justify-content:flex-start;gap:15px}
+#check{min-width:158px}
+#explain{margin-top:16px}
+#report{margin:0 0 12px}
+#report h3{font-size:21px}
+#scoreline{font-size:14.5px;margin:5px 0}
+#scoreline strong{color:var(--rust)}
+#facts{display:flex;gap:6px 23px;flex-wrap:wrap;font-size:14px}
+#facts b{color:var(--teal)}
+#facts span.partial b{color:var(--rust)}
+#picture{background:var(--ink);color:var(--white);padding:20px 24px;border-radius:3px}
+#picture .row{gap:12px}
+#picture .eyebrow{color:#a8ddcf}
+.lens{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
+.lens button{flex:1;background:none;color:white;min-height:40px;border-color:#577179;font-size:13.5px;padding:6px 7px}
+.lens button:hover{border-color:var(--light)}
+.lens button[aria-pressed=true]{background:var(--light);color:var(--teal);border-color:var(--light)}
+#stack{text-align:center;margin:auto;max-width:580px}
+#stack .route{font-size:14px;font-weight:600;margin:0 0 13px}
+#stack .route .conn{margin:0 10px;color:#a8ddcf}
+#stack .machine{padding:13px 15px 12px}
+#stack .boundary{border:1.5px dashed #ffd297;border-radius:5px}
+#stack .btag{font:600 12px/1.35 var(--mono);color:#ffd297;margin:0 0 11px}
+#stack .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#stack .proc,#stack .kernel,#stack .floor{padding:8px;border-radius:3px;font-weight:700;font-size:14px;color:var(--ink);background:#f6faf9}
+#stack .call{height:27px;display:flex;justify-content:center;align-items:center;color:#aedbcf;font-size:18px;line-height:1}
+#stack .kernel{color:#09463e;background:#cfece2}
+#stack .floor{margin-top:9px;font-size:13px;font-weight:600;color:#f2fbf9;background:#29535b}
+#stack .plain{padding:3px 0 2px}
+#stack .pair .machine{padding:11px}
+#stack .focus{outline:2px solid #ffcc85;outline-offset:3px}
+#stack .filetag{font:12px/1.5 var(--mono);color:#cce8e4;margin-top:10px}
+#trace{font-size:15px;line-height:1.55;background:var(--pale);padding:14px 17px;min-height:83px;border-left:3px solid var(--teal);max-width:none}
+#trace b{color:var(--teal)}
+#casefooter{margin:11px 0 0}
+#casefooter .row{gap:14px}
+#preview{background:var(--ink);padding:17px 22px;color:white;border-radius:3px;margin-top:15px}
+#preview .eyebrow{color:#a8ddcf}
+#preview .flow{display:flex;align-items:center;justify-content:center;gap:17px;margin:16px 0 11px}
+#preview .chip{background:white;color:var(--ink);font-size:14px;font-weight:650;border-radius:3px;padding:10px 18px}
+#preview .unknown{border:1.5px dashed #ffd297;color:#ffd297;background:transparent}
+#preview p{font-size:14px;color:#d3e9e5;text-align:center;margin:auto}
+#complete{margin-top:18px;border-left:3px solid var(--teal);padding-left:15px}
+#complete p{margin-top:5px;font-size:15px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:21px 0;font:23px/1.35 var(--serif);display:flex;gap:12px;align-items:center;justify-content:space-between}
+summary::marker,summary::-webkit-details-marker{display:none;font-size:0}
+summary:after{content:'+';font:28px/1 var(--mono);color:var(--teal)}
+details[open]>summary:after{content:'−'}
+details>div{padding:0 0 25px}
+details p{font-size:15px;margin-bottom:12px}
+details h3{margin:18px 0 8px}
+#model{display:grid;grid-template-columns:1fr 1.1fr;gap:36px}
+#model>div{min-width:0}
+.slider label,.metric{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;gap:5px;font-weight:650}
+.slider output,.metric b{color:var(--teal);font-family:var(--mono);font-size:14px}
+.slider input{width:100%;accent-color:var(--teal);height:25px;margin:3px 0 13px}
+.rail{height:16px;background:#e2eae8;margin:7px 0 15px}
+.rail>div{height:100%;background:var(--teal)}
+#fixedBar{background:var(--ink)}
+#verdict{font-weight:600;margin-top:6px}
+#formula{color:var(--muted);font:13px/1.6 var(--mono)}
+.control{font-size:13px}
+code,pre{font-family:var(--mono);font-size:.92em}
+pre{padding:15px 18px;border-radius:3px;background:var(--ink);color:#edfaf6;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:10px 0}
+footer{padding:25px 0 34px;font-size:13px;color:var(--muted)}
+footer a{font-size:13px}
+@media(max-width:920px){
+ main,header>div{padding-left:24px;padding-right:24px}
+ .frame{grid-template-columns:1fr;gap:17px;padding-top:12px}
+ #cases{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:3px 0 0}
+ #cases button{display:flex;justify-content:center;min-height:43px;text-align:center;padding:4px 1px;gap:4px;background:white;border-color:var(--line)}
+ #cases .caseTitle{display:none}
+ #cases .done:empty{display:none}
+ #cases .num{font-size:14px}
+ aside{position:relative}
+ aside .row{padding-right:48px}
+ #reset{position:absolute;top:-10px;right:0}
+}
+@media(max-width:630px){
+ main,header>div{padding-left:15px;padding-right:15px}
+ .hero{padding:19px 0 16px}
+ .hero p,#scenario{font-size:15px}
+ .predictions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .predictions label:first-child{grid-column:1/-1}
+ .predictions label,#form>p{font-size:13px;gap:5px}
+ #form{padding:14px 12px}
+ #form .row{gap:3px 14px}
+ #casefooter .row{gap:4px 8px}
+ #casefooter button{font-size:13px}
+ #preview{padding:16px 11px}
+ #preview .flow{gap:8px;flex-wrap:wrap}
+ #preview .chip{font-size:13px;padding:9px 10px}
+ #picture{padding:12px 10px 15px}
+ #stack .machine{padding:11px 9px}
+ #stack .pair{gap:8px}
+ #stack .pair .machine{padding:10px 7px}
+ #stack .proc,#stack .kernel,#stack .floor{font-size:12.5px;padding:8px 4px}
+ #stack .route{font-size:13px}
+ #stack .btag{font-size:11px}
+ .lens button{font-size:12px;min-height:44px;padding:6px 3px}
+ #model{grid-template-columns:1fr;gap:13px}
+ header .logo,header a{font-size:11px}
+ .logo{gap:5px}
+ .logo svg{width:21px;height:21px}
+ #trace{font-size:14px}
+ summary{font-size:20px}
+ pre{font-size:12.5px;padding:12px}
+}
+@media(max-width:380px){
+ .num{letter-spacing:0}
+ #cases button .num{font-size:12px}
+ #cases{gap:3px}
+ .context{flex-wrap:wrap}
+ #casefooter button{padding:7px}
+ #reset{font-size:12px}
+ #stack .route .conn{margin:0 5px}
+ #stack .btag{font-size:10px}
+ .hero p,#scenario{font-size:14px}
+}
+@media print{#cases,button,select,header a,#preview,#form,aside,footer a,.lens{display:none}.frame{display:block}#picture,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.work,#picture,pre{break-inside:avoid}.hero{padding-top:8px}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#d6f0e7" stroke="#006c61" stroke-width="1.6"><rect x="6" y="4" width="18" height="18" rx="5"/><rect x="3" y="15" width="24" height="8" rx="3"/><path d="M7 23v4M23 23v4"/></g></svg>One seat left &nbsp; / &nbsp; 05</div><a href="../output/pdf/05-whose-kernel-is-it.pdf#page=13">Book · p. 13 ↗</a></div></header>
+<main>
+ <div class="hero">
+  <h1>Whose <em>kernel</em> is it?</h1>
+  <p>Trace two containers through seven setups. Predict where a file read goes, then follow it through the stack. This offline lab models each system without running Docker.</p>
+ </div>
+ <noscript>Enable JavaScript for the interactive cases, or turn to pages 13 and 16 of the book for the paper version.</noscript>
+ <div class="frame">
+  <aside aria-label="Choose a case">
+   <div class="row"><span class="eyebrow">Setups</span><span id="progress" class="num" aria-live="polite">0 / 7 seen</span></div>
+   <div id="cases" role="group" aria-label="Platform scenarios"></div>
+   <button class="link" id="reset" type="button">Reset</button>
+  </aside>
+  <section class="work" aria-labelledby="caseHeading">
+   <div class="context"><span class="eyebrow" id="number"></span><span id="platform" class="eyebrow"></span></div>
+   <h2 id="caseHeading" tabindex="-1"></h2>
+   <p id="scenario"></p>
+   <form id="form">
+    <p>Assume native CPU variants and one engine. Count only kernels that directly serve these two containers.</p>
+    <div class="predictions">
+     <label>Kernel provider<select id="provider" required><option value="">Choose a system</option><option value="host">Local Linux host</option><option value="desktop">Desktop Linux VM</option><option value="wsl">WSL 2 Linux VM</option><option value="process">Windows host</option><option value="hyper">Windows guests</option><option value="remote">Remote Linux host</option></select></label>
+     <label>Image CPU<select required id="cpu"><option value="">Choose</option><option>amd64</option><option>arm64</option></select></label>
+     <label>Kernels<select required id="count"><option value="">Choose</option><option value="1">1 shared</option><option value="2">2 separate</option></select></label>
+    </div>
+    <div class="row"><button class="primary" id="check" type="submit">Check prediction</button><button type="button" class="link" id="skip">Show me the stack</button></div>
+   </form>
+   <div id="preview">
+    <div class="eyebrow">Trace a file read</div>
+    <div class="flow"><span class="chip" id="sample">Booking API</span><span aria-hidden="true">→</span><span class="chip unknown">Which kernel?</span></div>
+    <p id="cue"></p>
+   </div>
+   <section id="explain" hidden aria-labelledby="result">
+    <div id="report"><h3 id="result" tabindex="-1"></h3><p id="scoreline"></p><div id="facts"></div></div>
+    <figure id="picture">
+     <div class="lens" role="group" aria-label="Which path should the diagram trace?">
+      <button type="button" data-lens="0">Start up</button>
+      <button type="button" data-lens="1">Read a file</button>
+      <button type="button" data-lens="2">Check evidence</button>
+     </div>
+     <div id="stack"></div>
+    </figure>
+    <p id="trace" aria-live="polite"></p>
+    <div id="casefooter" class="row">
+     <button id="retry" class="link">Try again</button>
+     <div class="row"><a id="reread" href="../output/pdf/05-whose-kernel-is-it.pdf">Read the book</a><button type="button" class="primary" id="next">Next setup →</button></div>
+    </div>
+   </section>
+   <div id="complete" hidden><h3>All seven stacks explored</h3><p id="tally"></p><p>Return to your memo on <a href="../output/pdf/05-whose-kernel-is-it.pdf#page=14">page 14</a>. Name one setup where your app reports Linux but you would look in the wrong place for the source files.</p></div>
+  </section>
+ </div>
+ <details id="time">
+  <summary>When do native builds pay off?</summary>
+  <div>
+   <p>For the six Mac users on page 12, native builds (A) take 10 seconds per edit and emulation (B) takes 34. Moving from B to A costs three extra eight-hour days up front. Treat these fictional medians as estimates and try a different workload.</p>
+   <div id="model">
+    <div>
+     <div class="slider"><label for="loops">Loops per Mac per day <output for="loops" id="nloops">25</output></label><input id="loops" type="range" min="1" max="80" value="25"></div>
+     <div class="slider"><label for="days">Workdays <output for="days" id="ndays">20</output></label><input id="days" type="range" min="1" max="90" value="20"></div>
+     <div class="slider"><label for="blocked">Waiting that blocks other work <output for="blocked" id="nblocked">100%</output></label><input id="blocked" type="range" min="0" max="100" step="5" value="100"></div>
+     <button id="defaults" class="control" type="button">Use the book’s numbers</button>
+    </div>
+    <div>
+     <div class="metric">Recoverable time <b id="saved"></b></div><div class="rail"><div id="savedBar"></div></div>
+     <div class="metric">Extra setup for A <b>24 hours</b></div><div class="rail"><div id="fixedBar"></div></div>
+     <p id="verdict" aria-live="polite"></p>
+     <p id="formula"></p>
+     <p>No maintenance costs are included. What would you measure for a week before making this trade?</p>
+    </div>
+   </div>
+  </div>
+ </details>
+ <details id="experiment">
+  <summary>Try the Linux experiments yourself</summary>
+  <div>
+   <p>Optional. These commands use a Docker engine running Linux containers. Open a terminal in a local development environment. Run the first two commands and check the server before continuing. An image may download the first time. The temporary containers use no host directories and have networking disabled.</p>
+   <h3>1. Check the engine and the image</h3>
+   <pre><code>docker context show
+docker version
+docker run --rm --network none debian:13-slim uname -srm
+docker run --rm --network none debian:13-slim cat /etc/os-release</code></pre>
+   <p>In the Linux experiment the first container reported <code>Linux 6.12.122+deb13-amd64 x86_64</code> and the second identified its files as Debian GNU/Linux 13. Your release and architecture may differ. Linux in this output could be a VM guest.</p>
+   <h3>2. Find two processes with PID 1</h3>
+   <p>Use a POSIX shell such as bash or zsh in Linux, macOS or WSL. With WSL, enable Docker Desktop integration for the distribution first. Run the whole block within 90 seconds. Each container removes itself when its timer expires.</p>
+   <pre><code>a=$(docker run -d --rm --network none debian:13-slim sleep 90)
+b=$(docker run -d --rm --network none debian:13-slim sleep 90)
+docker inspect --format '{{.State.Pid}}' "$a" "$b"
+docker exec "$a" grep '^Pid:' /proc/1/status
+docker exec "$b" grep '^Pid:' /proc/1/status</code></pre>
+   <p>Look for different engine-side PIDs and two local values of 1. The inspect command reads the engine’s view. The last two commands read the first process in each private PID namespace. On Docker Desktop, the engine-side PID belongs to the Linux VM.</p>
+   <h3>3. Change one resource limit</h3>
+   <p>On a Linux engine using cgroup v2, compare the quota and period in microseconds. If a file is missing, check the cgroup version and whether your engine can enforce the limits.</p>
+   <pre><code>docker run --rm --network none --cpus=0.5 debian:13-slim cat /sys/fs/cgroup/cpu.max
+docker run --rm --network none --cpus=0.25 debian:13-slim cat /sys/fs/cgroup/cpu.max</code></pre>
+   <p>The measured pairs were <code>50000 100000</code> and <code>25000 100000</code>. Divide the first number by the second for the CPU budget. A smaller quota cannot change which kernel serves a file read.</p>
+   <h3>4. Restart the same worker, then replace it</h3>
+   <p>Use a fresh POSIX shell. The first line creates a stopped container. Its command checks for a marker and creates one if necessary. Predict what the two starts will print. The removal command targets only the test container identified by the first line.</p>
+   <pre><code>seat_demo=$(docker create --network none debian:13-slim sh -c '
+  if [ -f /tmp/seat ]
+  then
+    cat /tmp/seat
+  else
+    echo B7 &gt;/tmp/seat
+    echo created
+  fi')
+docker start --attach "$seat_demo"
+docker start --attach "$seat_demo"
+docker container rm "$seat_demo"
+docker run --rm --network none debian:13-slim sh -c 'test ! -e /tmp/seat &amp;&amp; echo missing'</code></pre>
+   <p>Look for <code>created</code>, then <code>B7</code>. The removal prints a container ID. The new container prints <code>missing</code>. How would the last result change if both containers used the same named volume at <code>/tmp</code>?</p>
+  </div>
+ </details>
+ <footer class="row"><span>One Seat Left · Book 05 &nbsp; / &nbsp; Answers last until you reload this page.</span><a href="../output/pdf/05-whose-kernel-is-it.pdf#page=16">Answer key · p. 16 ↗</a></footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const provider=byId('provider'), cpu=byId('cpu'), count=byId('count');
+const scenarios=[
+ {
+  label:'Linux · Native',title:'Native Engine on Linux',page:5,os:'Linux',arch:'amd64',provider:'host',
+  question:'An x86-64 Linux server runs Docker Engine directly. The booking API and PDF worker each run in an ordinary Linux container.',
+  client:'Linux CLI',engine:'Local Linux Engine',kernel:'Linux host kernel',floor:'Server hardware · x86-64',
+  cue:'Both workloads report PID 1. Does that tell you how many kernels are running?',
+  actions:[
+   'The local client asks dockerd to launch each image. The runtime creates two isolated process groups. The machine already has a running kernel.',
+   'The booking API opens seat.json through the host Linux kernel. The worker reaches that same kernel with a separate view of mounted files. Its path can resolve to different bytes.',
+   'Compare the engine-side process IDs with PID 1 inside each container. Distinct PID namespaces explain the two local values. Check the active engine to rule out a Desktop VM.'
+  ]
+ },
+ {
+  label:'Linux · Desktop',title:'Docker Desktop on Linux',page:5,os:'Linux',arch:'amd64',provider:'desktop',
+  question:'An x86-64 Linux laptop has both Docker Engine and Docker Desktop installed. Your context selects the local Docker Desktop engine.',
+  client:'Linux CLI',engine:'Engine in Desktop VM',kernel:'Linux guest kernel',vm:'Docker Desktop VM',floor:'Linux laptop · x86-64',
+  cue:'The laptop and both containers all report Linux. Can their kernel instances still differ?',
+  actions:[
+   'The selected context sends the request into the Desktop VM. Its engine manages a separate image and container store. An image available to the native engine may need to be pulled here.',
+   'Both processes ask the Linux guest kernel for files. A file stored in the image lives on the VM side. Access to a shared project directory can cross back to the laptop.',
+   'Inspect the current context and its endpoint. Switching to the native engine changes the daemon and storage you see. Compare the two contexts before treating a missing container as data loss.'
+  ]
+ },
+ {
+  label:'Mac · Apple silicon',title:'Apple silicon with Desktop',page:6,os:'Linux',arch:'arm64',provider:'desktop',
+  question:'A developer edits a project in macOS. On the same Apple silicon laptop, Docker Desktop launches the native Linux variants of the API and worker.',
+  client:'macOS CLI',engine:'Engine in Desktop VM',kernel:'Linux guest kernel',vm:'Docker Desktop VM',floor:'macOS · XNU kernel · Apple silicon',
+  cue:'The Mac terminal says Darwin. The programs in the containers expect Linux system calls.',
+  actions:[
+   'Desktop starts a Linux VM if necessary. Its engine chooses linux/arm64 variants. Virtualization supplies the guest machine. These builds require no x86 instruction translation.',
+   'Linux handles openat. A file bundled with the app can come from the VM disk. With a Mac bind mount, a sharing mechanism such as VirtioFS connects the guest path to the Mac project directory.',
+   'Check Client and Server in docker version. Compare the registry variants with the binary inside the image. A macOS native Node add-on can still fail on Linux even when both CPUs are ARM64.'
+  ]
+ },
+ {
+  label:'Windows · WSL 2',title:'Docker Desktop with WSL 2',page:7,os:'Linux',arch:'amd64',provider:'wsl',
+  question:'A Windows x86-64 laptop uses Docker Desktop’s WSL 2 backend. One developer runs the CLI in PowerShell. A second terminal uses Ubuntu with integration enabled.',
+  client:'PowerShell or Ubuntu',engine:'Engine in docker-desktop',kernel:'WSL 2 Linux kernel',vm:'WSL 2 utility VM',floor:'Windows laptop · x86-64',
+  cue:'The terminal changes. Does the container engine have to change too?',
+  actions:[
+   'Both clients can reach the engine in Docker Desktop’s docker-desktop distribution. The integrated Ubuntu distribution shares the WSL 2 Linux kernel. A new terminal does not create a second engine.',
+   'Linux handles the read. Try editing a project in the WSL Linux filesystem and a copy under /mnt/c. With Linux containers, the second path can add file sharing overhead and miss inotify events.',
+   'Confirm the WSL 2 backend in Desktop settings and check the server from each terminal. The presence of an Ubuntu shell alone cannot identify the backend in use.'
+  ]
+ },
+ {
+  label:'Windows · Process',title:'Process-isolated Windows containers',page:8,os:'Windows',arch:'amd64',provider:'process',
+  question:'An x86-64 Windows Server host runs two instances of the ticket printer service. Both Windows container images are compatible with the host and use process isolation.',
+  client:'Windows CLI',engine:'Windows Engine',kernel:'Windows host kernel',floor:'Windows server · x86-64',
+  cue:'Both printers need Windows system services. Decide whether a guest OS must boot for each one.',
+  actions:[
+   'The Windows engine starts isolated processes on the running Windows host. This path requires compatible Windows images. The Linux VM used by a WSL 2 backend plays no role here.',
+   'Each printer opens its own view of the ticket template. Both requests reach the same Windows host kernel. Separate file views do not establish separate kernel instances.',
+   'Check the configured isolation mode and the Microsoft host and image version compatibility table. A matching CPU architecture cannot make a Linux base image run on a Windows kernel.'
+  ]
+ },
+ {
+  label:'Windows · Hyper-V',title:'Hyper-V isolation for Windows',page:8,os:'Windows',arch:'amd64',provider:'hyper',
+  question:'The same x86-64 Windows machine runs two compatible Windows ticket printer containers. Each launch explicitly requests Hyper-V isolation.',
+  client:'Windows CLI',engine:'Windows Engine',kernel:'Windows kernel',floor:'Windows host with Hyper-V · x86-64',
+  cue:'Count only the kernels that receive calls from the two printer processes.',
+  actions:[
+   'Each printer starts in its own lightweight Windows VM. Hyper-V can also host a shared Linux VM for Docker Desktop. That is a different configuration with different images.',
+   'Printer A reads its template through guest A. Printer B uses guest B. The underlying host supports both machines, but its kernel does not directly handle the application system calls.',
+   'Verify Hyper-V isolation for each Windows container in the deployment configuration. Two guests may report the same Windows version and still have independent running kernels.'
+  ]
+ },
+ {
+  label:'Mac · Remote Linux',title:'Mac client, remote Linux engine',page:10,os:'Linux',arch:'amd64',provider:'remote',
+  question:'A Mac with Apple silicon uses a Docker context pointing to a remote x86-64 Linux server running native Docker Engine. The server launches both workloads.',
+  client:'Mac CLI',engine:'Remote Linux Engine',kernel:'Remote Linux kernel',floor:'Remote Linux server · x86-64',
+  cue:'Your source tree is on the Mac. Where does the engine look for a bind mount source?',
+  actions:[
+   'The Mac sends a request over the network. Both containers execute on the remote server. Its CPU determines the native image variant. No local Linux VM is needed for this request.',
+   'The remote Linux kernel resolves the path. Bind mount sources must exist on the daemon machine. A Mac directory needs a remote checkout, a transfer or an explicit sharing mechanism.',
+   'Check the context endpoint. A port published on 127.0.0.1 belongs to the remote machine too. A Mac browser would need a suitable route, such as an authorized tunnel, to reach it.'
+  ]
+ }
+];
+const choices=[provider,cpu,count];
+const blank=()=>({answered:false,tries:0,values:['','',''],first:null,tab:1,skipped:false});
+let history5=scenarios.map(blank), active=0;
+const num=i=>String(i+1).padStart(2,'0');
+const caseBar=byId('cases');
+const results=()=>history5.filter(s=>s.answered).length;
+const providerLabel=v=>[...provider.options].find(o=>o.value===v).text;
+const getKeys=s=>[s.provider,s.arch,s.provider==='hyper'?'2':'1'];
+const isMatch=(state,sc)=>getKeys(sc).map((v,i)=>state.values[i]===v);
+const score=(state,sc)=>isMatch(state,sc).filter(Boolean).length;
+const navButtons=scenarios.map((s,i)=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.innerHTML='<span class="num">'+num(i)+'</span><span class="caseTitle">'+s.label+'</span><span class="done" aria-hidden="true"></span>';
+ button.title=s.title;
+ button.addEventListener('click',()=>changeCase(i,true));
+ caseBar.appendChild(button);
+ return button;
+});
+function showNav(){
+ const explored=results();
+ byId('progress').textContent=explored+' / 7 seen';
+ navButtons.forEach((b,i)=>{
+  const ok=history5[i].answered;
+  b.dataset.checked=String(ok);
+  b.setAttribute('aria-pressed',String(active===i));
+  b.setAttribute('aria-label','Case '+(i+1)+'. '+scenarios[i].title+(ok?'. Explored.':''));
+  b.querySelector('.done').textContent=ok?'✓':'';
+ });
+ byId('complete').hidden=explored<7;
+ if(explored===7){
+  const attempted=history5.filter(h=>Number.isInteger(h.first));
+  const correct=attempted.filter(h=>h.first===3).length;
+  byId('tally').textContent=attempted.length?'Your first guess matched all three answers for '+correct+' of '+attempted.length+' attempted setups.'+(attempted.length<7?' You revealed the rest before guessing.':''):'You explored all seven without making a first guess. Reset to test your recall.';
+ }
+}
+function storeCurrent(){
+ if(!byId('form').hidden) history5[active].values=choices.map(el=>el.value);
+}
+function drawTrace(){
+ const s=scenarios[active], phase=history5[active].tab, win=s.os==='Windows';
+ const things=win?['Printer A','Printer B']:['Booking API','PDF worker'];
+ const f=n=>n===phase?' focus':'';
+ const program=n=>'<div class="proc">'+things[n]+'</div><div class="call" aria-hidden="true">↓</div>';
+ const label=t=>'<div class="btag">'+t+'</div>';
+ const route='<div class="route'+f(0)+'">'+s.client+'<span class="conn" aria-hidden="true">→</span>'+s.engine+'</div>';
+ const unit=(n,letter)=>'<div class="machine boundary">'+label('Windows VM '+letter)+program(n)+'<div class="kernel'+f(1)+'">'+s.kernel+' '+letter+'</div></div>';
+ const pair=s.provider==='hyper'?'<div class="pair">'+unit(0,'A')+unit(1,'B')+'</div>':
+  '<div class="machine '+(s.vm?'boundary':'plain')+'">'+(s.vm?label(s.vm):'')+'<div class="pair"><div>'+program(0)+'</div><div>'+program(1)+'</div></div><div class="kernel'+f(1)+'">'+s.kernel+'</div></div>';
+ const floor='<div class="floor'+f(2)+'">'+s.floor+'</div>';
+ const caption=s.os.toLowerCase()+'/'+s.arch+' · '+(s.provider==='hyper'?'2 guest kernels':'1 shared kernel');
+ const stack=byId('stack');
+ stack.innerHTML=route+pair+floor+'<div class="filetag">'+caption+'</div>';
+ stack.setAttribute('role','img');
+ stack.setAttribute('aria-label',s.client+' connects to '+s.engine+'. '+things.join(' and ')+' use '+(s.provider==='hyper'?'separate Windows guest kernels':'the same '+s.kernel)+'. '+s.floor+'. '+caption+'.');
+ document.querySelectorAll('[data-lens]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.lens)===phase)));
+ byId('trace').innerHTML='<b>'+['Start up. ','Read a file. ','Check evidence. '][phase]+'</b>'+s.actions[phase];
+}
+function showReport(){
+ const s=scenarios[active], state=history5[active];
+ const facts=[providerLabel(s.provider),s.arch,s.provider==='hyper'?'2 separate':'1 shared'];
+ const matches=isMatch(state,s), nCorrect=score(state,s);
+ byId('result').textContent=state.skipped?'How this setup works':nCorrect===3?'All three predictions match':nCorrect+' of 3 predictions match';
+ const payload=byId('scoreline');
+ payload.innerHTML='';
+ if(!state.skipped && nCorrect!==3){
+  const misses=matches.map((v,i)=>v?null:['kernel provider','CPU target','kernel count'][i]).filter(Boolean);
+  const previous=matches.map((v,i)=>v?null:choices[i].options[choices[i].selectedIndex].text).filter(Boolean);
+  payload.innerHTML='Revisit the <strong>'+misses.join(', ')+'</strong>. Your choice'+(misses.length>1?'s were ':' was ')+previous.join(', ')+'.';
+ }
+ payload.hidden=!payload.innerHTML;
+ byId('facts').innerHTML=facts.map((item,i)=>'<span class="'+((!state.skipped&&!matches[i])?'partial':'')+'">'+['Provider','CPU','Kernels'][i]+' <b>'+item+'</b></span>').join('');
+ byId('reread').href='../output/pdf/05-whose-kernel-is-it.pdf#page='+s.page;
+ byId('reread').textContent='Review p. '+s.page+' ↗';
+ byId('next').textContent=results()===7?'Review costs ↓':'Next setup →';
+ drawTrace();
+}
+function drawCase(){
+ const s=scenarios[active], state=history5[active];
+ byId('number').textContent='Case '+num(active)+' / 07';
+ byId('platform').textContent=s.os+' containers';
+ byId('caseHeading').textContent=s.title;
+ byId('scenario').textContent=s.question;
+ choices.forEach((el,i)=>el.value=state.values[i]);
+ byId('sample').textContent=s.os==='Linux'?'Booking API':'Printer A';
+ byId('cue').textContent=s.cue;
+ byId('form').hidden=byId('preview').hidden=state.answered;
+ byId('explain').hidden=!state.answered;
+ showNav();
+ if(state.answered) showReport();
+}
+function goTo(id){
+ const el=byId(id);
+ el.focus({preventScroll:true});
+ const rect=el.getBoundingClientRect();
+ if(rect.top<0 || rect.bottom>window.innerHeight-105)el.scrollIntoView({block:'center'});
+}
+function changeCase(i,focus){
+ storeCurrent();
+ active=i;
+ drawCase();
+ if(focus){
+  goTo('caseHeading');
+  const main=document.querySelector('.work'), r=main.getBoundingClientRect();
+  if(r.top<0||r.top>window.innerHeight*.58)main.scrollIntoView({block:'start'});
+ }
+}
+function answer(skip){
+ storeCurrent();
+ const h=history5[active];
+ h.answered=true;
+ h.skipped=skip;
+ h.tab=1;
+ if(!h.tries)h.first=skip?null:score(h,scenarios[active]);
+ h.tries++;
+ drawCase();
+ goTo('result');
+}
+byId('form').addEventListener('submit',e=>{e.preventDefault();answer(false)});
+byId('skip').addEventListener('click',()=>answer(true));
+byId('retry').addEventListener('click',()=>{
+ const h=history5[active];
+ h.answered=false;
+ h.values=['','',''];
+ drawCase();
+ provider.focus();
+});
+byId('next').addEventListener('click',()=>{
+ if(results()===7){
+  byId('time').open=true;
+  byId('time').querySelector('summary').focus({preventScroll:true});
+  byId('time').scrollIntoView({block:'start'});
+  return;
+ }
+ let i=(active+1)%scenarios.length;
+ while(history5[i].answered)i=(i+1)%scenarios.length;
+ changeCase(i,true);
+});
+byId('reset').addEventListener('click',()=>{
+ history5=scenarios.map(blank);
+ active=0;
+ drawCase();
+ goTo('caseHeading');
+});
+document.querySelectorAll('[data-lens]').forEach(b=>b.addEventListener('click',()=>{
+ history5[active].tab=Number(b.dataset.lens);
+ drawTrace();
+}));
+function fmt(n){
+ return (Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+}
+function model(){
+ const [l,d,p]=['loops','days','blocked'].map(id=>{
+  const val=Number(byId(id).value);
+  byId('n'+id).value=String(val)+(id==='blocked'?'%':'');
+  return val;
+ });
+ const perDay=24*6*l*p/360000, available=d*perDay, max=Math.max(available,24);
+ byId('saved').textContent=fmt(available)+' '+(Math.abs(available-1)<1e-9?'hour':'hours');
+ byId('fixedBar').style.width=(2400/max)+'%';
+ byId('savedBar').style.width=(available*100/max)+'%';
+ const delta=Math.abs(available-24);
+ const units=Math.abs(delta-1)<1e-9?'hour':'hours';
+ const win=delta<1e-9?'The extra setup has just paid for itself.':available>24?'A saves about '+fmt(delta)+' more '+units+' than it costs.':'A still has '+fmt(delta)+' '+units+' of setup to recover.';
+ const at=perDay?'Estimated break-even after '+fmt(24/perDay)+' workdays.':'No blocked time means no time savings.';
+ byId('verdict').textContent=perDay?win+' '+at:at;
+ byId('formula').textContent='24 s × 6 people × '+l+' loops × '+d+' days × '+p+'% ÷ 3,600 s/h';
+}
+['loops','days','blocked'].forEach(id=>byId(id).addEventListener('input',model));
+byId('defaults').addEventListener('click',()=>{
+ byId('loops').value=25;
+ byId('days').value=20;
+ byId('blocked').value=100;
+ model();
+});
+drawCase();
+model();
+</script>
+</body>
+</html>

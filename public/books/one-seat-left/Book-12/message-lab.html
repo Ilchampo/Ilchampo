@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Will B7 be sent twice? · One Seat Left · Book 12</title>
+<style>
+:root{--ink:#122f38;--teal:#006c61;--light:#d6f0e7;--pale:#edf6f2;--paper:#fbfaf6;--fg:#29454c;--line:#bdceca;--white:#fff;--warm:#ffdfce;--rust:#a7371c;--muted:#48616a;--mono:'Fira Code',Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+main,header>div{max-width:1130px;margin:auto;padding:0 34px}
+header>div,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header>div{padding-top:15px;padding-bottom:15px}
+.logo,.eyebrow,.num{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.logo{display:flex;gap:9px;align-items:center}
+.logo svg{width:26px;height:26px}
+a,.link{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+a{font-size:14px}
+h1,h2,h3,p,figure,fieldset,pre,ul{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:400}
+h1{font-size:clamp(38px,5.3vw,56px);letter-spacing:-.035em;margin:0 0 9px}
+h1 em,.eyebrow{color:var(--teal)}
+h2{font-size:clamp(26px,3vw,32px);letter-spacing:-.015em}
+h3{font-size:22px}
+p{color:var(--fg);max-width:83ch}
+.hero{padding:25px 0 22px}
+button,select,input{font:inherit;color:inherit}
+button,summary,select,input{cursor:pointer}
+button{border:1px solid var(--line);border-radius:4px;background:var(--white);font-size:14px;font-weight:600;padding:9px 15px;min-height:43px}
+button:hover:not(:disabled){background:var(--pale);border-color:var(--teal)}
+button:disabled{opacity:.52;cursor:default}
+.link,.link:hover:not(:disabled){background:none;border:0;padding:5px 0;text-decoration:underline}
+.primary{background:var(--teal);border-color:var(--teal);color:white}
+.primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #b94721;outline-offset:3px}
+h2:focus,h3:focus{outline:none}
+.frame{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:226px minmax(0,1fr);gap:30px}
+aside,.work{min-width:0}
+aside .row{min-height:25px}
+#cases{margin-top:10px;display:grid;gap:4px}
+#cases button{min-height:52px;width:100%;padding:9px 8px;display:grid;grid-template-columns:25px 1fr 13px;gap:3px;align-items:center;text-align:left;line-height:1.3;background:transparent;font-weight:500;border:1px solid transparent}
+#cases button:hover{border-color:var(--line)}
+#cases button[aria-pressed=true]{background:var(--light);color:var(--teal);font-weight:700}
+#cases .num,#progress{color:var(--muted)}
+.done{color:var(--teal);font-weight:bold}
+#reset{font-size:13px}
+.work{scroll-margin-top:15px}
+#description{font-size:15px;margin:8px 0 14px}
+.context{margin:3px 0 6px}
+.context span:last-child{letter-spacing:0;color:var(--muted);font-size:11.5px}
+#prediction{margin-bottom:14px;border:1px solid var(--line);padding:13px 15px;background:white}
+#prediction p{font-size:14px;margin:0 0 10px}
+select{width:100%;padding:7px 6px;border:1px solid #97afab;border-radius:3px;min-height:40px;background:white;font-size:15px;font-weight:500}
+.inputs{display:grid;grid-template-columns:1.2fr 1.2fr .85fr .85fr auto;gap:11px;align-items:end}
+.inputs label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:13px;min-width:0}
+#response{margin:0 0 14px;background:var(--pale);padding:13px 16px;border-left:3px solid var(--teal)}
+#response p{font-size:14px;margin-top:6px}
+#response span.incorrect{color:var(--rust);font-weight:650}
+#response h3{font-size:20px}
+#response .row{gap:8px}
+#answers{display:grid;grid-template-columns:repeat(4,max-content);gap:5px 19px;font-size:14px}
+#answers b{color:var(--teal)}
+#answers span.incorrect b{color:var(--rust)}
+.stage{background:var(--ink);color:white;padding:17px 19px 12px;border-radius:4px 4px 0 0;scroll-margin-top:15px}
+.stage .eyebrow{color:#b0dfd3;font-size:11.5px}
+.railway{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+#ticks{display:flex;gap:4px;flex:1;min-width:30px}
+#ticks i{height:4px;flex:1;display:block;background:#49656c}
+#ticks i.reached{background:#ade2d5}
+#ticks i.broken{background:#ffad86}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.track{min-width:0;padding:5px 0 8px}
+.track h3{font-size:20px}
+.track p{font-size:14px;color:#e1efed;line-height:1.4;margin-top:4px}
+.queue,.log{min-height:81px;margin:7px 0 2px;display:grid;gap:7px;align-items:start}
+.queue{grid-template-columns:1fr auto 1fr}
+.log{grid-template-columns:repeat(3,minmax(0,1fr))}
+#arrow{text-align:center;padding-top:15px;color:#bdddd6}
+.event,.slot{font-size:15.2px;font-family:var(--mono);display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+.cell{border-radius:3px;color:var(--ink);background:#ecf5f4;min-height:55px;display:flex;align-items:center;justify-content:center;font-weight:650;gap:1px;flex-direction:column;width:100%}
+.cell .offset{color:#415960;font-weight:400;font-size:12px}
+.slot .cell,.slot span:last-child{font-size:13px}
+.slot .cell{font-size:14.5px;border:1px dashed #759093;color:#aec2c5;background:transparent}
+.slot.active .cell,.event.active .cell{background:#ffd296;color:#183d42;border-color:transparent}
+.active .slotlabel,.point{color:#ffd596}
+.slotlabel,.point{font-size:11px;line-height:1.3}
+.point{font-weight:bold;line-height:1.6;white-space:nowrap}
+.counts{display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;border-top:1px solid #537178;padding-top:10px;margin-top:6px}
+.counter{display:flex;align-items:center;gap:9px;font-size:14px;color:#d6ece7}
+.counter output{font:600 20px/1 var(--mono);color:#fff}
+#letters{display:inline-flex;gap:5px;align-items:center}
+#letters svg{width:24px;height:18px}
+#caption{background:var(--pale);border-left:3px solid var(--teal);padding:13px 16px;min-height:82px}
+#caption.problem{background:#ffefe5;border-color:var(--rust)}
+#caption h3{font:650 15.5px/1.35 Inter,system-ui,sans-serif;color:var(--teal)}
+#caption.problem h3{color:var(--rust)}
+#caption p{font-size:14.5px;line-height:1.45;margin-top:3px}
+.controls{margin:12px 0 0;display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.controls .row{gap:12px}.controls .row:last-child{gap:18px}
+#other{margin-top:11px;min-height:34px}
+#done{border-left:3px solid var(--teal);padding-left:14px;margin:15px 0 0}
+#done p{font-size:15px;margin-top:6px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:21px 0;font:23px/1.35 var(--serif);display:flex;gap:12px;align-items:center;justify-content:space-between}
+summary::marker,summary::-webkit-details-marker{display:none;font-size:0}
+summary:after{content:'+';font:28px/1 var(--mono);color:var(--teal)}
+details[open]>summary:after{content:'−'}
+details>div{padding:0 0 24px}
+details p{font-size:15px;margin-bottom:12px}
+details h3{margin:0 0 10px}
+code,pre{font-family:var(--mono);font-size:.92em}
+pre{padding:14px 16px;border-radius:3px;background:var(--ink);color:#edfaf6;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:10px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:15px}
+.split>div{min-width:0}
+#controlBox{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:12px 0 16px}
+#controlBox label{flex:1;min-width:min(240px,100%);font-weight:650;font-size:14px}
+#controlBox select{margin-top:5px}
+.figure{border:1px solid var(--line);background:white;margin-bottom:9px;border-radius:3px}
+.figure svg{display:block;width:100%;height:auto}
+.slider label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;gap:5px;font-weight:650}
+.slider output{color:var(--teal);font-family:var(--mono);font-size:14px}
+.slider input{width:100%;accent-color:var(--teal);height:24px;margin:3px 0 10px}
+#verdict{margin:9px 0 0}
+#arithmetic{color:var(--muted);font:13px/1.5 var(--mono)}
+#live .row{justify-content:flex-start;gap:8px 20px}
+footer{padding:24px 0 34px;font-size:13px;color:var(--muted)}
+footer a{font-size:13px}
+@media(max-width:960px){
+ main,header>div{padding-left:23px;padding-right:23px}
+ .frame{grid-template-columns:1fr;gap:17px;padding-top:12px}
+ #cases{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:3px 0 0}
+ #cases button{display:flex;justify-content:center;min-height:43px;text-align:center;padding:4px 1px;gap:4px;background:white;border-color:var(--line)}
+ #cases .caseTitle{display:none}
+ #cases .done:empty{display:none}
+ #cases .num{font-size:14px}
+ aside{position:relative}
+ aside .row{padding-right:55px}
+ #reset{position:absolute;top:-10px;right:0}
+}
+@media(max-width:700px){
+ main,header>div{padding-left:15px;padding-right:15px}
+ .hero{padding:18px 0 15px}
+ .hero p,#description{font-size:15px}
+ .inputs{grid-template-columns:1fr 1fr;gap:9px}
+ .inputs #check{grid-column:1/-1}
+ .inputs label,#prediction p{font-size:13px;gap:4px}
+ #prediction{padding:12px}
+ .controls{gap:8px}
+ .controls button{font-size:13px;padding:8px}
+ .split{grid-template-columns:1fr;gap:14px}
+ header .logo,header a{font-size:11px}
+ .logo{gap:5px}
+ .logo svg{width:21px;height:21px}
+ .stage{padding:14px 12px}
+ summary{font-size:20px}
+ .track p{font-size:13px}
+ .tracks{gap:10px}
+ .queue,.log{gap:5px}
+ .slot .cell,.event{font-size:13px}
+ .point,.event .offset{font-size:11.5px}
+ .track h3{font-size:18px}
+ .counts{gap:7px 15px}
+ .counter{font-size:13px}
+ pre{font-size:12.5px;padding:12px}
+}
+@media(max-width:510px){
+ #answers{grid-template-columns:1fr 1fr}
+ .tracks{grid-template-columns:1fr}
+ .track{padding:4px 0 0}
+ .track p{margin-top:0}
+ .slot .cell,.event .cell{min-height:40px}
+ .queue,.log{min-height:58px;margin:6px 0 4px}
+ #arrow{padding-top:7px}
+ .counts{margin-top:13px}
+ #letters svg{width:20px}
+ .railway .eyebrow{font-size:10.5px}
+ .controls .row{gap:7px}
+ .controls .row:first-child{flex:1}
+ .controls .row:first-child button{flex:1}
+ .controls .row:last-child{width:100%;justify-content:space-between}
+ .controls .link{padding:7px 1px}
+ #nextCase{padding:9px 13px}
+ .context span:last-child{font-size:10.5px}
+ .counter{gap:5px}
+}
+@media(max-width:365px){.hero p,#description{font-size:14px}.counter{font-size:12.5px}.counts{gap:7px 10px}#letters svg{width:17px}#cases button{font-size:12px}}
+@media print{aside,.controls,#prediction,button,#other,footer a{display:none}.frame{display:block}.stage,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.stage,#caption{break-inside:avoid}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#d6f0e7" stroke="#006c61" stroke-width="1.6"><rect x="6" y="4" width="18" height="18" rx="5"/><rect x="3" y="15" width="24" height="8" rx="3"/><path d="M7 23v4M23 23v4"/></g></svg>One seat left &nbsp; / &nbsp; 12</div><a href="../output/pdf/12-what-happens-after-delivery.pdf#page=13">Book · p. 13 ↗</a></div></header>
+<main>
+ <div class="hero">
+  <h1>Will B7 be sent <em>twice?</em></h1>
+  <p>Replay one ticket sale in two alternative designs. Step through a worker crash and follow what each broker remembers. This offline simulation makes no network requests and sends no email.</p>
+ </div>
+ <noscript>Enable JavaScript to replay the cases. Pages 13 and 16 of the PDF cover the same exercise on paper.</noscript>
+ <div class="frame">
+  <aside aria-label="Choose a case">
+   <div class="row"><span class="eyebrow">Crash cases</span><span id="progress" class="num" aria-live="polite">0 / 6 seen</span></div>
+   <div id="cases" role="group" aria-label="Choose a crash case"></div>
+   <button class="link" id="reset" type="button">Reset</button>
+  </aside>
+  <section class="work" aria-labelledby="heading">
+   <div class="context row"><span class="eyebrow" id="number">Case 01 / 06</span><span id="key" class="eyebrow"></span></div>
+   <h2 id="heading" tabindex="-1"></h2>
+   <p id="description"></p>
+   <form id="prediction">
+    <p>Predict each broker’s state <b>at restart</b>. Count calls and sends through recovery for one design.</p>
+    <div class="inputs">
+     <label>Requeue E42?<select required id="queueGuess"><option value="">Choose</option><option value="Y">Yes</option><option value="N">No</option></select></label>
+     <label>Kafka next<select required id="offsetGuess"><option value="">Choose</option><option>17</option><option>18</option></select></label>
+     <label>Calls<select required id="callGuess"><option value="">Choose</option><option>0</option><option>1</option><option>2</option></select></label>
+     <label>Sends<select required id="sendGuess"><option value="">Choose</option><option>0</option><option>1</option><option>2</option></select></label>
+     <button id="check" class="primary" type="submit">Check</button>
+    </div>
+   </form>
+   <section id="response" hidden>
+    <div class="row"><h3 id="score" tabindex="-1"></h3><button type="button" class="link" id="retry">Try again</button></div>
+    <div id="answers"></div>
+    <p id="explanation"></p>
+   </section>
+   <div class="stage">
+    <div class="railway"><span id="phase" class="eyebrow"></span><div id="ticks" aria-hidden="true"></div><span class="eyebrow">Booking 817</span></div>
+    <div class="tracks">
+     <div class="track">
+      <h3>RabbitMQ · Mail queue</h3>
+      <div class="queue">
+       <div id="slotQ" class="slot"><div id="slotQMsg" class="cell"></div><span class="slotlabel">Ready</span></div>
+       <div id="arrow" aria-hidden="true">→</div>
+       <div id="slotW" class="slot"><div id="slotWMsg" class="cell"></div><span class="slotlabel">In flight</span></div>
+      </div>
+      <p id="queueState"></p>
+     </div>
+     <div class="track">
+      <h3>Kafka · Partition 1</h3>
+      <div class="log">
+       <div class="event"><div class="cell">E41<span class="offset">16</span></div></div>
+       <div class="event" id="at17"><div class="cell">E42<span class="offset">17</span></div><span class="point"></span></div>
+       <div class="event" id="at18"><div class="cell">E43<span class="offset">18</span></div><span class="point"></span></div>
+      </div>
+      <p id="logState"></p>
+     </div>
+    </div>
+    <div class="counts">
+     <span class="counter">Provider calls <output id="calls">0</output></span>
+     <span class="counter">Emails sent <output id="sends">0</output><span id="letters" aria-hidden="true"></span></span>
+    </div>
+   </div>
+   <div id="caption" aria-live="polite" aria-atomic="true"><h3 id="event"></h3><p id="story"></p></div>
+   <div class="controls">
+    <div class="row"><button type="button" id="back">← Back</button><button type="button" id="step" class="primary">Step →</button></div>
+    <div class="row"><button type="button" id="crash" class="link">Jump to crash</button><button type="button" id="reveal" class="link">Show outcome</button><button type="button" id="nextCase" hidden>Next case →</button></div>
+   </div>
+   <button class="link" type="button" id="other" hidden></button>
+   <div id="done" hidden><h3>Six cases explored</h3><p id="tally"></p><p>Write a design decision on <a href="../output/pdf/12-what-happens-after-delivery.pdf#page=14">page 14</a>. Include one case where a worker should call the provider and one where it should stop to investigate.</p></div>
+  </section>
+ </div>
+ <details id="rebuild">
+  <summary>Can a new reader see last week’s sale?</summary>
+  <div>
+   <p>The mail worker finished E42 seven days ago. Its original job was acknowledged and its Kafka group committed 18. A reporting team joins today. Change the reader’s starting position and the data that survived.</p>
+   <div id="controlBox">
+    <label>Log state<select id="retention"><option value="kept">Offset 17 is still retained</option><option value="expired">Oldest available offset is 18</option></select></label>
+    <label>New reporting group<select id="start"><option value="earliest">Read from the earliest available</option><option value="latest">Read only new arrivals</option><option value="explicit">Request offset 17, fail if missing</option></select></label>
+   </div>
+   <div class="split">
+    <div><h3>New RabbitMQ queue</h3><p>A binding added today receives matching future publishes. It cannot recover E42 from the exchange. Use an event archive or a stream that retained the sale.</p></div>
+    <div aria-live="polite"><h3 id="answerKafka"></h3><p id="explainKafka"></p></div>
+   </div>
+   <p><b>Keep the mailer separate.</b> Use a reader with no mail credentials and a distinct output table. Compare daily totals with finance before switching reports.</p>
+  </div>
+ </details>
+ <details id="load">
+  <summary>How quickly can the backlog drain?</summary>
+  <div>
+   <p>Try the fictional burst from page 12. Each sale creates one mail job. The smaller of worker capacity and provider capacity determines the send rate. Start empty and assume constant rates with no retries.</p>
+   <div class="split">
+    <div>
+     <div class="slider"><label for="peak">Sales per second during burst <output id="vpeak" for="peak"></output></label><input type="range" id="peak" min="20" max="240" step="5" value="120"></div>
+     <div class="slider"><label for="duration">Burst duration <output id="vduration" for="duration"></output></label><input type="range" id="duration" min="10" max="240" step="5" value="90"></div>
+     <div class="slider"><label for="normal">Sales per second after burst <output id="vnormal" for="normal"></output></label><input type="range" id="normal" min="0" max="100" step="5" value="20"></div>
+     <div class="slider"><label for="workers">Worker capacity per second <output id="vworkers" for="workers"></output></label><input type="range" id="workers" min="10" max="240" step="5" value="100"></div>
+     <div class="slider"><label for="provider">Provider limit per second <output id="vprovider" for="provider"></output></label><input type="range" id="provider" min="10" max="240" step="5" value="80"></div>
+     <button type="button" id="defaults">Use the book’s numbers</button>
+    </div>
+    <div>
+     <div class="figure"><svg id="chart" viewBox="0 0 450 200" role="img" aria-label="Number of jobs waiting over time"></svg></div>
+     <h3 id="headline"></h3><p id="verdict" aria-live="polite"></p><p id="arithmetic"></p>
+    </div>
+   </div>
+  </div>
+ </details>
+ <details id="live">
+  <summary>Inspect the real broker experiments</summary>
+  <div>
+   <p>The examples in the book ran against single-node RabbitMQ 4.2.9 and Apache Kafka 4.2.2. Read the two Node.js clients to see the calls that produced those results. These experiments cover routing, redelivery, offset commits and replay. The email provider and multi-node failures are outside these tests.</p>
+   <div class="row"><a href="experiments/rabbit.cjs">RabbitMQ client</a><a href="experiments/kafka.cjs">Kafka client</a><a href="experiments/README.md">Setup and expected results</a></div>
+   <p>To repeat the tests, run the command below from the Learning directory with Python 3 and Docker running Linux containers. The optional launcher downloads missing images and Node dependencies. It uses temporary containers with no published ports or host directories. Images may remain cached.</p>
+   <pre><code>python3 Book-12/experiments/run.py both</code></pre>
+   <p>On Windows, use <code>py -3</code> in place of <code>python3</code>. To test just one broker, replace <code>both</code> with <code>rabbit</code> or <code>kafka</code>.</p>
+  </div>
+ </details>
+ <footer class="row"><span>One Seat Left · Book 12 &nbsp; / &nbsp; Reloading clears the lab’s answers.</span><a href="../output/pdf/12-what-happens-after-delivery.pdf#page=16">Answer key · p. 16 ↗</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const cases=[
+ {name:'Before the call',title:'Crash before calling the provider',description:'A worker receives E42 and crashes immediately. It has neither called the provider nor saved progress.',path:'before',minutes:5,key:false,lesson:'The replacement finds the job and makes the first provider call. There was no earlier send to duplicate.'},
+ {name:'After acceptance',title:'Send first, crash before saving',description:'The provider accepts the first request. The worker crashes before RabbitMQ gets its ACK or Kafka stores 18. A replacement retries without a key.',path:'after',minutes:5,key:false,lesson:'Both designs allow the replacement to retry. Without an identity for this request, the provider treats it as another send.'},
+ {name:'After progress',title:'Finish, save, then crash',description:'The provider accepts the request. The worker gets its progress safely recorded at the broker and then crashes. Assume the publish happened once.',path:'saved',minutes:5,key:false,lesson:'The broker knows where the worker finished. There is no second attempt for E42 in this run.'},
+ {name:'Progress too soon',title:'Save progress too early',description:'The worker acknowledges E42 or commits 18 before contacting the mail provider. It crashes in the gap. No other system is watching for unsent tickets.',path:'early',minutes:5,key:false,lesson:'The worker told the broker it was finished too soon. No mail went out. Saving progress early trades duplicate risk for lost work.'},
+ {name:'Retry after 5 min',title:'Reuse a key after five minutes',description:'After acceptance, the worker crashes before saving progress. It retries five minutes later with the identical request and the same key. The provider remembers keys for 24 hours.',path:'after',minutes:5,key:true,lesson:'Two calls produced one email. The provider recognized the same operation inside its 24-hour window.'},
+ {name:'Retry after 25 h',title:'Reuse a key after 25 hours',description:'The provider accepts the first request. The worker crashes before saving progress. Retention covers the outage. The next attempt uses the same key, but the provider forgot it after 24 hours.',path:'after',minutes:1500,key:true,lesson:'The second call came after the key expired. Stop automatic retries before that boundary and reconcile the uncertain result with the provider.'}
+];
+const fresh=()=>({step:0,shown:false,guess:['','','',''],first:null,seen:false});
+let progress=cases.map(fresh),current=0;
+const choices=['queueGuess','offsetGuess','callGuess','sendGuess'].map(el);
+const labels=['Requeue','Offset','Total calls','Total sends'];
+const two=n=>String(n).padStart(2,'0');
+const allDone=()=>progress.every(item=>item.shown);
+const checked=()=>progress.filter(item=>item.shown).length;
+const mailIcon='<svg viewBox="0 0 30 22"><rect x="1" y="1" width="28" height="20" rx="2" fill="#ffd296"/><path d="M2 3l13 10L28 3" fill="none" stroke="#122f38" stroke-width="1.65"/></svg>';
+// The state machine records the crash snapshot separately from the final effect.
+function simulate(scenario){
+ const steps=[];
+ const s={q:'ready',offset:17,calls:0,sends:0};
+ const add=(title,body,warning=false)=>steps.push({...s,title,body,warning});
+ const save=()=>{
+  s.q='gone'; s.offset=18;
+  const early=scenario.path==='early';
+  add(early?'Progress recorded before the call':'The broker records progress',
+      'The RabbitMQ worker acknowledges its delivery. The Kafka group commits 18. E42 stays in the retained log.'+(early?' The mail request is still pending.':''),early);
+ };
+ const call=()=>{
+  s.calls++;
+  const repeat=s.sends>0;
+  const remembered=repeat&&scenario.key&&scenario.minutes<1440;
+  if(!remembered)s.sends++;
+  if(!repeat)add('The mail provider accepts the request','One email goes out.'+(scenario.key?' The provider stores ticket-email/booking-817/v1 with this request for 24 hours.':' The call carries no retry key.')+' Neither broker has received progress yet.');
+  else if(remembered)add('The provider recognizes the retry','The provider returns the result of the earlier request. The call counter increases. The email counter stays at one.');
+  else add('The provider sends another copy',scenario.key?'The original key expired. The same request is treated as a new operation.':'No key links this call to the earlier send. A second email goes out.',true);
+ };
+ add('E42 is ready','One copy is waiting in the mail queue. Another design stores this sale at Kafka offset 17. Compare the alternatives one step at a time.');
+ s.q='held';
+ add('A worker receives E42','RabbitMQ marks E42 as unacknowledged. A Kafka fetch returns E42. The reader can move ahead in memory, but the group’s saved next offset is still 17.');
+ if(scenario.path==='early')save();
+ if(scenario.path==='after'||scenario.path==='saved')call();
+ if(scenario.path==='saved')save();
+ const requeue=s.q==='held';
+ if(requeue)s.q='ready';
+ const crash=steps.length;
+ add('Worker crash · restart boundary',requeue?
+  'The channel closes. RabbitMQ requeues E42. Kafka still has 17 saved for the group. The next worker can act on E42 again.':
+  'RabbitMQ has retired E42. Kafka has 18 saved for the group. The next worker resumes beyond E42.',true);
+ const snapshot=[requeue?'Y':'N',String(s.offset)];
+ if(requeue){
+  s.q='held';
+  add(scenario.minutes>1440?'25 hours later · E42 returns':'5 minutes later · E42 returns','A new worker takes the requeued delivery. In the Kafka design the replacement reads offset 17 again. The broker cannot report what the provider already did.');
+  call();
+  save();
+ }
+ add('Recovery complete',scenario.lesson,s.sends!==1);
+ return {steps,crash,answer:[...snapshot,String(s.calls),String(s.sends)]};
+}
+const traces=cases.map(simulate);
+const nav=cases.map((scenario,i)=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.innerHTML='<span class="num">'+two(i+1)+'</span><span class="caseTitle">'+scenario.name+'</span><span class="done" aria-hidden="true"></span>';
+ button.title=scenario.name;
+ button.addEventListener('click',()=>choose(i));
+ el('cases').appendChild(button);
+ return button;
+});
+function showNavigation(){
+ el('progress').textContent=checked()+' / 6 seen';
+ nav.forEach((b,i)=>{
+  b.querySelector('.done').textContent=progress[i].shown?'✓':'';
+  b.setAttribute('aria-pressed',String(i===current));
+  b.setAttribute('aria-label','Case '+(i+1)+'. '+cases[i].name+(progress[i].shown?'. Explored.':''));
+ });
+ el('done').hidden=!allDone();
+ if(allDone()){
+  const attempted=progress.filter(entry=>entry.first!==null);
+  const complete=attempted.filter(entry=>entry.first===4).length;
+  el('tally').textContent=attempted.length?'All four predictions matched in '+complete+' of '+attempted.length+' first attempts.':'You explored the outcomes without submitting guesses. Reset to test your recall.';
+ }
+}
+function draw(){
+ const {steps,crash}=traces[current], at=progress[current].step;
+ const frame=steps[at];
+ el('phase').textContent=(at===steps.length-1?'Final step ':'Step ')+(at+1)+' / '+steps.length;
+ el('ticks').innerHTML=steps.map((_,i)=>'<i class="'+(i<=at?(i===crash?'broken':'reached'):'')+'"></i>').join('');
+ el('slotQ').classList.toggle('active',frame.q==='ready');
+ el('slotW').classList.toggle('active',frame.q==='held');
+ el('slotQMsg').textContent=frame.q==='ready'?'E42':'·';
+ el('slotWMsg').textContent=frame.q==='held'?'E42':'·';
+ el('arrow').textContent=at===crash&&frame.q==='ready'?'←':'→';
+ el('queueState').textContent=frame.q==='gone'?'ACK recorded. E42 has left the queue.':frame.q==='ready'?(at===0?'One job awaits delivery.':'Channel closed. E42 is ready again.'):'One delivery is awaiting its ACK.';
+ [17,18].forEach(off=>{
+   const point=el('at'+off),active=frame.offset===off;
+   point.classList.toggle('active',active);
+   point.querySelector('.point').textContent=active?'▲ next':'';
+ });
+ el('logState').textContent='Group checkpoint '+frame.offset+'. E42 remains in the log.';
+ el('calls').value=frame.calls;
+ el('sends').value=frame.sends;
+ el('letters').innerHTML=mailIcon.repeat(frame.sends);
+ el('event').textContent=frame.title;
+ el('story').textContent=frame.body;
+ el('caption').classList.toggle('problem',frame.warning);
+ el('back').disabled=at===0;
+ el('step').textContent=at===steps.length-1?'Replay ↺':'Step →';
+ el('crash').disabled=at===crash;
+}
+function showResult(){
+ const entry=progress[current],actual=traces[current].answer;
+ el('prediction').hidden=entry.shown;
+ el('response').hidden=!entry.shown;
+ el('reveal').hidden=entry.shown;
+ el('nextCase').hidden=!entry.shown;
+ el('nextCase').textContent=allDone()?'Try replay ↓':'Next case →';
+ el('other').hidden=!entry.shown;
+ const pair=[3,4,1,0,5,4][current];
+ el('other').textContent='Compare case '+(pair+1)+' · '+cases[pair].name;
+ el('other').onclick=()=>choose(pair);
+ if(!entry.shown)return;
+ const graded=entry.guess.every(v=>v!=='');
+ const matched=actual.filter((v,i)=>entry.guess[i]===v).length;
+ el('score').textContent=graded?(matched===4?'All four predictions match':matched+' of 4 predictions match'):'Restart and recovery';
+ el('answers').innerHTML=actual.map((val,i)=>{
+   const wrong=graded&&entry.guess[i]!==val;
+   return '<span'+(wrong?' class="incorrect"':'')+'>'+labels[i]+' <b>'+val+'</b>'+(wrong?' (you chose '+entry.guess[i]+')':'')+'</span>';
+ }).join('');
+ el('explanation').textContent=actual[0]==='Y'?'At restart, E42 is ready again and the group starts at 17. The call and send totals include the retry.':'At restart, E42 is gone from this queue and the group starts at 18. There is no retry.';
+}
+function screen(){
+ const scenario=cases[current],entry=progress[current];
+ el('heading').textContent=scenario.title;
+ el('description').textContent=scenario.description;
+ el('number').textContent='Case '+two(current+1)+' / 06';
+ el('key').textContent=scenario.key?'Same key · 24 h window':'No retry key';
+ choices.forEach((input,i)=>input.value=entry.guess[i]);
+ showNavigation();showResult();draw();
+}
+function bringBack(id){
+ const node=el(id);
+ node.focus({preventScroll:true});
+ const pos=node.getBoundingClientRect();
+ if(pos.top<0||pos.top>window.innerHeight*.6)node.scrollIntoView({block:'center'});
+}
+function choose(i){
+ if(!progress[current].shown)progress[current].guess=choices.map(choice=>choice.value);
+ current=i;screen();bringBack('heading');
+}
+function finish(grade){
+ const entry=progress[current],t=traces[current];
+ entry.guess=grade?choices.map(choice=>choice.value):['','','',''];
+ if(!entry.seen&&grade)entry.first=t.answer.filter((v,i)=>entry.guess[i]===v).length;
+ entry.shown=entry.seen=true;
+ entry.step=t.steps.length-1;
+ screen();bringBack('score');
+}
+function advance(to){
+ if(to===traces[current].steps.length-1&&!progress[current].shown){
+  finish(choices.every(choice=>choice.value!==''));return;
+ }
+ progress[current].step=to;
+ draw();
+}
+el('prediction').addEventListener('submit',ev=>{ev.preventDefault();finish(true)});
+el('retry').addEventListener('click',()=>{
+ const entry=progress[current];entry.shown=false;entry.step=0;entry.guess=['','','',''];
+ screen();choices[0].focus();
+});
+el('reveal').addEventListener('click',()=>finish(choices.every(choice=>choice.value!=='')));
+el('back').addEventListener('click',()=>advance(Math.max(0,progress[current].step-1)));
+el('crash').addEventListener('click',()=>advance(traces[current].crash));
+el('step').addEventListener('click',()=>advance((progress[current].step+1)%traces[current].steps.length));
+el('nextCase').addEventListener('click',()=>{
+ if(allDone()){
+  el('rebuild').open=true;el('rebuild').querySelector('summary').focus({preventScroll:true});
+  el('rebuild').scrollIntoView({block:'start'});return;
+ }
+ let i=(current+1)%cases.length;
+ while(progress[i].shown)i=(i+1)%cases.length;
+ choose(i);
+});
+el('reset').addEventListener('click',()=>{current=0;progress=cases.map(fresh);screen();bringBack('heading')});
+function lateReader(){
+ const kept=el('retention').value==='kept',mode=el('start').value;
+ let head,body;
+ if(!kept&&mode==='explicit'){
+  head='Offset 17 is out of range';
+  body='This reader refuses to skip a missing record. Recover the missing interval from an archive and reconcile it with the live feed before advancing.';
+ }else if(mode==='latest'){
+  head='The new Kafka group skips E42';
+  body='Starting at the end asks for new arrivals only. '+(kept?'E42 still exists, so another reader could request it.':'E42 has also aged out of this partition.');
+ }else if(kept){
+  head='The new Kafka group reads E42';
+  body=(mode==='earliest'?'Reading from the beginning includes E42 among the retained records.':'The new reader fetches offset 17 directly.')+' The existing mail group stays at 18.';
+ }else{
+  head='The earliest record is now 18';
+  body='The report starts at the oldest remaining offset. E42 is missing. A longer retention setting today cannot restore records already deleted.';
+ }
+ el('answerKafka').textContent=head;el('explainKafka').textContent=body;
+}
+const rates={peak:120,duration:90,normal:20,workers:100,provider:80};
+const fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+function model(){
+ const values={};
+ for(const id of Object.keys(rates)){
+  values[id]=Number(el(id).value);
+  el('v'+id).value=values[id]+(id==='duration'?' s':'');
+ }
+ const {peak,duration,normal,workers,provider}=values;
+ const rate=Math.min(workers,provider), wait=Math.max(0,peak-rate)*duration;
+ const net=rate-normal,left=Math.max(0,wait-90*net);
+ const drain=net<0||(net===0&&wait>0)?Infinity:wait===0?0:wait/net;
+ const source=workers===provider?'Both limits are equal.':workers>provider?'The provider is the limit. Extra workers cannot raise it.':'Worker capacity is the limit. More workers may help until the provider cap is reached.';
+ el('headline').textContent=drain===Infinity?'The backlog cannot clear':drain===0?'No backlog builds':fmt(drain)+' seconds to drain';
+ el('verdict').textContent=(left===0?'Within the 90-second target. ':fmt(left)+' jobs still waiting at the deadline. ')+source;
+ el('arithmetic').textContent='Capacity '+rate+'/s · '+fmt(wait)+' waiting after '+duration+' s · '+(net<0?'growth '+(-net):'net drain '+net)+'/s';
+ const start=42,end=414,base=159,span=105,top=Math.max(1,wait,left);
+ const x=t=>start+(end-start)*t/(duration+90),y=v=>base-span*v/top;
+ const sx=x(duration),sy=y(wait),ey=y(left);
+ const d='M'+start+' '+base+' L'+sx+' '+sy+(drain<90?' L'+x(duration+drain)+' '+base:'')+' L'+end+' '+ey;
+ const chart=el('chart');
+ chart.setAttribute('aria-label',fmt(wait)+' jobs waiting when the burst ends after '+duration+' seconds, '+fmt(left)+' jobs waiting 90 seconds later.');
+ const label=(x,y,t,a='middle',color='#122f38',size=14)=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" fill="'+color+'" text-anchor="'+a+'" font-size="'+size+'">'+t+'</text>';
+ chart.innerHTML=label(19,24,'Jobs waiting','start','#48616a',13)+label(429,24,'90 s after burst','end','#48616a',13)+
+   '<path d="'+d+' L414 159 Z" fill="#d6f0e7"/><path d="M42 159 H416" stroke="#8fa8a7"/><path d="M'+sx+' 48 V160 M414 48 V160" stroke="#678381" stroke-dasharray="4 4"/>'+
+   '<path d="'+d+'" fill="none" stroke="#006c61" stroke-width="3"/><circle cx="'+sx+'" cy="'+sy+'" r="4" fill="#006c61"/><circle cx="414" cy="'+ey+'" r="4" fill="'+(left?'#a7371c':'#006c61')+'"/>'+
+   label(sx,sy-10,fmt(wait),'middle','#006c61')+label(421,ey-10,fmt(left),'end',left?'#a7371c':'#006c61')+
+   label(20,183,'0 s','start')+label(sx,183,duration+' s')+label(429,183,(duration+90)+' s','end');
+}
+['retention','start'].forEach(id=>el(id).addEventListener('change',lateReader));
+for(const id of Object.keys(rates))el(id).addEventListener('input',model);
+el('defaults').addEventListener('click',()=>{for(const id of Object.keys(rates))el(id).value=rates[id];model()});
+screen();
+lateReader();
+model();
+</script>
+</body>
+</html>

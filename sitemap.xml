@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.ilchampo.com/</loc></url>
+  <url><loc>https://www.ilchampo.com/library</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/ai-engineering-with-python/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/pydantic-for-ai-engineers/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/computer-science-under-the-hood/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/data-structures-and-algorithms/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/go-at-the-box-office/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/aws-at-the-box-office/</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/one-seat-left/Book-01/replay</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/one-seat-left/Book-05/kernel-lab</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/one-seat-left/Book-12/message-lab</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/one-seat-left/infrastructure</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/one-seat-left/Infrastructure-01/request-lab</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/one-seat-left/Infrastructure-02/delivery-lab</loc></url>
+  <url><loc>https://www.ilchampo.com/public/books/one-seat-left/Infrastructure-03/incident-lab</loc></url>
   <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/</loc></url>
   <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/01-architecture</loc></url>
   <url><loc>https://www.ilchampo.com/public/books/rust-hid-gtk4/02-linux-input-stack</loc></url>

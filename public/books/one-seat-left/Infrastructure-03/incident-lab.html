@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Should the rollout continue? · Infrastructure 03 · One Seat Left</title>
+<style>
+:root{--ink:#112e37;--teal:#006a5f;--pale:#d8efe7;--cream:#fcfaf6;--white:#fff;--gray:#e5eeed;--line:#bacfcb;--body:#304c53;--muted:#4a656b;--dark:#183e47;--rust:#a7351b;--blush:#ffe4d9;--gold:#ffd494;--green:#9bddce;--mono:'Fira Code',Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+h1,h2,h3,p,figure,fieldset,ol{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.14;letter-spacing:-.025em;font-weight:400}
+h1{font-size:clamp(35px,4.7vw,55px)}h2{font-size:clamp(27px,3.2vw,34px)}h3{font-size:22px}
+em{color:var(--teal)}p{color:var(--body);max-width:82ch}a{color:var(--teal);font-size:14px;font-weight:650;text-underline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+main,header>div,footer{max-width:1160px;margin:auto;padding-inline:34px}
+header>div,.line,.actions,footer,.legend,.tabs,.steps,.keyline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{padding-block:14px}.logo,.cap,.stamp,.tabn,.seqno{font:600 12px/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:9px}.logo svg{width:25px;height:25px}
+.cap,.tabn{color:var(--teal)}.intro{padding-block:25px 20px}.intro p{margin-top:8px;font-size:16px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}button,select,input[type=range],input[type=checkbox],summary{cursor:pointer}
+button,select{font-size:14px;min-height:43px;border:1px solid var(--line);border-radius:4px;font-weight:650;padding:8px 13px;background:var(--white)}
+button:hover:enabled{border-color:var(--teal);background:#ecf7f3}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover:enabled{background:var(--ink)}
+button:disabled{cursor:default;opacity:.46}button.link{border:0;background:none;padding:1px 0;color:var(--teal);text-decoration:underline;text-underline-offset:4px;min-height:35px}
+:focus-visible{outline:3px solid #e6782c;outline-offset:3px}[hidden]{display:none!important}
+.tabs{justify-content:flex-start;gap:26px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:5px 2px 12px;color:var(--muted);border-radius:0;font-size:16px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--teal)}.tabn{margin-right:6px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:30px;align-items:start}
+#cases{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 16px}
+#cases button{font:550 14px var(--mono);padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px}
+#cases button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.done{width:7px;height:7px;border-radius:50%;background:var(--teal)}[aria-pressed=true] .done{background:var(--green)}
+#scene h2{margin:4px 0 7px}#question{font-size:15.6px;min-height:50px}
+.canvas{margin-top:14px;background:var(--dark);padding:19px 22px 17px;color:white;border-radius:4px}
+.canvas .cap{color:var(--green)}.stamp{color:var(--gold)}.route{display:flex;gap:0;align-items:center;margin-block:24px 21px}
+.station{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;max-width:140px;width:20%;text-align:center;color:#cbdfdf;line-height:1.2;font-weight:600;font-size:13px;min-width:0}
+.glyph{width:54px;height:54px;border:1.5px dashed #769995;display:grid;place-items:center;border-radius:8px;color:#cbdfdf}
+.glyph svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+.visited .glyph{background:var(--pale);color:var(--teal);border:1px solid var(--green)}.visited{color:white}
+.here .glyph{background:var(--gold);color:var(--ink);border:1px solid var(--gold);box-shadow:0 0 0 4px #ffd49420}.here{color:var(--gold)}
+.halt .glyph{background:var(--blush);color:var(--rust);border-color:#fcac8a}.halt{color:var(--blush)}
+.join{flex:1 1 28px;height:1px;margin-bottom:22px;border-top:1px dashed #769995;position:relative;align-self:center}
+.join.on{border-top:2px solid var(--green)}
+.join:after{content:'';position:absolute;right:0;top:-4px;width:6px;height:6px;border-top:1px solid #a1c5bc;border-right:1px solid #a1c5bc;transform:rotate(45deg)}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #547279;padding-top:14px;gap:10px}
+.readings>div{display:grid;gap:3px}.readings span{color:#cbe4e1;font-size:13px}.readings b{color:white;font-family:var(--mono);font-size:20px;line-height:1.18}
+.caption{padding:15px 0 12px;min-height:104px}.caption p{margin-top:5px;font-size:15px}.actions{gap:8px;justify-content:flex-start}.actions .link{margin-left:auto}
+.side{background:#fff;border:1px solid var(--line);padding:20px;border-radius:4px}.side h3,.work h2{margin:5px 0 10px}.side p,.small,.work p{font-size:14.3px}.side form{display:grid;gap:12px;margin:17px 0 12px}
+.side label{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px;font-weight:610}.side select{width:115px;font-weight:500}
+#note{background:#eaf6f1;padding:12px 13px;border-left:3px solid var(--teal);margin:12px 0;font-size:14px}
+#note.bad{background:#fff2ec;border-color:var(--rust)}#note p{margin-top:4px}#tally{color:var(--muted);font:550 12px var(--mono)}
+ details{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}summary{font-weight:650;color:var(--teal);font-size:14px}details p{margin-top:8px;font-size:14px}ol{padding-left:24px;font-size:14px}li{margin:10px 0;color:var(--body)}
+.work{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}.work .side label.control{display:block}
+.control{margin-top:17px}.control input[type=range]{width:100%;margin:8px 0 0;height:23px}.control output{font-family:var(--mono);color:var(--teal)}
+input[type=checkbox]{width:20px;height:20px;flex:none}.work .side .control.toggle{display:flex;align-items:center;justify-content:flex-start;gap:8px}.work .canvas{margin:14px 0 18px}.work .canvas p{color:#d3e6e3}.work button{margin-top:14px}
+.barrow{display:grid;grid-template-columns:116px 1fr 68px;align-items:center;gap:10px;font-size:13.4px;margin-top:17px}
+.track{height:16px;background:#365861;border-radius:2px}.fill{height:100%;background:var(--green);border-radius:2px}.barrow b{text-align:right;color:white;font:500 14px var(--mono)}
+.fill.warn{background:#ff966f}.fill.goal{background:var(--gold)}.work .canvas h3{color:white;margin-bottom:8px}.work .readings{margin-top:22px}
+#insight{padding:4px 0 10px}#insight h3{margin:0 0 9px}#insight p{font-size:15.5px;margin-top:7px}.ask{margin:16px 0;background:#eaf5f1;border-left:3px solid var(--teal);padding:14px 16px}.ask p{margin-top:6px}
+footer{margin-block:32px 25px;padding-block:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer a{font-size:13px}
+@media(max-width:960px){.lab,.work{gap:19px;grid-template-columns:minmax(0,1fr) 276px}.work{grid-template-columns:267px minmax(0,1fr)}main,header>div,footer{padding-inline:20px}.side{padding:16px}.canvas{padding-inline:16px}.glyph{width:46px;height:46px}.station{font-size:12px}.join{flex:1 1 14px}.barrow{grid-template-columns:100px 1fr 55px}}
+@media(max-width:790px){.lab,.work{grid-template-columns:1fr}#question,.caption{min-height:auto}.canvas{margin-top:15px}.intro{padding:20px 0 14px}.side form{grid-template-columns:repeat(3,1fr)}.side form label{display:grid}.side form select{width:100%;min-width:0}form .primary{grid-column:1/-1}.work .side{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.side h3,.side .cap,.side p,.work .side .line.buttons{grid-column:1/-1}.caption{min-height:82px}.work{gap:22px}.lab .side{order:0}.tabs{gap:18px}.logo{font-size:11px}.intro p{font-size:15px}}
+@media(max-width:490px){main,header>div,footer{padding-inline:15px}.intro h1{font-size:34px}.tabs{gap:14px;margin-bottom:14px}.tabs button{font-size:14px;padding-inline:0}.tabn{display:none}.canvas{padding:13px 10px}.cap,.stamp{font-size:10.8px}.glyph{width:37px;height:37px;border-radius:6px}.glyph svg{width:24px;height:24px}.station{font-size:11px;width:21%;flex:1 0 0}.join{flex:0 1 10px}.route{margin:19px -6px}.readings{gap:4px}.readings span{font-size:12px}.readings b{font-size:16px}.intro p,#question{font-size:14.6px}.side{padding:14px}.side form{grid-template-columns:1fr}.side form label{display:flex}.side form select{width:120px}.work .side{grid-template-columns:1fr}.barrow{grid-template-columns:93px 1fr 52px;gap:6px;font-size:12px}.actions button{padding:7px 11px}.actions .link{margin-left:0;padding-inline:0}.line{gap:6px}.logo{font-size:10.5px}.route .station span.node{max-width:100%;overflow-wrap:anywhere}#cases{gap:4px}.tabs{justify-content:space-between}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#006c61" fill="#d0ece4" stroke-width="1.6"><rect x="5" y="3" width="14" height="13" rx="3"/><rect x="3" y="13" width="18" height="6" rx="2"/><path d="M6 19v3M18 19v3"/></svg>One Seat Left &nbsp;/&nbsp; Infrastructure 03</div>
+<a href="../output/pdf/infrastructure-03-what-keeps-production-running.pdf#page=17">Open page 17 of the book</a></div></header>
+<main>
+<section class="intro"><h1>Should the rollout <em>continue?</em></h1><p>Compare the stable version with a small release. Defend your call, then test how many buyers wait if extra servers arrive late.</p></section>
+<nav class="tabs" aria-label="Lab mode"><button id="traceTab" aria-pressed="true" aria-controls="trace"><span class="tabn">01</span>Rollout decisions</button><button id="whatTab" aria-pressed="false" aria-controls="what"><span class="tabn">02</span>Capacity and waiting</button></nav>
+<section id="trace" class="lab" aria-label="Six predictions">
+<div>
+<div id="cases" role="group" aria-label="Choose a case"></div>
+<div id="scene"><div class="cap" id="index"></div><h2 id="sceneTitle"></h2><p id="question"></p></div>
+<figure class="canvas" aria-label="Current path">
+<div class="line"><span class="cap" id="tag"></span><span class="stamp" id="stage"></span></div>
+<div class="route" id="route"></div><div id="values" class="readings"></div>
+</figure>
+<div aria-live="polite" aria-atomic="true" class="caption"><h3 id="stepTitle"></h3><p id="stepDesc"></p></div>
+<div class="actions"><button id="back">Back</button><button class="primary" id="step">Step forward</button><button id="end">Show result</button><button class="link" id="rewind">Rewind</button></div>
+<details id="notes"><summary>Read the trace so far</summary><ol id="history"></ol></details>
+</div>
+<aside class="side"><div class="cap">Page 17 &nbsp;/&nbsp; Your call</div><h3>Predict the result</h3>
+<p>Calculate each version’s bad rate. Use the venue rule below to decide whether to expand one stage, hold the rollout or revert.</p><form id="guesses"></form>
+<div aria-live="polite" id="note" hidden></div>
+<div class="line"><button class="link" id="again">Clear guess</button><button id="next">Next case</button></div>
+<div class="line"><span id="tally" aria-live="polite"></span><button class="link" id="reset">Reset all</button></div>
+<details><summary>How this model works</summary><p>A bad attempt is incorrect or takes more than 500 ms. Count a duplicate once. If v2 duplicates a sale, revert. Next, hold if either sample has fewer than 1,000 attempts or v1 exceeds 1% bad. Otherwise revert if v2 exceeds 1% or the gap is at least 0.5 percentage points. Expand one step in other cases. These are training thresholds.</p><p>The lab uses invented data. It keeps your guesses in this tab until you reset or reload. Keep a permanent copy in the PDF.</p></details></aside>
+</section>
+<section class="work" id="what" hidden><div class="side"><div class="cap">Page 19 &nbsp;/&nbsp; Change one rule</div><h3>Change the sale</h3><p>Each instance serves 120 attempts/s. Keep 20% spare. New replicas start together after the delay.</p><div id="controls"></div><div class="line buttons"><button class="primary" id="change">Early sale</button><button class="link" id="defaults">Defaults</button></div></div>
+<div><div class="cap">A 120-second window</div><h2>When does the line clear?</h2><p>The waiting room meters admission to the API. Move the clock to inspect the queue at any second. The graph shows how many buyers are outside the API.</p>
+<figure class="canvas"><h3 id="chartTitle"></h3><p id="chartNote"></p><div id="bars"></div><div class="readings" id="metrics"></div></figure>
+<div id="insight" aria-live="polite"></div><div class="ask"><div class="cap">Defend the decision</div><p>Try 300 attempts/s, two warm replicas and a 45-second delay. Can three warm replicas prevent a line? What does the fourth buy you?</p></div><details><summary>Check the arithmetic and assumptions</summary><div id="math"></div></details></div></section>
+</main>
+<footer><a href="../infrastructure.html">All three guides and topic index</a><span>Offline simulation</span><a href="rollout_probe.py">View the optional Python experiment</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icons={
+stop:'<path d="M7 7l18 18M7 25L25 7"/>',
+client:'<rect x="3" y="4" width="26" height="20" rx="2"/><path d="M3 10h26M13 25v3h6v-3M10 28h12M7 7h1m3 0h1M10 15h10m-10 4h7"/>',
+edge:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M7 9h18M7 23h18M16 4c-8 6-8 18 0 24M16 4c8 6 8 18 0 24"/>',
+route:'<rect x="3" y="12" width="8" height="8" rx="1"/><path d="M11 16h5V7h5M16 16v9h5M16 16h5"/><rect x="21" y="4" width="8" height="6" rx="1"/><rect x="21" y="13" width="8" height="6" rx="1"/><rect x="21" y="22" width="8" height="6" rx="1"/>',
+server:'<rect x="4" y="4" width="24" height="10" rx="2"/><rect x="4" y="18" width="24" height="10" rx="2"/><path d="M8 9h1m4 0h10M8 23h1m4 0h10"/>',
+data:'<ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0"/>',
+doc:'<path d="M7 3h12l6 6v20H7zM19 3v7h6M11 15h10m-10 5h10m-10 5h5"/>',
+queue:'<rect x="3" y="8" width="7" height="16" rx="1"/><rect x="13" y="8" width="6" height="16" rx="1"/><rect x="22" y="8" width="7" height="16" rx="1"/>',
+clock:'<circle cx="16" cy="16" r="12"/><path d="M16 8v8l6 4"/>',
+check:'<path d="M5 18l7 7L27 7"/>',
+graph:'<path d="M4 4v24h24M8 20l6-7 5 4 9-11"/>',
+worker:'<circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="10"/><path d="M16 3v3m0 20v3M3 16h3m20 0h3M7 7l2 2m14 14 2 2M7 25l2-2M23 9l2-2"/>'
+};
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const val=id=>Number($(id).value);
+function slider(id,title,min,max,step,value,units=''){
+ return '<label class="control"><span class="keyline">'+title+' <output id="'+id+'Out" for="'+id+'"></output></span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" data-unit="'+units+'"></label>';
+}
+function toggle(id,title,checked=false){return '<label class="control toggle"><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'>'+title+'</label>';}
+function bars(data){
+ const max=Math.max(1,...data.map(row=>row[1]));
+ return data.map(([label,n,cls=''])=>'<div class="barrow"><span>'+label+'</span><div class="track" aria-hidden="true"><div class="fill '+cls+'" style="width:'+Math.max(0,100*n/max)+'%"></div></div><b>'+fmt(n)+'</b></div>').join('');
+}
+function numbers(names,nums){return nums.map((x,j)=>'<div><span>'+names[j]+'</span><b>'+x+'</b></div>').join('');}
+const labels=['Stable bad','New bad','Decision'],options=[['0%','0.2%','0.5%','0.8%','1%','3%','3.5%'],['0%','0.5%','0.6%','0.8%','1%','3%','3.5%'],['Expand','Hold','Revert']];
+const stations=[['graph','Sample'],['server','Stable'],['server','New'],['data','Policy'],['route','Action']];
+const base=[
+ ['A green dashboard',45,9000,35,1000,false,'The combined rate is below 1%.','Revert the new build after confirming the stable path can take the traffic.'],
+ ['A small gap',45,9000,6,1000,false,'The buyer mix and routes are comparable.','Expand just one step. Keep measuring, including a check for duplicate sales.'],
+ ['No failures so far',45,9000,0,100,false,'The canary has seen only a few requests.','Hold. The sample is too small under this rule. Keep watching before expanding.'],
+ ['A shared slowdown',270,9000,30,1000,false,'Both versions depend on a slow database.','Hold the rollout and mitigate the shared incident now. Freezing the release alone will not fix a pool shortage.'],
+ ['Both are under 1%',18,9000,8,1000,false,'One build still performs noticeably worse.','The inclusive 0.5-point difference rule catches a regression below the absolute limit.'],
+ ['One duplicate sale',45,9000,5,1000,true,'One of the new version’s bad attempts is a confirmed duplicate sale.','Stop new exposure. Preserve evidence and reconcile the affected booking and payment. A software rollback alone cannot undo a sale.']
+];
+function decision(a,A,b,B,dup){
+ if(dup)return ['Revert','A duplicate sale on the new version takes precedence over every rate.'];
+ if(A<1000||B<1000)return ['Hold','At least one version has fewer than 1,000 attempts. The venue requires both samples to reach that size.'];
+ if(a*100>A)return ['Hold','The stable version exceeds 1% bad. Investigate a shared incident while the rollout is paused.'];
+ if(b*100>B)return ['Revert','More than 1% of eligible attempts are bad on the new version.'];
+ if(200*(b*A-a*B)>=A*B)return ['Revert','The new version is at least 0.5 percentage points worse than stable, even if it passes the absolute test.'];
+ return ['Expand','Both samples and both rates pass. The gap is below 0.5 points and no duplicate is known.'];
+}
+function journey(row){
+ const [title,a,A,b,B,dup,story,lesson]=row;
+ const pct=(x,y)=>fmt(100*x/y)+'%';
+ const q='…',old=pct(a,A),fresh=pct(b,B);
+ const [call,why]=decision(a,A,b,B,dup);
+ const delta=(b/B-a/A)*100;
+ const steps=[
+  [0,[q,q,q],'Separate the denominators','The combined rate is '+pct(a+b,A+B)+'. Compare the two versions before using that average to judge a release.'],
+  [1,[old,q,q],'Measure the baseline',fmt(a)+' bad outcomes divided by '+fmt(A)+' stable attempts is '+old+'.'],
+  [2,[old,fresh,q],'Compare the canary',fmt(b)+' divided by '+fmt(B)+' gives '+fresh+'. The new rate minus the old rate is '+fmt(delta)+' percentage points.'],
+  [3,[old,fresh,q],'Apply the first matching rule',why],
+  [4,[old,fresh,call],call+' the rollout',lesson,call==='Revert']
+ ];
+ return {title,tag:'Release v1 to v2',question:'Stable has '+fmt(a)+' bad attempts in '+fmt(A)+'. New has '+fmt(b)+' in '+fmt(B)+'. '+story,lesson,steps};
+}
+const cases=base.map(journey);
+$('scene').insertAdjacentHTML('beforeend','<details id="rules"><summary>Review the venue’s decision rule</summary><ol><li>Revert if a sale was duplicated on v2.</li><li>Otherwise hold if either sample is below 1,000 or the stable bad rate is above 1%.</li><li>Next, revert if the new rate is above 1% or at least 0.5 percentage points worse than stable.</li><li>Otherwise expand by one stage.</li></ol></details>');
+$('controls').innerHTML=slider('load','Attempts/s',60,480,1,150)+slider('warm','Warm replicas',1,6,1,2)+slider('extra','Extra replicas',0,5,1,2)+slider('delay','Startup delay',0,120,5,45,' s')+slider('at','Inspect at',0,120,1,45,' s');
+function change(){$('load').value=300;}
+function graph(lookup,at,delay,peak){
+ const scale=Math.max(1,peak),x=t=>31+3.9*t,y=n=>147-104*n/scale;
+ let points=Array.from({length:121},(_,t)=>x(t)+','+y(lookup(t))).join(' ');
+ const ticks=[0,30,60,90,120].map(t=>'<text x="'+x(t)+'" y="171" text-anchor="middle">'+t+'s</text>').join('');
+ const describe='At '+at+' seconds, '+fmt(lookup(at))+' waiting. Peak in window '+fmt(peak)+'. Additional capacity at '+delay+' seconds.';
+ return '<svg viewBox="0 0 535 183" style="width:100%;display:block;margin-top:12px" role="img" aria-label="'+describe+'"><g fill="#d7eae8" font-family="system-ui" font-size="15"><path d="M31 28V147H499" fill="none" stroke="#7a9c9c"/><polygon points="31,147 '+points+' 499,147" fill="#9bddce" opacity=".24"/><polyline points="'+points+'" fill="none" stroke="#9bddce" stroke-width="3.2"/><path d="M'+x(delay)+' 30V147" stroke="#d0ede5" stroke-dasharray="4 4"/><path d="M'+x(at)+' 31V147" stroke="#ffd494"/><circle cx="'+x(at)+'" cy="'+y(lookup(at))+'" r="5" fill="#ffd494"/><text x="31" y="18">Waiting · peak '+fmt(peak)+'</text><text x="498" y="18" text-anchor="end" fill="#ffd494">At '+at+'s · '+fmt(lookup(at))+'</text>'+ticks+'</g></svg>';
+}
+function compute(){
+ const rate=val('load'),warm=val('warm'),extra=val('extra'),delay=val('delay'),at=val('at');
+ const early=warm*96,full=(warm+extra)*96,minimum=Math.ceil(rate/96);
+ const queued=Math.max(0,rate-early)*delay;
+ const lookup=t=>Math.max(0,(Math.min(t,delay)*Math.max(0,rate-early))+Math.max(0,t-delay)*(rate-full));
+ const remaining=lookup(120),peak=Math.max(queued,remaining),now=lookup(at);
+ const round=x=>Math.round(x*100)/100;
+ const drain=full<rate?null:queued===0?0:full===rate?null:round(queued/(full-rate));
+ const clear=drain===null?null:drain===0?0:round(delay+drain);
+ const current=at<delay?early:full;
+ $('chartTitle').textContent='At '+at+' seconds, '+fmt(now)+' waiting';
+ $('chartNote').textContent='Capacity now '+current+'/s · Dashed line at '+delay+'s marks the scheduled scale-up.';
+ $('bars').innerHTML=graph(lookup,at,delay,peak);
+ $('metrics').innerHTML=numbers(['At scale-up','At 120 s','Line clears'],[fmt(queued),fmt(remaining),clear===null?'No drain':clear===0?'No line':fmt(clear)+' s']);
+ const detail=drain===null?'At this arrival rate, the final fleet cannot clear the line. Add capacity or reduce demand.':drain===0?'Capacity covers the whole window. No queue forms in this model.':'At scale-up, '+fmt(queued)+' buyers are waiting. The spare '+(full-rate)+' slots/s clear them in '+fmt(drain)+' seconds, at '+fmt(clear)+' seconds from the beginning.'+(clear>120?' That projection assumes demand stays at this rate beyond the window.':'');
+ $('insight').innerHTML='<h3>'+minimum+' warm replica'+(minimum===1?'':'s')+' would cover the peak</h3><p>'+detail+'</p><p>The API clock starts after admission. Track the waiting-room delay and abandonment separately. A healthy API can still leave a buyer waiting outside.</p>';
+ $('math').innerHTML='<p>Effective capacity = 120 × 0.8 = 96 requests/s per replica. Initially '+early+'/s, then '+full+'/s. The early queue is max(0, '+rate+' − '+early+') × '+delay+' = '+fmt(queued)+'.</p><p>Later the queue changes by '+(rate-full)+' buyers/s until it reaches zero. Each attempt represents a different buyer. No one retries or leaves. The peak is the maximum queue in the first 120 seconds. Any later clearance is an extrapolation at the same load.</p>';
+ return {rate,warm,early,full,queued,drain,clear,minimum,remaining,peak,now};
+}
+
+// Traces use snapshots so stepping backward never has to undo a side effect.
+let active=0, cursor=0;
+const blank=()=>({guess:['','',''],checked:false,seen:false});
+let attempts=cases.map(blank);
+const trace=i=>cases[i].steps;
+const expected=i=>trace(i).at(-1)[1].map(String);
+const matches=i=>expected(i).map((x,j)=>x===attempts[i].guess[j]);
+const perfect=i=>attempts[i].checked&&matches(i).every(Boolean);
+const scene=i=>cases[i];
+$('cases').innerHTML=cases.map((c,i)=>'<button aria-label="Case '+(i+1)+', '+c.title+'" aria-pressed="false">'+String(i+1).padStart(2,'0')+'</button>').join('');
+const casebuttons=[...$('cases').children];
+casebuttons.forEach((btn,i)=>btn.onclick=()=>choose(i));
+$('guesses').innerHTML=labels.map((label,i)=>'<label>'+label+'<select required id="guess'+i+'"><option value="">Choose</option>'+options[i].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button id="check" class="primary">Check prediction</button>';
+const selectors=[0,1,2].map(j=>$('guess'+j));
+selectors.forEach((s,j)=>s.onchange=()=>{let a=attempts[active];a.guess[j]=s.value;a.checked=false;feedback();});
+function choose(i){
+ active=i;cursor=0;
+ let c=scene(i);
+ $('index').textContent='Case '+(i+1)+' of '+cases.length;
+ $('sceneTitle').textContent=c.title;$('question').textContent=c.question;$('tag').textContent=c.tag;
+ selectors.forEach((node,j)=>node.value=attempts[i].guess[j]);
+ $('next').textContent=i===cases.length-1?'First case':'Next case';
+ $('notes').open=false;render();
+}
+function render(){
+ const rows=trace(active), final=cursor===rows.length-1;
+ const [node,values,topic,body,stop]=rows[cursor];
+ $('stage').textContent=cursor===0?'Start':final?'Result':'Step '+cursor+' / '+(rows.length-1);
+ const done=new Set(rows.slice(0,cursor+1).map(row=>row[0]));
+ const order=scene(active).stations||stations;
+ $('route').innerHTML=order.map(([glyph,name],i)=>{
+  const state=node===i?(stop?'here halt':'here'):done.has(i)?'visited':'';
+  const connector=i===0?'':'<span class="join '+(done.has(i)&&done.has(i-1)?'on':'')+'" aria-hidden="true"></span>';
+  return connector+'<div class="station '+state+'" '+(node===i?'aria-current="step"':'')+'><div class="glyph"><svg role="presentation" viewBox="0 0 32 32">'+icons[stop&&node===i?'stop':glyph]+'</svg></div><span class="node">'+name+'</span></div>';
+ }).join('');
+ $('values').innerHTML=numbers(labels,values);
+ $('stepTitle').textContent=topic;$('stepDesc').textContent=body;
+ $('history').innerHTML=rows.slice(0,cursor+1).map(([k,vals,t,d])=>'<li><b>'+t+'</b> · '+d+'</li>').join('');
+ $('back').disabled=$('rewind').disabled=cursor===0;
+ $('step').disabled=$('end').disabled=final;
+ $('step').textContent=final?'Finished':'Step forward';
+ if(final)attempts[active].seen=true;
+ feedback();
+}
+function feedback(){
+ const a=attempts[active], mark=matches(active);const exact=mark.every(Boolean);
+ const tip=$('note');tip.hidden=!a.checked;tip.classList.toggle('bad',!exact);
+ if(a.checked)tip.innerHTML='<b>'+(exact?'All three match':mark.filter(Boolean).length+' of 3 match')+'</b><p>'+(exact?scene(active).lesson:'Revisit '+labels.filter((_,j)=>!mark[j]).join(', ')+'. Step through the trace or try again.')+'</p>';
+ $('tally').textContent=cases.filter((_,i)=>perfect(i)).length+' of '+cases.length+' correct';
+ casebuttons.forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',i===active?'true':'false');
+   btn.setAttribute('aria-label','Case '+(i+1)+', '+scene(i).title+(perfect(i)?', correct':''));
+   btn.innerHTML=String(i+1).padStart(2,'0')+(perfect(i)?'<span class="done"></span>':'');
+ });
+}
+$('guesses').onsubmit=e=>{e.preventDefault();attempts[active].checked=true;if(perfect(active))cursor=trace(active).length-1;render()};
+$('next').onclick=()=>{choose((active+1)%cases.length);if(innerWidth<790)$('cases').scrollIntoView({block:'start'})};
+$('step').onclick=()=>{cursor=Math.min(cursor+1,trace(active).length-1);render()};
+$('end').onclick=()=>{cursor=trace(active).length-1;render()};
+$('back').onclick=()=>{cursor=Math.max(0,cursor-1);render()};
+$('rewind').onclick=()=>{cursor=0;render()};
+$('again').onclick=()=>{attempts[active]=blank();choose(active)};
+$('reset').onclick=()=>{attempts=cases.map(blank);resetControls();choose(0)};
+function mode(isWhat){
+ $('trace').hidden=isWhat;$('what').hidden=!isWhat;
+ $('traceTab').setAttribute('aria-pressed',String(!isWhat));$('whatTab').setAttribute('aria-pressed',String(isWhat));
+}
+$('traceTab').onclick=()=>mode(false);$('whatTab').onclick=()=>mode(true);
+function adjust(){
+ for(const e of document.querySelectorAll('#what input[type=range]'))$(e.id+'Out').textContent=fmt(e.value)+e.dataset.unit;
+ compute();
+}
+function resetControls(){
+ for(const n of document.querySelectorAll('#what input'))if(n.type==='checkbox')n.checked=n.defaultChecked;else n.value=n.defaultValue;
+ adjust();
+}
+$('what').oninput=adjust;
+$('defaults').onclick=resetControls;
+$('change').onclick=()=>{resetControls();change();adjust()};
+choose(0);adjust();
+
+
+</script></body></html>

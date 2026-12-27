@@ -1,12 +1,386 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=index.html#library">
-  <title>AIlexandria — Pablo Beltrán</title>
+  <meta name="theme-color" content="#101325">
+  <title>AIlexandria — Software engineering books and labs | Pablo Beltrán</title>
+  <meta name="description" content="Explore Pablo Beltrán’s collection of AI-generated engineering study guides. Read online, get a PDF, EPUB or Kindle edition, and try interactive design and infrastructure labs.">
+  <link rel="canonical" href="https://www.ilchampo.com/library">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pablo Beltrán">
+  <meta property="og:title" content="AIlexandria — Software engineering books and labs">
+  <meta property="og:description" content="A personal study library for programmers, from Rust and Python to the systems behind a ticket sale.">
+  <meta property="og:url" content="https://www.ilchampo.com/library">
+  <meta property="og:image" content="https://www.ilchampo.com/public/profile/portfolio.png">
+  <link rel="icon" href="public/profile/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem("portfolio-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+  <link rel="preload" href="public/fonts/fira-code-latin-v27.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shelf.css">
+  <script defer src="app.js"></script>
+  <script defer src="terminal.js"></script>
+  <script defer src="shelf.js"></script>
 </head>
-<body>
-  <a href="index.html#library">Open AIlexandria on Pablo Beltrán’s website</a>
+<body id="home" class="bookshelf">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="wordmark" href="index.html#home" aria-label="pb~ Pablo Beltrán home">pb~</a>
+    <nav aria-label="Main">
+      <a href="index.html#about"><span>1</span>Profile</a>
+      <a href="index.html#projects"><span>2</span>Projects</a>
+      <a href="index.html#experience"><span>3</span>Experience</a>
+      <a href="index.html#lab"><span>4</span>Lab</a>
+      <a href="#home" aria-current="page"><span>5</span>Library</a>
+    </nav>
+    <div class="clock">Quito <time id="quito-time" aria-label="Local time in Quito">UTC−5</time></div>
+    <a class="availability" href="index.html#contact">Open to work</a>
+  </header>
+
+  <main id="main" class="catalog">
+    <div class="tile library-intro">
+      <div class="welcome">
+        <p class="prompt"><span>pablo@quito</span><span>:~</span>$ cd library</p>
+        <h1><span>AI</span>lexandria</h1>
+        <p>I use AI to write study guides about the software I build. Read online, download a book or try a lab.</p>
+      </div>
+      <img src="public/profile/reading-desk.svg" alt="" width="440" height="160">
+      <form class="filters" role="search" aria-label="Find a book" hidden>
+        <label class="book-query">
+          <span class="sr-only">Search books and topics</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" name="q" placeholder="Search books and topics" autocomplete="off" aria-keyshortcuts="/">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <label class="book-select">
+          <span class="sr-only">Collection</span>
+          <select name="collection">
+            <option value="">All collections</option>
+            <option value="guides">Field guides</option>
+            <option value="design">Software design</option>
+            <option value="infrastructure">Infrastructure</option>
+          </select>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5.5 5 5 5-5"/></svg>
+        </label>
+        <label class="book-select">
+          <span class="sr-only">Format</span>
+          <select name="format">
+            <option value="">All formats</option>
+            <option value="web">Web book</option>
+            <option value="pdf">PDF</option>
+            <option value="epub">EPUB</option>
+            <option value="kindle">Kindle PDF</option>
+            <option value="print">Hardcover</option>
+            <option value="lab">Interactive lab</option>
+          </select>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5.5 5 5 5-5"/></svg>
+        </label>
+        <div class="results">
+          <output aria-live="polite" aria-atomic="true"></output>
+          <a href="#hardcovers">Hardcovers <span aria-hidden="true">↓</span></a>
+          <button type="reset" hidden>Clear filters</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="tile no-results" hidden>
+      <h2>No matching books</h2>
+      <p>Try a different topic or clear the filters to see the full library.</p>
+    </div>
+
+    <section class="collection" id="guides" aria-labelledby="guides-heading">
+      <div class="collection-heading">
+        <h2 id="guides-heading"><span aria-hidden="true">~/</span>Field guides</h2>
+      </div>
+      <article class="tile volume" id="ai-engineering" data-keywords="support desk casebook llm agents orchestration evaluation harness rag">
+        <a class="cover" href="public/books/ai-engineering-with-python/index.html" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/ai-engineering-with-python.jpg" width="432" height="582" alt="">
+        </a>
+        <div class="description">
+          <small>Python · Vol.&nbsp;I · 169 pages</small>
+          <h3><a href="public/books/ai-engineering-with-python/index.html">AI Engineering with Python</a></h3>
+          <p>Decide when a support assistant needs an agent, then test whether it actually resolves the request.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/ai-engineering-with-python/index.html" data-format="web" class="forward">Read online<span class="sr-only"> for AI Engineering with Python</span></a>
+          <a href="public/books/ai-engineering-with-python/ai-engineering-with-python.pdf" data-format="pdf">PDF<span class="sr-only"> for AI Engineering with Python</span></a>
+          <a href="public/books/ai-engineering-with-python/ai-engineering-with-python.epub" data-format="epub" download>EPUB<span class="sr-only"> for AI Engineering with Python</span></a>
+          <a href="public/books/kindle/ai-engineering-with-python-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for AI Engineering with Python</span></a>
+          <a href="public/books/ai-engineering-with-python/architecture-decision-notebook.pdf">Workbook<span class="sr-only"> for AI Engineering with Python</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="pydantic" data-keywords="support desk casebook validation schema models data contracts python agents">
+        <a class="cover" href="public/books/pydantic-for-ai-engineers/index.html" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/pydantic-for-ai-engineers.jpg" width="432" height="582" alt="">
+        </a>
+        <div class="description">
+          <small>Python · Vol.&nbsp;II · 60 pages</small>
+          <h3><a href="public/books/pydantic-for-ai-engineers/index.html">Pydantic for AI Engineers</a></h3>
+          <p>Teach a Python support agent to tell the difference between a missing answer and a customer saying “no.”</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/pydantic-for-ai-engineers/index.html" data-format="web" class="forward">Read online<span class="sr-only"> for Pydantic for AI Engineers</span></a>
+          <a href="public/books/pydantic-for-ai-engineers/pydantic-for-ai-engineers.pdf" data-format="pdf">PDF<span class="sr-only"> for Pydantic for AI Engineers</span></a>
+          <a href="public/books/pydantic-for-ai-engineers/pydantic-for-ai-engineers.epub" data-format="epub" download>EPUB<span class="sr-only"> for Pydantic for AI Engineers</span></a>
+          <a href="public/books/kindle/pydantic-for-ai-engineers-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for Pydantic for AI Engineers</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="cs" data-keywords="cpu systems memory compiler computer science one seat left">
+        <a class="cover" href="public/books/computer-science-under-the-hood/index.html" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/computer-science-under-the-hood.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>TypeScript · 60 pages</small>
+          <h3><a href="public/books/computer-science-under-the-hood/index.html">Computer Science Under the Hood</a></h3>
+          <p>Follow one line of booking code through a compiler, a processor and a network to find out how two buyers can get the last seat.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/computer-science-under-the-hood/index.html" data-format="web" class="forward">Read online<span class="sr-only"> for Computer Science Under the Hood</span></a>
+          <a href="public/books/computer-science-under-the-hood/computer-science-under-the-hood.pdf" data-format="pdf">PDF<span class="sr-only"> for Computer Science Under the Hood</span></a>
+          <a href="public/books/computer-science-under-the-hood/computer-science-under-the-hood.epub" data-format="epub" download>EPUB<span class="sr-only"> for Computer Science Under the Hood</span></a>
+          <a href="public/books/kindle/computer-science-under-the-hood-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for Computer Science Under the Hood</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="dsa" data-keywords="dsa interviews leetcode sliding window graphs trees hash maps stacks queues">
+        <a class="cover" href="public/books/data-structures-and-algorithms/index.html" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/data-structures-and-algorithms.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>TypeScript · 147 pages</small>
+          <h3><a href="public/books/data-structures-and-algorithms/index.html">Data Structures &amp; Algorithms</a></h3>
+          <p>Trace a repeated wristband scan, compare solutions and learn to spot the pattern behind a problem.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/data-structures-and-algorithms/index.html" data-format="web" class="forward">Read online<span class="sr-only"> for Data Structures &amp; Algorithms</span></a>
+          <a href="public/books/data-structures-and-algorithms/data-structures-and-algorithms.pdf" data-format="pdf">PDF<span class="sr-only"> for Data Structures &amp; Algorithms</span></a>
+          <a href="public/books/data-structures-and-algorithms/data-structures-and-algorithms.epub" data-format="epub" download>EPUB<span class="sr-only"> for Data Structures &amp; Algorithms</span></a>
+          <a href="public/books/kindle/data-structures-and-algorithms-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for Data Structures &amp; Algorithms</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="go" data-keywords="golang concurrency standard library one seat left">
+        <a class="cover" href="public/books/go-at-the-box-office/index.html" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/go-at-the-box-office.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>Go · 250 pages</small>
+          <h3><a href="public/books/go-at-the-box-office/index.html">Go at the Box Office</a></h3>
+          <p>Build a ticket service in Go and work through what happens when a sale succeeds but the reply never arrives.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/go-at-the-box-office/index.html" data-format="web" class="forward">Read online<span class="sr-only"> for Go at the Box Office</span></a>
+          <a href="public/books/go-at-the-box-office/go-at-the-box-office.pdf" data-format="pdf">PDF<span class="sr-only"> for Go at the Box Office</span></a>
+          <a href="public/books/go-at-the-box-office/go-at-the-box-office.epub" data-format="epub" download>EPUB<span class="sr-only"> for Go at the Box Office</span></a>
+          <a href="public/books/kindle/go-at-the-box-office-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for Go at the Box Office</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="aws" data-keywords="amazon cloud serverless dva-c02 one seat left">
+        <a class="cover" href="public/books/aws-at-the-box-office/index.html" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/aws-at-the-box-office.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>Cloud · 180 pages</small>
+          <h3><a href="public/books/aws-at-the-box-office/index.html">AWS at the Box Office</a></h3>
+          <p>Track one sale from sign-in to receipt with API Gateway, DynamoDB, SQS and Lambda. Practice for the AWS Developer Associate exam.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/aws-at-the-box-office/index.html" data-format="web" class="forward">Read online<span class="sr-only"> for AWS at the Box Office</span></a>
+          <a href="public/books/aws-at-the-box-office/aws-at-the-box-office.pdf" data-format="pdf">PDF<span class="sr-only"> for AWS at the Box Office</span></a>
+          <a href="public/books/aws-at-the-box-office/aws-at-the-box-office.epub" data-format="epub" download>EPUB<span class="sr-only"> for AWS at the Box Office</span></a>
+          <a href="public/books/kindle/aws-at-the-box-office-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for AWS at the Box Office</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="rust" data-keywords="controller driver userspace hardware input parser desktop">
+        <a class="cover driver-cover" href="public/books/rust-hid-gtk4/index.html" tabindex="-1" aria-hidden="true">
+          <span>Rust, Linux HID<br><i>and GTK4</i></span>
+          <svg viewBox="0 0 32 24"><path d="M3 5h3V3h6v2h8V3h6v2h3v4h1v5h1v7h-6v-2h-2v-3H9v3H7v2H1v-7h1V9h1zM8 7v2H6v2h2v2h2v-2h2V9h-2V7zM23 7v3h3V7zM19 10v3h3v-3z"/></svg>
+        </a>
+        <div class="description">
+          <small>Linux · 22 chapters</small>
+          <h3><a href="public/books/rust-hid-gtk4/index.html">Rust, Linux HID, and GTK4</a></h3>
+          <p>Follow a button press from a USB report to a virtual gamepad and a live GTK4 interface.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/rust-hid-gtk4/index.html" data-format="web" class="forward">Read online<span class="sr-only"> for Rust, Linux HID, and GTK4</span></a>
+          <a href="public/books/rust-hid-gtk4/appendices/a-hid-reference.html">HID reference<span class="sr-only"> for Rust, Linux HID, and GTK4</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="collection" id="design" aria-labelledby="design-heading">
+      <div class="collection-heading">
+        <h2 id="design-heading"><span aria-hidden="true">~/</span>Software design</h2>
+        <a class="forward" href="public/books/one-seat-left/output/pdf/one-seat-left.pdf">Series syllabus</a>
+      </div>
+      <article class="tile volume" id="seat" data-keywords="concurrency locks postgres reservations transactions">
+        <a class="cover" href="public/books/one-seat-left/output/pdf/01-when-is-the-seat-yours.pdf" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/01-when-is-the-seat-yours.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>One Seat Left · 01 · 18 pages</small>
+          <h3><a href="public/books/one-seat-left/output/pdf/01-when-is-the-seat-yours.pdf">When is the seat yours?</a></h3>
+          <p>Two buyers want seat B7. Replay the race and decide when the database should guarantee the seat.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/one-seat-left/output/pdf/01-when-is-the-seat-yours.pdf" data-format="pdf" class="forward">Open PDF<span class="sr-only"> for When is the seat yours?</span></a>
+          <a href="public/books/one-seat-left/Book-01/replay.html" data-format="lab" class="forward">Try lab<span class="sr-only"> for When is the seat yours?</span></a>
+          <a href="public/books/kindle/01-when-is-the-seat-yours-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for When is the seat yours?</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="kernel" data-keywords="containers wsl vm os">
+        <a class="cover" href="public/books/one-seat-left/output/pdf/05-whose-kernel-is-it.pdf" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/05-whose-kernel-is-it.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>One Seat Left · 05 · 18 pages</small>
+          <h3><a href="public/books/one-seat-left/output/pdf/05-whose-kernel-is-it.pdf">Whose kernel is it?</a></h3>
+          <p>Trace a file read through Docker, virtual machines and the host kernel on Linux, macOS and Windows.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/one-seat-left/output/pdf/05-whose-kernel-is-it.pdf" data-format="pdf" class="forward">Open PDF<span class="sr-only"> for Whose kernel is it?</span></a>
+          <a href="public/books/one-seat-left/Book-05/kernel-lab.html" data-format="lab" class="forward">Try lab<span class="sr-only"> for Whose kernel is it?</span></a>
+          <a href="public/books/kindle/05-whose-kernel-is-it-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for Whose kernel is it?</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="delivery" data-keywords="queues messaging brokers events logs workers retries">
+        <a class="cover" href="public/books/one-seat-left/output/pdf/12-what-happens-after-delivery.pdf" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/12-what-happens-after-delivery.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>One Seat Left · 12 · 18 pages</small>
+          <h3><a href="public/books/one-seat-left/output/pdf/12-what-happens-after-delivery.pdf">What happens after delivery?</a></h3>
+          <p>A customer gets two emails for one sale. Replay worker crashes with PostgreSQL, RabbitMQ and Kafka.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/one-seat-left/output/pdf/12-what-happens-after-delivery.pdf" data-format="pdf" class="forward">Open PDF<span class="sr-only"> for What happens after delivery?</span></a>
+          <a href="public/books/one-seat-left/Book-12/message-lab.html" data-format="lab" class="forward">Try lab<span class="sr-only"> for What happens after delivery?</span></a>
+          <a href="public/books/kindle/12-what-happens-after-delivery-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for What happens after delivery?</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="collection" id="infrastructure" aria-labelledby="infrastructure-heading">
+      <div class="collection-heading">
+        <h2 id="infrastructure-heading"><span aria-hidden="true">~/</span>Infrastructure</h2>
+        <a class="forward" href="public/books/one-seat-left/infrastructure.html">Topic index</a>
+      </div>
+      <article class="tile volume" id="request" data-keywords="dns network http cdn tls scalability load balancing">
+        <a class="cover" href="public/books/one-seat-left/output/pdf/infrastructure-01-what-sits-between-the-user-and-your-code.pdf" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/infrastructure-01-what-sits-between-the-user-and-your-code.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>Infrastructure · 01 · 22 pages</small>
+          <h3><a href="public/books/one-seat-left/output/pdf/infrastructure-01-what-sits-between-the-user-and-your-code.pdf">What sits between the user and your code?</a></h3>
+          <p>Follow a request from DNS through a proxy to the booking API and see what happens when traffic peaks.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/one-seat-left/output/pdf/infrastructure-01-what-sits-between-the-user-and-your-code.pdf" data-format="pdf" class="forward">Open PDF<span class="sr-only"> for What sits between the user and your code?</span></a>
+          <a href="public/books/one-seat-left/Infrastructure-01/request-lab.html" data-format="lab" class="forward">Try lab<span class="sr-only"> for What sits between the user and your code?</span></a>
+          <a href="public/books/kindle/infrastructure-01-what-sits-between-the-user-and-your-code-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for What sits between the user and your code?</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="services" data-keywords="service discovery api jobs routing workers microservices">
+        <a class="cover" href="public/books/one-seat-left/output/pdf/infrastructure-02-how-do-services-share-work.pdf" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/infrastructure-02-how-do-services-share-work.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>Infrastructure · 02 · 22 pages</small>
+          <h3><a href="public/books/one-seat-left/output/pdf/infrastructure-02-how-do-services-share-work.pdf">How do services find each other and share work?</a></h3>
+          <p>Trace a corrected ticket through a set of services and see how the size of a worker pool affects delivery.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/one-seat-left/output/pdf/infrastructure-02-how-do-services-share-work.pdf" data-format="pdf" class="forward">Open PDF<span class="sr-only"> for How do services find each other and share work?</span></a>
+          <a href="public/books/one-seat-left/Infrastructure-02/delivery-lab.html" data-format="lab" class="forward">Try lab<span class="sr-only"> for How do services find each other and share work?</span></a>
+          <a href="public/books/kindle/infrastructure-02-how-do-services-share-work-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for How do services find each other and share work?</span></a>
+        </div>
+      </article>
+      <article class="tile volume" id="production" data-keywords="deployments reliability recovery scaling observability outages incidents">
+        <a class="cover" href="public/books/one-seat-left/output/pdf/infrastructure-03-what-keeps-production-running.pdf" tabindex="-1" aria-hidden="true">
+          <img src="public/cover/infrastructure-03-what-keeps-production-running.jpg" width="432" height="582" alt="" loading="lazy">
+        </a>
+        <div class="description">
+          <small>Infrastructure · 03 · 22 pages</small>
+          <h3><a href="public/books/one-seat-left/output/pdf/infrastructure-03-what-keeps-production-running.pdf">What keeps production running?</a></h3>
+          <p>Read the signals from a staged rollout and decide whether to continue, pause or roll back.</p>
+        </div>
+        <div class="editions">
+          <a href="public/books/one-seat-left/output/pdf/infrastructure-03-what-keeps-production-running.pdf" data-format="pdf" class="forward">Open PDF<span class="sr-only"> for What keeps production running?</span></a>
+          <a href="public/books/one-seat-left/Infrastructure-03/incident-lab.html" data-format="lab" class="forward">Try lab<span class="sr-only"> for What keeps production running?</span></a>
+          <a href="public/books/kindle/infrastructure-03-what-keeps-production-running-kindle.pdf" data-format="kindle" download>Kindle<span class="sr-only"> PDF for What keeps production running?</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="hardcovers tile" id="hardcovers" aria-labelledby="hardcovers-heading">
+      <h2 id="hardcovers-heading"><span aria-hidden="true">~/</span>Hardcovers</h2>
+      <p>Choose a book to open its 6 × 9 inch interior. The matching cover PDF includes the back, spine and front.</p>
+      <ul>
+        <li data-books="ai-engineering">
+          <a class="binding" href="public/books/print/ai-engineering-with-python-interior.pdf">
+            <img src="public/cover/print/ai-engineering-with-python.jpg" width="421" height="628" alt="AI Engineering with Python" loading="lazy">
+            <span>232 pages</span>
+          </a>
+          <a href="public/books/print/ai-engineering-with-python-cover.pdf">Cover PDF<span class="sr-only"> for AI Engineering with Python</span></a>
+        </li>
+        <li data-books="pydantic">
+          <a class="binding" href="public/books/print/pydantic-for-ai-engineers-interior.pdf">
+            <img src="public/cover/print/pydantic-for-ai-engineers.jpg" width="422" height="628" alt="Pydantic for AI Engineers" loading="lazy">
+            <span>104 pages</span>
+          </a>
+          <a href="public/books/print/pydantic-for-ai-engineers-cover.pdf">Cover PDF<span class="sr-only"> for Pydantic for AI Engineers</span></a>
+        </li>
+        <li data-books="cs">
+          <a class="binding" href="public/books/print/computer-science-under-the-hood-interior.pdf">
+            <img src="public/cover/print/computer-science-under-the-hood.jpg" width="422" height="628" alt="Computer Science Under the Hood" loading="lazy">
+            <span>84 pages</span>
+          </a>
+          <a href="public/books/print/computer-science-under-the-hood-cover.pdf">Cover PDF<span class="sr-only"> for Computer Science Under the Hood</span></a>
+        </li>
+        <li data-books="dsa">
+          <a class="binding" href="public/books/print/data-structures-and-algorithms-interior.pdf">
+            <img src="public/cover/print/data-structures-and-algorithms.jpg" width="421" height="628" alt="Data Structures &amp; Algorithms" loading="lazy">
+            <span>174 pages</span>
+          </a>
+          <a href="public/books/print/data-structures-and-algorithms-cover.pdf">Cover PDF<span class="sr-only"> for Data Structures &amp; Algorithms</span></a>
+        </li>
+        <li data-books="go">
+          <a class="binding" href="public/books/print/go-at-the-box-office-interior.pdf">
+            <img src="public/cover/print/go-at-the-box-office.jpg" width="421" height="628" alt="Go at the Box Office" loading="lazy">
+            <span>336 pages</span>
+          </a>
+          <a href="public/books/print/go-at-the-box-office-cover.pdf">Cover PDF<span class="sr-only"> for Go at the Box Office</span></a>
+        </li>
+        <li data-books="aws">
+          <a class="binding" href="public/books/print/aws-at-the-box-office-interior.pdf">
+            <img src="public/cover/print/aws-at-the-box-office.jpg" width="421" height="628" alt="AWS at the Box Office" loading="lazy">
+            <span>232 pages</span>
+          </a>
+          <a href="public/books/print/aws-at-the-box-office-cover.pdf">Cover PDF<span class="sr-only"> for AWS at the Box Office</span></a>
+        </li>
+        <li data-books="seat kernel delivery">
+          <a class="binding" href="public/books/print/one-seat-left-interior.pdf">
+            <img src="public/cover/print/one-seat-left.jpg" width="422" height="628" alt="One Seat Left" loading="lazy">
+            <span>98 pages</span>
+          </a>
+          <a href="public/books/print/one-seat-left-cover.pdf">Cover PDF<span class="sr-only"> for One Seat Left</span></a>
+        </li>
+        <li data-books="request services production">
+          <a class="binding" href="public/books/print/infrastructure-field-guides-interior.pdf">
+            <img src="public/cover/print/infrastructure-field-guides.jpg" width="422" height="628" alt="Infrastructure Field Guides" loading="lazy">
+            <span>98 pages</span>
+          </a>
+          <a href="public/books/print/infrastructure-field-guides-cover.pdf">Cover PDF<span class="sr-only"> for Infrastructure Field Guides</span></a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Pablo Beltrán</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
 </body>
 </html>

@@ -1,6 +1,4 @@
-# The old portfolio routes are now sections of a single document.
-/library          /#library      301
-/library.html     /#library      301
+# Project case studies live on the homepage. The library has its own page.
 /zupper           /#zupper       301
 /zupper.html      /#zupper       301
 /orimetrics       /#orimetrics   301

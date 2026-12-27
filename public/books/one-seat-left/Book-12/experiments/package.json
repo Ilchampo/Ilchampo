@@ -1,0 +1,9 @@
+{
+  "name": "one-seat-left-12",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "amqplib": "0.10.9",
+    "kafkajs": "2.2.4"
+  }
+}

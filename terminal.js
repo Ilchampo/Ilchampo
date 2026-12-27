@@ -38,7 +38,11 @@
   let draft = "";
 
   function href(name) {
-    if (destinations.includes(name)) return `#${name}`;
+    if (name === "library") return "library.html";
+    if (destinations.includes(name)) {
+      const prefix = document.getElementById("about") ? "" : "index.html";
+      return prefix + "#" + name;
+    }
   }
 
   function link(label, url) {
@@ -73,6 +77,7 @@
         "ls · List destinations", document.createElement("br"),
         "cd projects · Jump to a section", document.createElement("br"),
         "open zupper · Read a case study", document.createElement("br"),
+        "open library · Browse the books", document.createElement("br"),
         "clear · Clear output   /   exit · Close terminal",
       );
     } else if (command === "whoami") {

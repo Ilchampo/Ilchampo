@@ -16,7 +16,7 @@ document.querySelector(".header").insertAdjacentHTML("beforeend", `
   </div>
 `);
 
-document.querySelector("#lab").insertAdjacentHTML("beforeend",
+document.querySelector("#lab")?.insertAdjacentHTML("beforeend",
   '<button data-terminal aria-haspopup="dialog">Open terminal</button>');
 
 // Text scaling can make the sticky bar taller than its CSS minimum.
@@ -55,52 +55,56 @@ function showTime() {
 }
 showTime();
 
-// The four workspace numbers are ordinary fragment links. Adjacent tiles can
-// share a row, so prefer the link the visitor chose when both are in view.
-const workspaceLinks = Array.from(document.querySelectorAll(".header nav a"));
-const targets = workspaceLinks.map(link => document.getElementById(link.hash.slice(1)));
-const groups = {
-  stack: "about", zupper: "projects", orimetrics: "projects", northflank: "experience",
-  writing: "lab", library: "lab", contact: "lab",
-};
-let currentWorkspace;
+function trackWorkspaces() {
+  // The four workspace numbers are ordinary fragment links. Adjacent tiles can
+  // share a row, so prefer the link the visitor chose when both are in view.
+  const workspaceLinks = Array.from(document.querySelectorAll('.header nav a[href^="#"]'));
+  const targets = workspaceLinks.map(link => document.getElementById(link.hash.slice(1)));
+  const groups = {
+    stack: "about", zupper: "projects", orimetrics: "projects", northflank: "experience",
+    writing: "lab", library: "lab", contact: "lab",
+  };
+  let currentWorkspace;
 
-function markWorkspace() {
-  const selected = document.getElementById(location.hash.slice(1));
-  const line = Math.min(innerHeight / 3, 200);
-  const [, projects, experience, lab] = targets;
-  const row = projects.getBoundingClientRect();
-  const work = experience.getBoundingClientRect();
-  const labTop = lab.getBoundingClientRect().top;
-  const atBottom = innerHeight + scrollY >= root.scrollHeight - 1;
-  let id = "about";
-  if (row.top <= line) id = "projects";
-  // On a shared row, follow reading order until a visitor chooses a column.
-  const workStart = work.top === row.top ? work.top + work.height / 2 : work.top;
-  if (workStart <= line) id = "experience";
-  if (labTop <= line || (atBottom && labTop < innerHeight / 2)) id = "lab";
+  function markWorkspace() {
+    const selected = document.getElementById(location.hash.slice(1));
+    const line = Math.min(innerHeight / 3, 200);
+    const [, projects, experience, lab] = targets;
+    const row = projects.getBoundingClientRect();
+    const work = experience.getBoundingClientRect();
+    const labTop = lab.getBoundingClientRect().top;
+    const atBottom = innerHeight + scrollY >= root.scrollHeight - 1;
+    let id = "about";
+    if (row.top <= line) id = "projects";
+    // On a shared row, follow reading order until a visitor chooses a column.
+    const workStart = work.top === row.top ? work.top + work.height / 2 : work.top;
+    if (workStart <= line) id = "experience";
+    if (labTop <= line || (atBottom && labTop < innerHeight / 2)) id = "lab";
 
-  if (selected) {
-    const group = groups[selected.id] || selected.id;
-    const rect = selected.getBoundingClientRect();
-    // Tall screens can run out of scroll space before the anchor reaches the bar.
-    const reached = rect.top <= line || (atBottom && rect.top < innerHeight);
-    if (reached && rect.bottom > line && targets.some(target => target.id === group)) {
-      id = group;
+    if (selected) {
+      const group = groups[selected.id] || selected.id;
+      const rect = selected.getBoundingClientRect();
+      // Tall screens can run out of scroll space before the anchor reaches the bar.
+      const reached = rect.top <= line || (atBottom && rect.top < innerHeight);
+      if (reached && rect.bottom > line && targets.some(target => target.id === group)) {
+        id = group;
+      }
+    }
+
+    if (currentWorkspace === id) return;
+    currentWorkspace = id;
+    for (const link of workspaceLinks) {
+      if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     }
   }
-
-  if (currentWorkspace === id) return;
-  currentWorkspace = id;
-  for (const link of workspaceLinks) {
-    if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  }
+  markWorkspace();
+  addEventListener("hashchange", markWorkspace);
+  addEventListener("resize", markWorkspace);
+  addEventListener("scroll", markWorkspace, { passive: true });
 }
-markWorkspace();
-addEventListener("hashchange", markWorkspace);
-addEventListener("resize", markWorkspace);
-addEventListener("scroll", markWorkspace, { passive: true });
+
+if (document.getElementById("about")) trackWorkspaces();
 
 function articleLink(article) {
   const link = document.createElement("a");
