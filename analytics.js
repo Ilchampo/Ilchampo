@@ -8,6 +8,58 @@
   let frame;
   let wasAllowed = false;
 
+  // GA4's built-in Content group keeps chapters and editions together by title.
+  const titles = new Map([
+    ["ai-engineering-with-python", "AI Engineering with Python"],
+    ["pydantic-for-ai-engineers", "Pydantic for AI Engineers"],
+    ["computer-science-under-the-hood", "Computer Science Under the Hood"],
+    ["data-structures-and-algorithms", "Data Structures & Algorithms"],
+    ["go-at-the-box-office", "Go at the Box Office"],
+    ["aws-at-the-box-office", "AWS at the Box Office"],
+    ["rust-hid-gtk4", "Rust, Linux HID, and GTK4"],
+    ["01-when-is-the-seat-yours", "When is the seat yours?"],
+    ["05-whose-kernel-is-it", "Whose kernel is it?"],
+    ["12-what-happens-after-delivery", "What happens after delivery?"],
+    ["infrastructure-01-what-sits-between-the-user-and-your-code", "What sits between the user and your code?"],
+    ["infrastructure-02-how-do-services-share-work", "How do services find each other and share work?"],
+    ["infrastructure-03-what-keeps-production-running", "What keeps production running?"],
+    ["one-seat-left", "One Seat Left (collection)"],
+    ["infrastructure-field-guides", "Infrastructure Field Guides (collection)"]
+  ]);
+
+  function contentGroup(page) {
+    const path = new URL(page).pathname;
+    if (path === "/library") return "Library · Catalog";
+    if (!path.startsWith("/public/books/")) return "Portfolio";
+    const [, , , slug, section] = path.split("/");
+    if (slug === "one-seat-left") {
+      if (section === "infrastructure") return "Library · Infrastructure";
+      const id = section.toLowerCase().replace(/^book-/, "");
+      const key = [...titles.keys()].find(key => key.startsWith(id + "-"));
+      return key ? "Lab · " + titles.get(key) : "Library · Other";
+    }
+    return titles.has(slug) ? "Book · " + titles.get(slug) : "Library · Other";
+  }
+
+  // One explicit click per book file, including EPUB and Kindle. GA4's automatic
+  // file_download also includes covers and supplements, so the report excludes it.
+  function trackDownload(event) {
+    const link = event.target.closest("a[href]");
+    if (!link || link.origin !== location.origin || !link.pathname.startsWith("/public/books/")) return;
+    const file = link.pathname.split("/").pop();
+    const match = file.match(/^(.+?)\.(pdf|epub)$/);
+    if (!match) return;
+    const key = match[1].replace(/-(kindle|interior)$/, "");
+    if (!titles.has(key) || file === "one-seat-left.pdf") return;
+    const tag = isReader ? frame?.contentWindow?.gtag : window.gtag;
+    tag?.("event", "book_download", {
+      content_group: "Download · " + titles.get(key),
+      file_name: file,
+      file_extension: match[2],
+      link_url: link.origin + link.pathname
+    });
+  }
+
   // Only an opted-in reader creates this frame. The tag sees a static page
   // title and canonical URL, without form controls or lab click listeners.
   if (location.pathname === "/reading-metrics") {
@@ -82,6 +134,7 @@
     // Do not send library searches, URL fragments or referring page query strings.
     gtag("set", {
       page_location: page,
+      content_group: contentGroup(page),
       page_referrer: referringSite,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
@@ -111,6 +164,7 @@
   function apply(choice) {
     show(!choice);
     if (choice === "allow") {
+      if (!wasAllowed) document.addEventListener("click", trackDownload);
       wasAllowed = true;
       if (isReader) {
         if (frame || !navigator.onLine) return;
@@ -125,6 +179,7 @@
         document.body.append(frame);
       } else if (!window.gtag) start(location.origin + location.pathname, referrer);
     } else if (wasAllowed) {
+      document.removeEventListener("click", trackDownload);
       wasAllowed = false;
       // Removing the frame preserves the reader's position and unsaved lab work.
       if (frame?.contentDocument) frame.contentWindow["ga-disable-" + measurementId] = true;
