@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.ilchampo.com/analytics.js; frame-src https://www.ilchampo.com/reading-metrics; img-src data:">
 <title>Who gets seat B7? A database concurrency lab</title>
 <meta name="description" content="Replay two buyers racing to reserve the same seat. Compare transaction outcomes and decide when the database can guarantee a booking.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.ilchampo.com/public/books/one-seat-left/Book-01/replay">
+<script type="module">
+  if (location.origin === "https://www.ilchampo.com" && navigator.onLine) {
+    import("/analytics.js").catch(() => {});
+  }
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pablo Beltrán">
 <meta property="og:title" content="Who gets seat B7? A database concurrency lab">

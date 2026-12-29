@@ -43,7 +43,7 @@ function mdbook_something_else_has_focus(e) {
     }
 
     const playgrounds = Array.from(document.querySelectorAll('.playground'));
-    if (playgrounds.length > 0) {
+    if (playgrounds.length > 0 && navigator.onLine) {
         fetch_with_timeout('https://play.rust-lang.org/meta/crates', {
             headers: {
                 'Content-Type': 'application/json',

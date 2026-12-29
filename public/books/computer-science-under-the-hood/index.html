@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.ilchampo.com/analytics.js; frame-src https://www.ilchampo.com/reading-metrics; base-uri 'none'; form-action 'none'">
 <title>Computer Science Under the Hood · From code to CPU</title>
 <meta name="description" content="Follow a TypeScript booking request through the compiler, processor and network. See how two buyers can end up with the same seat.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.ilchampo.com/public/books/computer-science-under-the-hood/">
+<script type="module">
+  if (location.origin === "https://www.ilchampo.com" && navigator.onLine) {
+    import("/analytics.js").catch(() => {});
+  }
+</script>
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Pablo Beltrán">
 <meta property="og:title" content="Computer Science Under the Hood · From code to CPU">

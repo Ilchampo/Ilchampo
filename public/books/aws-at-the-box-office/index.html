@@ -3,12 +3,17 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="referrer" content="no-referrer"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.ilchampo.com/analytics.js; frame-src https://www.ilchampo.com/reading-metrics; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
 <meta name="color-scheme" content="light dark"/>
 <title>AWS at the Box Office · Developer Associate study guide</title>
 <meta name="description" content="Follow a ticket sale through API Gateway, Lambda, DynamoDB and SQS. Practice for the AWS Certified Developer – Associate exam with interactive labs.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.ilchampo.com/public/books/aws-at-the-box-office/">
+<script type="module">
+  if (location.origin === "https://www.ilchampo.com" && navigator.onLine) {
+    import("/analytics.js").catch(() => {});
+  }
+</script>
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Pablo Beltrán">
 <meta property="og:title" content="AWS at the Box Office · Developer Associate study guide">

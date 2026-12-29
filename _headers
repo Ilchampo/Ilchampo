@@ -79,3 +79,6 @@
 
 /public/books/kindle/infrastructure-03-what-keeps-production-running-kindle.pdf
   Link: <https://www.ilchampo.com/public/books/one-seat-left/output/pdf/infrastructure-03-what-keeps-production-running.pdf>; rel="canonical"
+
+/reading-metrics
+  Content-Security-Policy: frame-ancestors 'self'

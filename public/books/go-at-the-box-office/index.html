@@ -3,12 +3,17 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="referrer" content="no-referrer"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.ilchampo.com/analytics.js; frame-src https://www.ilchampo.com/reading-metrics; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
 <meta name="color-scheme" content="light dark"/>
 <title>Go at the Box Office · Concurrency and the standard library</title>
 <meta name="description" content="Build a ticket service in Go. Trace concurrent requests, handle retries after a lost reply and explore the Go standard library with interactive examples.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.ilchampo.com/public/books/go-at-the-box-office/">
+<script type="module">
+  if (location.origin === "https://www.ilchampo.com" && navigator.onLine) {
+    import("/analytics.js").catch(() => {});
+  }
+</script>
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Pablo Beltrán">
 <meta property="og:title" content="Go at the Box Office · Concurrency and the standard library">

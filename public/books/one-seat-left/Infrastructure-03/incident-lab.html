@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.ilchampo.com/analytics.js; frame-src https://www.ilchampo.com/reading-metrics; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Should the rollout continue? A deployment incident lab</title>
 <meta name="description" content="Use monitoring data from a staged deployment to decide whether to continue, pause or roll back while ticket buyers wait.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.ilchampo.com/public/books/one-seat-left/Infrastructure-03/incident-lab">
+<script type="module">
+  if (location.origin === "https://www.ilchampo.com" && navigator.onLine) {
+    import("/analytics.js").catch(() => {});
+  }
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pablo Beltrán">
 <meta property="og:title" content="Should the rollout continue? A deployment incident lab">

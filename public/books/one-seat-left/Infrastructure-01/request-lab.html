@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.ilchampo.com/analytics.js; frame-src https://www.ilchampo.com/reading-metrics; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Where does the request stop? A DNS and caching lab</title>
 <meta name="description" content="Follow a ticket request from DNS through a CDN and proxy to the booking API. Change the traffic and cache conditions to see which layer answers.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.ilchampo.com/public/books/one-seat-left/Infrastructure-01/request-lab">
+<script type="module">
+  if (location.origin === "https://www.ilchampo.com" && navigator.onLine) {
+    import("/analytics.js").catch(() => {});
+  }
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pablo Beltrán">
 <meta property="og:title" content="Where does the request stop? A DNS and caching lab">
