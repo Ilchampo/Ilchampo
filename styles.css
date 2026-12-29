@@ -538,3 +538,36 @@ html:has(#terminal[open]) { overflow: hidden; }
   .shortcuts { margin-top: 0; }
   #output:not(:empty) { min-height: 3em; padding-top: 8px; }
 }
+
+/* Optional analytics on the portfolio and library */
+.footer { flex-wrap: wrap; column-gap: 12px; }
+.footer button { color: var(--blue); min-height: 44px; }
+.footer button:hover, #analytics-choice a { text-decoration: underline; }
+#analytics-choice {
+  position: fixed;
+  z-index: 6;
+  right: var(--inset);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(388px, 100% - 2 * var(--inset));
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--focus);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 8px 32px #0003;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+#analytics-choice a { color: var(--blue); }
+#analytics-choice div { display: flex; gap: 12px; margin-top: 12px; }
+#analytics-choice button {
+  flex: 1;
+  min-height: 44px;
+  background: var(--surface);
+  border-radius: 8px;
+  font: 500 14px var(--mono);
+}
+#analytics-choice button:hover { color: var(--accent); }
+@media print {
+  #analytics-choice, .footer button { display: none; }
+}
