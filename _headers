@@ -6,3 +6,76 @@
 
 /public/profile/*
   Cache-Control: public, max-age=86400
+
+# Prefer the web reader for identical book content, or the original PDF for PDF-only guides.
+/public/books/ai-engineering-with-python/ai-engineering-with-python.pdf
+  Link: <https://www.ilchampo.com/public/books/ai-engineering-with-python/>; rel="canonical"
+
+/public/books/print/ai-engineering-with-python-interior.pdf
+  Link: <https://www.ilchampo.com/public/books/ai-engineering-with-python/>; rel="canonical"
+
+/public/books/kindle/ai-engineering-with-python-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/ai-engineering-with-python/>; rel="canonical"
+
+/public/books/pydantic-for-ai-engineers/pydantic-for-ai-engineers.pdf
+  Link: <https://www.ilchampo.com/public/books/pydantic-for-ai-engineers/>; rel="canonical"
+
+/public/books/print/pydantic-for-ai-engineers-interior.pdf
+  Link: <https://www.ilchampo.com/public/books/pydantic-for-ai-engineers/>; rel="canonical"
+
+/public/books/kindle/pydantic-for-ai-engineers-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/pydantic-for-ai-engineers/>; rel="canonical"
+
+/public/books/computer-science-under-the-hood/computer-science-under-the-hood.pdf
+  Link: <https://www.ilchampo.com/public/books/computer-science-under-the-hood/>; rel="canonical"
+
+/public/books/print/computer-science-under-the-hood-interior.pdf
+  Link: <https://www.ilchampo.com/public/books/computer-science-under-the-hood/>; rel="canonical"
+
+/public/books/kindle/computer-science-under-the-hood-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/computer-science-under-the-hood/>; rel="canonical"
+
+/public/books/data-structures-and-algorithms/data-structures-and-algorithms.pdf
+  Link: <https://www.ilchampo.com/public/books/data-structures-and-algorithms/>; rel="canonical"
+
+/public/books/print/data-structures-and-algorithms-interior.pdf
+  Link: <https://www.ilchampo.com/public/books/data-structures-and-algorithms/>; rel="canonical"
+
+/public/books/kindle/data-structures-and-algorithms-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/data-structures-and-algorithms/>; rel="canonical"
+
+/public/books/go-at-the-box-office/go-at-the-box-office.pdf
+  Link: <https://www.ilchampo.com/public/books/go-at-the-box-office/>; rel="canonical"
+
+/public/books/print/go-at-the-box-office-interior.pdf
+  Link: <https://www.ilchampo.com/public/books/go-at-the-box-office/>; rel="canonical"
+
+/public/books/kindle/go-at-the-box-office-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/go-at-the-box-office/>; rel="canonical"
+
+/public/books/aws-at-the-box-office/aws-at-the-box-office.pdf
+  Link: <https://www.ilchampo.com/public/books/aws-at-the-box-office/>; rel="canonical"
+
+/public/books/print/aws-at-the-box-office-interior.pdf
+  Link: <https://www.ilchampo.com/public/books/aws-at-the-box-office/>; rel="canonical"
+
+/public/books/kindle/aws-at-the-box-office-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/aws-at-the-box-office/>; rel="canonical"
+
+/public/books/kindle/01-when-is-the-seat-yours-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/one-seat-left/output/pdf/01-when-is-the-seat-yours.pdf>; rel="canonical"
+
+/public/books/kindle/05-whose-kernel-is-it-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/one-seat-left/output/pdf/05-whose-kernel-is-it.pdf>; rel="canonical"
+
+/public/books/kindle/12-what-happens-after-delivery-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/one-seat-left/output/pdf/12-what-happens-after-delivery.pdf>; rel="canonical"
+
+/public/books/kindle/infrastructure-01-what-sits-between-the-user-and-your-code-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/one-seat-left/output/pdf/infrastructure-01-what-sits-between-the-user-and-your-code.pdf>; rel="canonical"
+
+/public/books/kindle/infrastructure-02-how-do-services-share-work-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/one-seat-left/output/pdf/infrastructure-02-how-do-services-share-work.pdf>; rel="canonical"
+
+/public/books/kindle/infrastructure-03-what-keeps-production-running-kindle.pdf
+  Link: <https://www.ilchampo.com/public/books/one-seat-left/output/pdf/infrastructure-03-what-keeps-production-running.pdf>; rel="canonical"
