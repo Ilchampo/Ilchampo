@@ -134,7 +134,6 @@
     // Do not send library searches, URL fragments or referring page query strings.
     gtag("set", {
       page_location: page,
-      content_group: contentGroup(page),
       page_referrer: referringSite,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
@@ -143,8 +142,19 @@
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-MVCBFRDM";
+    const reading = window.frameElement?.id === "reading-metrics";
+    if (reading) {
+      // Keep automatic page views intact. Count one title-level event per
+      // reader or lab load, excluding the infrastructure index and hash changes.
+      const group = contentGroup(page);
+      if (!group.startsWith("Library · ")) {
+        script.addEventListener("load", () => {
+          gtag("event", "reader_visit", { content_group: group, page_location: page });
+        }, { once: true });
+      }
+    }
     document.head.append(script);
-    if (window.frameElement?.id === "reading-metrics") return;
+    if (reading) return;
 
     document.addEventListener("click", event => {
       const link = event.target.closest("a[href]");
