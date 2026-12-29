@@ -52,7 +52,7 @@
     const key = match[1].replace(/-(kindle|interior)$/, "");
     if (!titles.has(key) || file === "one-seat-left.pdf") return;
     const tag = isReader ? frame?.contentWindow?.gtag : window.gtag;
-    tag?.("event", "book_download", {
+    tag?.("event", "library_download", {
       content_group: "Download · " + titles.get(key),
       file_name: file,
       file_extension: match[2],
@@ -149,7 +149,7 @@
       const group = contentGroup(page);
       if (!group.startsWith("Library · ")) {
         script.addEventListener("load", () => {
-          gtag("event", "reader_visit", { content_group: group, page_location: page });
+          gtag("event", "library_visit", { content_group: group, page_location: page });
         }, { once: true });
       }
     }
